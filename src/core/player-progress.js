@@ -13,11 +13,15 @@ export class PlayerProgress {
 
   get isEternityUnlocked() {
     // Similarly to above, player.eternities is a number pre-reality update and a Decimal post-reality update
-    return new Decimal(this._player.eternities).gt(0) || this.isRealityUnlocked;
+    return new Decimal(this._player.eternities).gt(0) || this.isRealityUnlocked || this.isNexusUnlocked;
   }
 
   get isRealityUnlocked() {
     return this._player.realities > 0;
+  }
+
+  get isNexusUnlocked() {
+    return this._player.nexus?.count > 0;
   }
 
   get hasFullCompletion() {

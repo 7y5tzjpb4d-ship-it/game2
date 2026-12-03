@@ -16,9 +16,10 @@ export default {
         this.currencyValue = format(shards, 2, 2);
         this.currencyName = pluralize("Reality Shard", shards);
       } else {
-        const rm = Currency.realityMachines.value;
-        this.currencyValue = formatMachines(rm, Currency.imaginaryMachines.value);
-        this.currencyName = pluralize("Reality Machine", rm);
+        // In this mod, the header shows Nexus Points instead of Reality Machines
+        const np = Currency.nexusPoints.value;
+        this.currencyValue = format(np, 2);
+        this.currencyName = pluralize("Nexus Point", np);
       }
     },
     resourceClass() {

@@ -419,6 +419,10 @@ window.player = {
   },
   realities: 0,
   partSimulatedReality: 0,
+  nexus: {
+    points: DC.D0,
+    count: 0,
+  },
   reality: {
     realityMachines: DC.D0,
     maxRM: DC.D0,

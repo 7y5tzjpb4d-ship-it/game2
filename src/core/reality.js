@@ -613,7 +613,7 @@ export function finishProcessReality(realityProps) {
 
   player.sacrificed = DC.D0;
 
-  lockAchievementsOnReality();
+  if (!realityProps.keepAchievements) lockAchievementsOnReality();
 
   // Because initializeChallengeCompletions has some code that completes normal challenges with 2 eternities,
   // and we haven't reset eternities yet (and I'm nervous about changing the order of this code),

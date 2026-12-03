@@ -407,6 +407,11 @@ Currency.realityMachines = new class extends DecimalCurrency {
   }
 }();
 
+Currency.nexusPoints = new class extends DecimalCurrency {
+  get value() { return player.nexus.points; }
+  set value(value) { player.nexus.points = Decimal.min(value, Nexus.pointCap); }
+}();
+
 Currency.perkPoints = new class extends NumberCurrency {
   get value() { return player.reality.perkPoints; }
   set value(value) { player.reality.perkPoints = value; }

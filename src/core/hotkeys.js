@@ -117,11 +117,11 @@ export const shortcuts = [
     function: () => startDilatedEternityRequest(),
     visible: () => PlayerProgress.realityUnlocked() || PlayerProgress.dilationUnlocked()
   }, {
-    name: "Reality",
+    name: "Nexus",
     keys: ["y"],
     type: "bindRepeatableHotkey",
-    function: () => requestManualReality(),
-    visible: () => PlayerProgress.realityUnlocked() || isRealityAvailable()
+    function: () => Nexus.request(),
+    visible: () => PlayerProgress.current.isNexusUnlocked || Nexus.isAvailable
   }, {
     name: "Toggle Glyph unequip",
     keys: ["shift", "y"],
