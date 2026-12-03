@@ -39,7 +39,7 @@ export default {
   computed: {
     isDoomed: () => Pelle.isDoomed,
     name() {
-      return `${AntimatterDimension(this.tier).shortDisplayName} Antimatter Dimension`;
+      return `${AntimatterDimension(this.tier).shortDisplayName} AD`;
     },
     amountText() {
       if (this.formattedAmount) return this.formattedAmount;
