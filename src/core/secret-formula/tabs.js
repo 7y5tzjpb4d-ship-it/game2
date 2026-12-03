@@ -340,7 +340,8 @@ export const tabs = [
     name: "Reality",
     hideAt: 2.3,
     UIClass: "o-tab-btn--reality",
-    condition: () => PlayerProgress.realityUnlocked() || TimeStudy.reality.isBought,
+    // In this mod the study unlocks the Nexus instead, so Reality stays hidden
+    condition: () => PlayerProgress.realityUnlocked(),
     id: 8,
     hidable: true,
     subtabs: [

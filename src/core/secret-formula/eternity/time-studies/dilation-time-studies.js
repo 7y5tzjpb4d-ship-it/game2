@@ -45,7 +45,7 @@ export const dilationTimeStudies = [
     id: 6,
     description: () => (Pelle.isDoomed
       ? "You cannot escape a Doomed Reality"
-      : "Unlock Reality"),
+      : "Unlock the Nexus"),
     cost: 1,
     requirement: () => TimeStudy.timeDimension(8).isBought &&
       player.records.thisReality.maxEP.exponent >= 4000 &&
