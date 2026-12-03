@@ -10,6 +10,11 @@ html {
 }
 
 @media (max-width: 768px) {
+  /* Everything is sized in rem: shrink it all so desktop-sized parts fit on a phone */
+  html {
+    font-size: 50%;
+  }
+
   :root {
     --mobile-tabbar-height: 5.6rem;
     --mobile-subtabbar-height: 5rem;
@@ -27,6 +32,20 @@ html {
     width: 100%;
     margin-left: 0;
     padding-bottom: calc(var(--mobile-tabbar-height) + var(--mobile-subtabbar-height) + var(--mobile-safe-bottom) + 2rem);
+  }
+
+  /*
+   * Tabs that are wider than the phone (Infinity upgrades, Time Studies, ...) scroll sideways
+   * instead of being cut off. fit-content keeps normal text wrapping at screen width and only
+   * grows past it when something inside cannot be narrower.
+   */
+  #ui .tab-container {
+    overflow-x: auto;
+  }
+
+  #ui .tab-container > * {
+    width: fit-content;
+    min-width: 100%;
   }
 
   /* The save timer would sit on top of the tab bar */
