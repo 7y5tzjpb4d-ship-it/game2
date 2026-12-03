@@ -4033,6 +4033,8 @@ br {
   flex-direction: column;
   align-items: center;
   color: var(--color-text);
+  /* This mod: never wider than the game area (e.g. on phones) */
+  max-width: 100%;
 }
 
 .l-autobuyers-tab td {
@@ -4385,6 +4387,8 @@ br {
   border-radius: var(--var-border-radius, 0.5rem);
   margin: 0.5rem;
   padding: 1rem 2rem;
+  /* This mod: never wider than the game area (e.g. on phones) */
+  max-width: calc(100% - 1rem);
 }
 
 /* For some reason, we need to specifically define the font size here or else it balloons up to a size
@@ -4453,6 +4457,8 @@ properly on certain themes. */
   flex-grow: 1;
   flex-wrap: wrap;
   width: 97rem;
+  /* This mod: never wider than the game area (e.g. on phones) */
+  max-width: 100%;
 }
 
 .c-small-autobuyer-input {
@@ -9237,6 +9243,8 @@ input.o-automator-block-input {
   border-radius: var(--var-border-radius, 0.5rem);
   margin: 0.5rem;
   padding: 1rem;
+  /* This mod: never wider than the game area (e.g. on phones) */
+  max-width: calc(100% - 1rem);
 }
 
 .t-s6 .c-autobuyer-buy-box,
