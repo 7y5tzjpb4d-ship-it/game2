@@ -9298,3 +9298,45 @@ input.o-automator-block-input {
   width: 100%;
   height: 100%;
 }
+
+/* #region This mod: phone layout (html.is-phone is set by phone-fit.js on phones only) */
+
+/* Header: antimatter on top, Eternity and Infinity side by side below it */
+html.is-phone .c-prestige-info-blocks {
+  flex-wrap: wrap;
+  height: auto;
+  row-gap: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__center {
+  order: 0;
+  width: 100%;
+  position: static;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__eternity,
+html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
+  order: 1;
+  width: 50%;
+  min-width: 0;
+  position: static;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
+  order: 2;
+}
+
+/* Antimatter Dimensions tab: buttons above the rows grow with their text instead of overlapping the line below */
+html.is-phone .modes-container > .o-primary-btn {
+  height: auto;
+  min-height: 3rem;
+}
+
+html.is-phone .modes-container > .l-button-container {
+  width: auto;
+  padding: 0 1rem;
+  white-space: nowrap;
+}
+
+/* #endregion */

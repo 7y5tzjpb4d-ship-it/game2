@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <title>Antimatter Dimensions</title>
   <link rel="icon" type="image/png" href="icon.png">
+  <script>
+    // This mod: on phones, lay the page out 760px wide instead of the browser default (980px),
+    // so everything is shown larger and fills the screen. Tablets and computers are unaffected.
+    if (Math.min(screen.width, screen.height) < 760) {
+      const viewport = document.createElement("meta");
+      viewport.name = "viewport";
+      viewport.content = "width=760";
+      document.head.appendChild(viewport);
+    }
+  </script>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -11,6 +21,7 @@
   <meta name="theme-color" content="#111014">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <script src="phone-fit.js" defer></script>
   <meta name="Antimatter Dimensions" content="A game about huge numbers and watching them go up." >
   <link href="https://fonts.googleapis.com/css?family=PT+Mono" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="stylesheets/fontawesome/css/all.css">
