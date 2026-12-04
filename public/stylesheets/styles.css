@@ -9348,6 +9348,27 @@ html.is-phone .modes-container > .l-button-container {
   white-space: nowrap;
 }
 
+/* Challenges: two per row, as on desktop; boxes grow with their text */
+html.is-phone .l-challenge-grid {
+  width: 100%;
+  margin-top: 1.2rem;
+  box-sizing: border-box;
+  padding: 0 0.5rem;
+}
+
+html.is-phone .l-challenge-grid__cell {
+  display: flex;
+  width: calc(50% - 1rem);
+  margin: 0.6rem 0.5rem;
+}
+
+html.is-phone .l-challenge-grid__cell > .c-challenge-box {
+  width: 100%;
+  height: auto;
+  min-height: 13rem;
+  gap: 0.6rem;
+}
+
 /* Automation tab: text on the left, buttons lined up on the right with space between them */
 html.is-phone .c-autobuyer-box-row {
   justify-content: flex-start;
