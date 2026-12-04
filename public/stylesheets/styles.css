@@ -9301,6 +9301,13 @@ input.o-automator-block-input {
 
 /* #region This mod: phone layout (html.is-phone is set by phone-fit.js on phones only) */
 
+/* iOS Safari enlarges some blocks of text on its own ("text autosizing"), e.g. the challenge line in the header
+   once its text gets longer: keep every text at its designed size */
+html.is-phone {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 /* Rapid taps on buttons should not zoom the page (double-tap zoom); pinch zoom still works */
 html.is-phone,
 html.is-phone * {
