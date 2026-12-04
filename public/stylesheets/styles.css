@@ -9348,6 +9348,30 @@ html.is-phone .modes-container > .l-button-container {
   white-space: nowrap;
 }
 
+/* Header challenge line: the Exit/Retry Challenge button keeps its text on one line and wraps below when there is no room */
+html.is-phone .l-game-header__challenge-text {
+  height: auto;
+  min-height: 2rem;
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+  text-align: center;
+}
+
+html.is-phone .l-game-header__challenge-text > .o-primary-btn {
+  flex-shrink: 0;
+  height: auto;
+  min-height: 2.5rem;
+  white-space: nowrap;
+}
+
+/* Option buttons above a tab (Restart/Exit Challenge and others): text never wraps into the line below */
+html.is-phone .o-primary-btn--subtab-option {
+  height: auto;
+  min-height: 2.5rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
 /* Challenges: two per row, as on desktop; boxes grow with their text */
 html.is-phone .l-challenge-grid {
   width: 100%;
