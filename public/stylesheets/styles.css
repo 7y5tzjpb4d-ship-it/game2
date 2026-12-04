@@ -9452,7 +9452,10 @@ html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
 html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .c-infinity-points {
   order: 0;
   width: 100%;
-  font-size: 1rem;
+  /* Same size as the tickspeed text; also keep iOS Safari from enlarging it */
+  font-size: 1.1rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   padding: 0.6rem 1rem 0;
   text-align: center;
 }
