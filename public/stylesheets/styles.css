@@ -9348,6 +9348,11 @@ html.is-phone .modes-container > .o-primary-btn {
   min-height: 3rem;
 }
 
+/* Same space on both sides of the Dimensional Sacrifice button */
+html.is-phone .modes-container > .o-primary-btn--sacrifice {
+  margin-left: 0.8rem;
+}
+
 html.is-phone .modes-container > .l-button-container {
   width: auto;
   padding: 0 1rem;
