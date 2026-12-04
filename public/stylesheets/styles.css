@@ -9301,6 +9301,12 @@ input.o-automator-block-input {
 
 /* #region This mod: phone layout (html.is-phone is set by phone-fit.js on phones only) */
 
+/* Rapid taps on buttons should not zoom the page (double-tap zoom); pinch zoom still works */
+html.is-phone,
+html.is-phone * {
+  touch-action: manipulation;
+}
+
 /* Header: antimatter on top, Eternity and Infinity side by side below it */
 html.is-phone .c-prestige-info-blocks {
   flex-wrap: wrap;
