@@ -9389,6 +9389,27 @@ html.is-phone .c-autobuyer-buy-box {
   height: auto;
 }
 
+/* Before Eternity there is no left column: keep the Infinity Points on the right half */
+html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
+  margin-left: auto;
+}
+
+/* Infinity Upgrades: columns in a 2x2 layout with larger buttons that grow with their text */
+html.is-phone .l-infinity-upgrades-tab__grid {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 1.2rem;
+}
+
+html.is-phone .l-infinity-upgrades-tab .o-infinity-upgrade-btn {
+  width: 25rem;
+  height: auto;
+  min-height: 10rem;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+}
+
 /* Rows with three controls (Eternity, Big Crunch, Dimension Boosts): name on its own line, controls below on the right */
 html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) {
   flex-wrap: wrap;
