@@ -9348,4 +9348,60 @@ html.is-phone .modes-container > .l-button-container {
   white-space: nowrap;
 }
 
+/* Automation tab: text on the left, buttons lined up on the right with space between them */
+html.is-phone .c-autobuyer-box-row {
+  justify-content: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem 4rem 1.2rem 1.6rem;
+}
+
+html.is-phone .l-autobuyer-box__header {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+}
+
+html.is-phone .c-autobuyer-box-row__intervalSlot,
+html.is-phone .c-autobuyer-box-row__toggleSlot,
+html.is-phone .c-autobuyer-box-row__checkboxSlot {
+  flex: 0 0 15rem;
+  width: 15rem;
+}
+
+html.is-phone .c-autobuyer-box-row__checkboxSlot:empty,
+html.is-phone .c-autobuyer-box-row__optionSlot:empty {
+  display: none;
+}
+
+html.is-phone .c-autobuyer-box-row .o-autobuyer-btn {
+  width: 100%;
+  height: auto;
+  min-height: 5rem;
+  padding: 0.4rem;
+}
+
+html.is-phone .c-autobuyer-box__small-text {
+  font-size: 1.1rem;
+}
+
+html.is-phone .c-autobuyer-buy-box {
+  height: auto;
+}
+
+/* Rows with three controls (Eternity, Big Crunch, Dimension Boosts): name on its own line, controls below on the right */
+html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) > .l-autobuyer-box__header {
+  flex-basis: 100%;
+}
+
+html.is-phone .c-autobuyer-box-row .o-autobuyer-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
 /* #endregion */
