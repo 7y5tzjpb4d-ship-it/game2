@@ -9437,6 +9437,8 @@ html.is-phone .c-autobuyer-buy-box {
 /* Infinity Points sit on their own line above the antimatter; the Big Crunch button stays in the right half below */
 html.is-phone .c-prestige-info-blocks > .l-game-header__center {
   order: 1;
+  height: auto;
+  padding-top: 0;
 }
 
 html.is-phone .c-prestige-info-blocks > .l-game-header__eternity {
@@ -9450,6 +9452,7 @@ html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
 html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .c-infinity-points {
   order: 0;
   width: 100%;
+  font-size: 1rem;
   padding: 0.6rem 1rem 0;
   text-align: center;
 }
