@@ -9327,6 +9327,15 @@ html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
   order: 2;
 }
 
+/* Eternity/Infinity columns: buttons sit on the same line whether or not there is text above them */
+html.is-phone .c-prestige-info-blocks > .l-game-header__eternity,
+html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
+  height: auto;
+  justify-content: flex-end;
+  row-gap: 0.8rem;
+  padding: 0 1rem;
+}
+
 /* Antimatter Dimensions tab: buttons above the rows grow with their text instead of overlapping the line below */
 html.is-phone .modes-container > .o-primary-btn {
   height: auto;
