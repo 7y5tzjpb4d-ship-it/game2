@@ -9410,9 +9410,13 @@ html.is-phone .c-autobuyer-buy-box {
   height: auto;
 }
 
-/* Infinity Points sit on the same line as the antimatter, to its right; the Big Crunch button stays in the right half below */
+/* Infinity Points sit on their own line above the antimatter; the Big Crunch button stays in the right half below */
 html.is-phone .c-prestige-info-blocks > .l-game-header__center {
-  width: 65%;
+  order: 1;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__eternity {
+  order: 2;
 }
 
 html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
@@ -9421,13 +9425,13 @@ html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
 
 html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .c-infinity-points {
   order: 0;
-  width: 35%;
-  align-self: center;
-  padding: 0 1rem;
+  width: 100%;
+  padding: 0.6rem 1rem 0;
+  text-align: center;
 }
 
 html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .o-prestige-button {
-  order: 2;
+  order: 3;
   align-self: flex-end;
   margin: 0 calc(25% - 11rem);
 }
