@@ -53,7 +53,7 @@ export default {
         Dimensional Sacrifice ({{ formatX(sacrificeBoost, 2, 2) }})
       </span>
       <span v-else>
-        Dimensional Sacrifice Disabled ({{ disabledCondition }})
+        Dimensional Sacrifice Disabled
       </span>
     </PrimaryButton>
     <PrimaryButton

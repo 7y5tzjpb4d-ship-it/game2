@@ -120,7 +120,7 @@ export default {
         <span v-else-if="isFullyAutomated && disabledCondition !== ''">
           Dimensional Sacrifice is Automated (Achievement 118)
         </span>
-        <span v-else>Dimensional Sacrifice Disabled ({{ disabledCondition }})</span>
+        <span v-else>Dimensional Sacrifice Disabled</span>
       </PrimaryButton>
       <button
         class="o-primary-btn l-button-container"
