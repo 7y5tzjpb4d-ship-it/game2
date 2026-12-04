@@ -9389,9 +9389,30 @@ html.is-phone .c-autobuyer-buy-box {
   height: auto;
 }
 
-/* Before Eternity there is no left column: keep the Infinity Points on the right half */
+/* Infinity Points sit on the same line as the antimatter, to its right; the Big Crunch button stays in the right half below */
+html.is-phone .c-prestige-info-blocks > .l-game-header__center {
+  width: 65%;
+}
+
 html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
-  margin-left: auto;
+  display: contents;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .c-infinity-points {
+  order: 0;
+  width: 35%;
+  align-self: center;
+  padding: 0 1rem;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .o-prestige-button {
+  order: 2;
+  align-self: flex-end;
+  margin: 0 calc(25% - 11rem);
+}
+
+html.is-phone .c-prestige-info-blocks:not(:has(> .l-game-header__eternity)) > .l-game-header__infinity > .o-prestige-button {
+  margin-left: calc(75% - 11rem);
 }
 
 /* Infinity Upgrades: columns in a 2x2 layout with larger buttons that grow with their text */
