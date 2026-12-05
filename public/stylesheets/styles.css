@@ -9531,6 +9531,13 @@ html.is-phone .l-infinity-upgrades-tab .o-infinity-upgrade-btn {
   padding: 0.5rem;
 }
 
+/* Small single autobuyers (Dimensional Sacrifice and others) share the same row class: keep them centered */
+html.is-phone .l-autobuyer-singlet-group > .c-autobuyer-box-row {
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
 /* Grouped Antimatter Dimension autobuyers (shown once they are all maxed): title on top, the eight in a 4x2 grid */
 html.is-phone .c-autobuyer-box-row:has(> .l-autobuyer-box__autobuyers) {
   flex-wrap: wrap;
