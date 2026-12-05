@@ -9495,8 +9495,9 @@ html.is-phone .c-prestige-info-blocks > .l-game-header__infinity {
 }
 
 html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .c-infinity-points {
-  order: 0;
-  width: 100%;
+  order: -2;
+  width: auto;
+  margin-left: auto;
   /* Same size as the tickspeed text; also keep iOS Safari from enlarging it */
   font-size: 1.1rem;
   -webkit-text-size-adjust: 100%;
@@ -9511,8 +9512,55 @@ html.is-phone .c-prestige-info-blocks > .l-game-header__infinity > .o-prestige-b
   margin: 0 calc(25% - 11rem);
 }
 
-html.is-phone .c-prestige-info-blocks:not(:has(> .l-game-header__eternity)) > .l-game-header__infinity > .o-prestige-button {
+html.is-phone .c-prestige-info-blocks:not(:has(> .l-game-header__eternity > .o-prestige-button)) > .l-game-header__infinity > .o-prestige-button {
   margin-left: calc(75% - 11rem);
+}
+
+/* Eternity Points sit to the right of the Infinity Points on the top line (the pair is centered);
+   the Eternity button stays in the left half below, the Infinity Dimension unlock button under it */
+html.is-phone .c-prestige-info-blocks > .l-game-header__eternity {
+  display: contents;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__eternity > .c-eternity-points {
+  order: -1;
+  width: auto;
+  margin-right: auto;
+  font-size: 1.1rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  padding: 0.6rem 1rem 0;
+  text-align: center;
+}
+
+/* Keep the Infinity/Eternity Points line clear of the ? and i buttons at the top right */
+html.is-phone .c-prestige-info-blocks::before,
+html.is-phone .c-prestige-info-blocks::after {
+  content: "";
+  flex: 0 0 5rem;
+}
+
+html.is-phone .c-prestige-info-blocks::before {
+  order: -3;
+}
+
+html.is-phone .c-prestige-info-blocks::after {
+  order: 0;
+}
+
+html.is-phone .c-prestige-info-blocks:not(:has(> .l-game-header__eternity > .c-eternity-points)) > .l-game-header__infinity > .c-infinity-points {
+  margin-right: auto;
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__eternity > .o-prestige-button {
+  order: 2;
+  align-self: flex-end;
+  margin: 0 calc(25% - 11rem);
+}
+
+html.is-phone .c-prestige-info-blocks > .l-game-header__eternity > .o-infinity-button:has(~ .o-prestige-button) {
+  order: 4;
+  margin: 0 calc(75% - 11rem) 0 calc(25% - 11rem);
 }
 
 /* Infinity Upgrades: columns in a 2x2 layout with larger buttons that grow with their text */
