@@ -9383,6 +9383,14 @@ html.is-phone .modes-container > .l-button-container {
   white-space: nowrap;
 }
 
+/* Small Big Crunch button (fast Infinities before Break Infinity): placed above the header instead of on top of it */
+html.is-phone .btn-big-crunch--small {
+  display: block;
+  position: static;
+  transform: none;
+  margin: 0.8rem auto 0.4rem;
+}
+
 /* Header challenge line: the Exit/Retry Challenge button keeps its text on one line and wraps below when there is no room */
 html.is-phone .l-game-header__challenge-text {
   height: auto;
