@@ -9558,6 +9558,13 @@ html.is-phone .l-autobuyer-box__autobuyers .o-autobuyer-btn {
   width: 100%;
 }
 
+/* Break Infinity upgrades: buttons grow with their text instead of clipping it */
+html.is-phone .l-break-infinity-tab .o-infinity-upgrade-btn {
+  height: auto;
+  min-height: 9rem;
+  padding: 0.5rem;
+}
+
 /* Rows with three controls (Eternity, Big Crunch, Dimension Boosts): name on its own line, controls below on the right */
 html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) {
   flex-wrap: wrap;
