@@ -41,11 +41,11 @@ export class PlayerProgress {
   }
 
   static hasBroken() {
-    return player.break || this.isEternityUnlocked || this.isRealityUnlocked;
+    return player.break || PlayerProgress.current.isEternityUnlocked;
   }
 
   static replicantiUnlocked() {
-    return Replicanti.areUnlocked || this.isEternityUnlocked;
+    return Replicanti.areUnlocked || PlayerProgress.current.isEternityUnlocked;
   }
 
   static eternityUnlocked() {
