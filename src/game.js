@@ -883,7 +883,7 @@ function recursiveTimeOut(fn, iterations, endFn) {
   else setTimeout(() => recursiveTimeOut(fn, iterations - 1, endFn), 0);
 }
 
-// In this mod the "While you were away" summary is not shown
+// In this mod the "While you were away" summary is not shown (the progress bar is)
 // eslint-disable-next-line no-unused-vars
 function afterSimulation(seconds, playerBefore) {
   GameUI.notify.showBlackHoles = true;
@@ -965,21 +965,83 @@ export function simulateTime(seconds, real, fast) {
     };
   }
 
-  // In this mod the offline simulation never shows its progress-bar screen. Short absences (fast) use 50 ticks as
-  // before; longer ones use up to 1000 ticks, run in one go. If that takes more than 1.5 seconds, the remaining time
-  // is simulated in a single last tick so the game never freezes for long.
-  GameIntervals.stop();
-  const tickCount = fast ? 50 : Math.min(ticks, 1000);
-  const simulationStart = Date.now();
-  for (let remaining = tickCount; remaining > 0; remaining--) {
-    if (remaining > 1 && Date.now() - simulationStart > 1500) {
-      loopFn(1);
-      break;
+  // We don't show the offline modal here or bother with async if doing a fast simulation
+  if (fast) {
+    // Fast simulations happen when simulating between 10 and 50 seconds of offline time.
+    // One easy way to get this is to autosave every 30 or 60 seconds, wait until the save timer
+    // in the bottom-left hits 15 seconds, and refresh (without saving directly beforehand).
+    GameIntervals.stop();
+    // Fast simulations are always 50 ticks. They're done in this weird countdown way because
+    // we want to be able to call the same function that we call when using async code (to avoid
+    // duplicating functions), and that function expects a parameter saying how many ticks are remaining.
+    for (let remaining = 50; remaining > 0; remaining--) {
+      loopFn(remaining);
     }
-    loopFn(remaining);
+    GameStorage.postLoadStuff();
+    afterSimulation(seconds, playerStart);
+  } else {
+    const progress = {};
+    ui.view.modal.progressBar = {};
+    Async.run(loopFn,
+      ticks,
+      {
+        batchSize: 1,
+        maxTime: 60,
+        sleepTime: 1,
+        asyncEntry: doneSoFar => {
+          GameIntervals.stop();
+          ui.$viewModel.modal.progressBar = {
+            label: "Offline Progress Simulation",
+            info: () => `The game is being run at a lower accuracy in order to quickly calculate the resources you
+              gained while you were away. See the How To Play entry on "Offline Progress" for technical details. If
+              you are impatient and want to get back to the game sooner, you can click the "Speed up" button to
+              simulate the rest of the time with half as many ticks (down to a minimum of ${formatInt(500)} ticks
+              remaining). The "SKIP" button will instead use all the remaining offline time in ${formatInt(10)}
+              ticks.`,
+            progressName: "Ticks",
+            current: doneSoFar,
+            max: ticks,
+            startTime: Date.now(),
+            buttons: [{
+              text: "Speed up",
+              condition: (current, max) => max - current > 500,
+              click: () => {
+                const newRemaining = Math.clampMin(Math.floor(progress.remaining / 2), 500);
+                // We subtract the number of ticks we skipped, which is progress.remaining - newRemaining.
+                // This, and the below similar code in "SKIP", are needed or the progress bar to be accurate
+                // (both with respect to the number of ticks it shows and with respect to how full it is).
+                progress.maxIter -= progress.remaining - newRemaining;
+                progress.remaining = newRemaining;
+                // We update the progress bar max data (remaining will update automatically).
+                ui.$viewModel.modal.progressBar.max = progress.maxIter;
+              }
+            },
+            {
+              text: "SKIP",
+              condition: (current, max) => max - current > 10,
+              click: () => {
+                // We jump to 10 from the end (condition guarantees there are at least 10 left).
+                // We subtract the number of ticks we skipped, which is progress.remaining - 10.
+                progress.maxIter -= progress.remaining - 10;
+                progress.remaining = 10;
+              }
+            }]
+          };
+        },
+        asyncProgress: doneSoFar => {
+          ui.$viewModel.modal.progressBar.current = doneSoFar;
+        },
+        asyncExit: () => {
+          ui.$viewModel.modal.progressBar = undefined;
+          // .postLoadStuff will restart GameIntervals
+          GameStorage.postLoadStuff();
+        },
+        then: () => {
+          afterSimulation(seconds, playerStart);
+        },
+        progress
+      });
   }
-  GameStorage.postLoadStuff();
-  afterSimulation(seconds, playerStart);
 }
 
 window.onload = function() {
