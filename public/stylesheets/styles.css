@@ -9457,6 +9457,8 @@ html.is-phone .c-autobuyer-box-row__checkboxSlot {
   width: 15rem;
 }
 
+html.is-phone .c-autobuyer-box-row__intervalSlot:empty,
+html.is-phone .c-autobuyer-box-row__toggleSlot:empty,
 html.is-phone .c-autobuyer-box-row__checkboxSlot:empty,
 html.is-phone .c-autobuyer-box-row__optionSlot:empty {
   display: none;
@@ -9527,6 +9529,33 @@ html.is-phone .l-infinity-upgrades-tab .o-infinity-upgrade-btn {
   min-height: 10rem;
   font-size: 1.2rem;
   padding: 0.5rem;
+}
+
+/* Grouped Antimatter Dimension autobuyers (shown once they are all maxed): title on top, the eight in a 4x2 grid */
+html.is-phone .c-autobuyer-box-row:has(> .l-autobuyer-box__autobuyers) {
+  flex-wrap: wrap;
+  row-gap: 0.8rem;
+}
+
+html.is-phone .c-autobuyer-box-row > .l-autobuyer-box__title {
+  width: 100%;
+  text-align: left;
+}
+
+html.is-phone .c-autobuyer-box-row > .l-autobuyer-box__autobuyers {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+html.is-phone .l-autobuyer-box__autobuyers > .l-autobuyer-box__autobuyers-internal {
+  min-width: 0;
+  margin: 0;
+}
+
+html.is-phone .l-autobuyer-box__autobuyers .o-autobuyer-btn {
+  width: 100%;
 }
 
 /* Rows with three controls (Eternity, Big Crunch, Dimension Boosts): name on its own line, controls below on the right */
