@@ -9565,29 +9565,30 @@ html.is-phone .l-break-infinity-tab .o-infinity-upgrade-btn {
   padding: 0.5rem;
 }
 
-/* Rows with three controls (Eternity, Big Crunch, Dimension Boosts): name on its own line, controls below on the right */
-html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) {
+/* Rows with three controls (Eternity, Big Crunch, Dimension Boosts), or two input boxes (Dimension Boosts with buy max):
+   name on its own line, controls below on the right */
+html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)), .c-autobuyer-box-row:has(> .c-autobuyer-box-row__intervalSlot > .o-autobuyer-input):has(> .c-autobuyer-box-row__toggleSlot > .o-autobuyer-input)) {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
-html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) > .l-autobuyer-box__header {
+html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)), .c-autobuyer-box-row:has(> .c-autobuyer-box-row__intervalSlot > .o-autobuyer-input):has(> .c-autobuyer-box-row__toggleSlot > .o-autobuyer-input)) > .l-autobuyer-box__header {
   flex-basis: 100%;
 }
 
 /* ... and the controls on the second line share its whole width, so their labels need fewer lines */
-html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) > [class*="Slot"] {
+html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)), .c-autobuyer-box-row:has(> .c-autobuyer-box-row__intervalSlot > .o-autobuyer-input):has(> .c-autobuyer-box-row__toggleSlot > .o-autobuyer-input)) > [class*="Slot"] {
   flex: 1 1 0;
   width: auto;
   min-width: 0;
   align-self: flex-end;
 }
 
-html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) br {
+html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)), .c-autobuyer-box-row:has(> .c-autobuyer-box-row__intervalSlot > .o-autobuyer-input):has(> .c-autobuyer-box-row__toggleSlot > .o-autobuyer-input)) br {
   display: none;
 }
 
-html.is-phone .c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)) .o-autobuyer-toggle-checkbox {
+html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)), .c-autobuyer-box-row:has(> .c-autobuyer-box-row__intervalSlot > .o-autobuyer-input):has(> .c-autobuyer-box-row__toggleSlot > .o-autobuyer-input)) .o-autobuyer-toggle-checkbox {
   margin: 0 0 0.3rem;
 }
 
