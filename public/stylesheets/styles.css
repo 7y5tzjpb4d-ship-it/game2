@@ -9360,6 +9360,23 @@ html.is-phone .modes-container > .o-primary-btn--sacrifice {
   margin-left: 0.8rem;
 }
 
+/* "Perform a Dimension Boost reset ..." button (some challenges): on its own line below Dimension Boost and
+   Antimatter Galaxies instead of squeezed between them */
+html.is-phone .resets-container {
+  height: auto;
+  flex-wrap: wrap;
+  row-gap: 1rem;
+}
+
+html.is-phone .resets-container > .o-primary-btn--quick-reset {
+  order: 1;
+  width: 40rem;
+  height: auto;
+  min-height: 4rem;
+  padding: 0.5rem;
+  margin: 0 calc((100% - 40rem) / 2);
+}
+
 html.is-phone .modes-container > .l-button-container {
   width: auto;
   padding: 0 1rem;
