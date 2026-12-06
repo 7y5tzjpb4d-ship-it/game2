@@ -123,6 +123,15 @@ export default {
     update() {
       const secSinceMouseOff = this.hasMouse ? 0 : (Date.now() - this.closeTime) / 1000;
       if (this.autoClose && this.state === this.states.OPEN && secSinceMouseOff > 1) this.openRequest = false;
+      // The header's text can change after the box closes (e.g. a new autobuyer mode wraps onto more lines);
+      // keep the closed size in step with it so the header is not clipped
+      if (this.state === this.states.CLOSED) {
+        const height = `${this.$refs.expandButton.offsetHeight}px`;
+        if (height !== this.closedHeight) {
+          this.updateHeightInfo();
+          this.$refs.root.style.height = this.closedHeight;
+        }
+      }
     },
     processRequest(state, request) {
       if (request && (state === this.states.CLOSED || state === this.states.CLOSE_REQUESTED)) {
