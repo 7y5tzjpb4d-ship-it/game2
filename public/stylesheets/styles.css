@@ -9563,6 +9563,19 @@ html.is-phone .c-prestige-info-blocks > .l-game-header__eternity > .o-infinity-b
   margin: 0 calc(75% - 11rem) 0 calc(25% - 11rem);
 }
 
+/* Autobuyer mode dropdowns (Big Crunch / Eternity): options fit on one line where possible and grow if they wrap */
+html.is-phone .c-autobuyer-box__mode-select {
+  height: auto;
+  min-height: 2.5rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  padding: 0.3rem 0.3rem;
+}
+
+html.is-phone .c-autobuyer-box__mode-select-header {
+  min-height: 4rem;
+}
+
 /* Infinity Upgrades: columns in a 2x2 layout with larger buttons that grow with their text */
 html.is-phone .l-infinity-upgrades-tab__grid {
   max-width: 100%;
@@ -9639,7 +9652,7 @@ html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:
   align-self: flex-end;
 }
 
-html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)), .c-autobuyer-box-row:has(> .c-autobuyer-box-row__intervalSlot > .o-autobuyer-input):has(> .c-autobuyer-box-row__toggleSlot > .o-autobuyer-input)) br {
+html.is-phone :is(.c-autobuyer-box-row:has(> .c-autobuyer-box-row__checkboxSlot:not(:empty)), .c-autobuyer-box-row:has(> .c-autobuyer-box-row__intervalSlot > .o-autobuyer-input):has(> .c-autobuyer-box-row__toggleSlot > .o-autobuyer-input)) br:not(.c-autobuyer-box__mode-select br) {
   display: none;
 }
 
