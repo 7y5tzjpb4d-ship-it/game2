@@ -9576,6 +9576,15 @@ html.is-phone .c-autobuyer-box__mode-select-header {
   min-height: 4rem;
 }
 
+/* The mode dropdown gets a wider slot so its current setting (e.g. "Seconds between Crunches") stays on one line */
+html.is-phone .c-autobuyer-box-row > .c-autobuyer-box-row__intervalSlot:has(.c-autobuyer-box__mode-select) {
+  flex: 0 0 22rem;
+}
+
+html.is-phone .c-autobuyer-box__mode-select {
+  white-space: nowrap;
+}
+
 /* Infinity Upgrades: columns in a 2x2 layout with larger buttons that grow with their text */
 html.is-phone .l-infinity-upgrades-tab__grid {
   max-width: 100%;
