@@ -12,9 +12,7 @@ export default {
     return {
       showContainer: false,
       showEP: false,
-      showNextEP: false,
       eternityPoints: new Decimal(0),
-      nextEP: new Decimal(0),
     };
   },
   methods: {
@@ -22,9 +20,7 @@ export default {
       this.showContainer = player.break || PlayerProgress.eternityUnlocked();
       this.showEP = PlayerProgress.eternityUnlocked();
       this.eternityPoints.copyFrom(Currency.eternityPoints.value.floor());
-      this.showNextEP = Player.canEternity && player.records.thisReality.maxEP.lt(100) &&
-        gainedEternityPoints().lt(100);
-      if (this.showNextEP) this.nextEP.copyFrom(requiredIPForEP(gainedEternityPoints().floor().toNumber() + 1));
+      // In this mod the "(Next EP at ... IP)" hint is not shown
     },
   },
 };
@@ -42,7 +38,6 @@ export default {
       You have
       <span class="c-game-header__ep-amount">{{ format(eternityPoints, 2) }}</span>
       {{ pluralize("Eternity Point", eternityPoints) }}.
-      <span v-if="showNextEP">(Next EP at {{ format(nextEP, 1) }} IP)</span>
     </div>
     <UnlockInfinityDimButton />
     <EternityButton />
