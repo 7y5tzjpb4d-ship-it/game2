@@ -646,13 +646,18 @@ export function finishProcessReality(realityProps) {
   player.records.thisEternity.realTime = 0;
   player.records.bestEternity.time = 999999999999;
   player.records.bestEternity.realTime = 999999999999;
-  if (!PelleUpgrade.keepEternityUpgrades.canBeApplied) player.eternityUpgrades.clear();
+  if (!PelleUpgrade.keepEternityUpgrades.canBeApplied && !NexusMilestone.keepEternityUpgrades.isReached) {
+    player.eternityUpgrades.clear();
+  }
   player.totalTickGained = 0;
-  if (!PelleUpgrade.keepEternityChallenges.canBeApplied) player.eternityChalls = {};
+  if (!PelleUpgrade.keepEternityChallenges.canBeApplied && !NexusMilestone.keepEternityChallenges.isReached) {
+    player.eternityChalls = {};
+  }
   player.reality.unlockedEC = 0;
   player.reality.lastAutoEC = 0;
   player.challenge.eternity.current = 0;
-  if (!PelleUpgrade.timeStudiesNoReset.canBeApplied) player.challenge.eternity.unlocked = 0;
+  const keepStudies = PelleUpgrade.timeStudiesNoReset.canBeApplied || NexusMilestone.keepTimeStudies.isReached;
+  if (!keepStudies) player.challenge.eternity.unlocked = 0;
   player.challenge.eternity.requirementBits = 0;
   player.respec = false;
   player.eterc8ids = 50;
@@ -666,13 +671,11 @@ export function finishProcessReality(realityProps) {
   player.records.thisReality.time = 0;
   player.records.thisReality.realTime = 0;
   player.records.thisReality.maxReplicanti = DC.D0;
-  if (!PelleUpgrade.timeStudiesNoReset.canBeApplied) Currency.timeTheorems.reset();
+  if (!keepStudies) Currency.timeTheorems.reset();
   player.celestials.v.STSpent = 0;
-  if (!PelleUpgrade.timeStudiesNoReset.canBeApplied) {
-    player.dilation.studies = [];
-    player.dilation.active = false;
-  }
-  if (!PelleUpgrade.dilationUpgradesNoReset.canBeApplied) {
+  if (!keepStudies) player.dilation.studies = [];
+  player.dilation.active = false;
+  if (!PelleUpgrade.dilationUpgradesNoReset.canBeApplied && !NexusMilestone.keepDilationUpgrades.isReached) {
     player.dilation.upgrades.clear();
     player.dilation.rebuyables = {
       1: 0,
@@ -683,7 +686,7 @@ export function finishProcessReality(realityProps) {
       13: 0
     };
   }
-  if (!PelleUpgrade.tachyonParticlesNoReset.canBeApplied) {
+  if (!PelleUpgrade.tachyonParticlesNoReset.canBeApplied && !NexusMilestone.keepTachyonParticles.isReached) {
     Currency.tachyonParticles.reset();
   }
   player.dilation.nextThreshold = DC.E3;
@@ -724,7 +727,7 @@ export function finishProcessReality(realityProps) {
   AchievementTimers.marathon2.reset();
   Currency.infinityPoints.reset();
 
-  if (RealityUpgrade(10).isBought) applyRUPG10();
+  if (RealityUpgrade(10).isBought || NexusMilestone.startBroken.isReached) applyRUPG10();
   else Tab.dimensions.antimatter.show();
 
   Lazy.invalidateAll();

@@ -48,8 +48,8 @@ export const dilationTimeStudies = [
       : "Unlock the Nexus"),
     cost: 1,
     requirement: () => TimeStudy.timeDimension(8).isBought &&
+      // In this mod there are no Perks, so the all-achievements requirement was dropped
       player.records.thisReality.maxEP.exponent >= 4000 &&
-      (Perk.firstPerk.isBought || Achievements.preReality.every(a => a.isUnlocked)) &&
       !Pelle.isDoomed
   }
 ];

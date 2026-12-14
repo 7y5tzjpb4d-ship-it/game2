@@ -16,7 +16,8 @@ export class DilationUpgradeAutobuyerState extends IntervaledAutobuyerState {
   }
 
   get isUnlocked() {
-    return Perk.autobuyerDilation.isEffectActive && !Pelle.isDoomed;
+    return (Perk.autobuyerDilation.isEffectActive || NexusSpeedMilestone.dilationAutobuyers.isReached) &&
+      !Pelle.isDoomed;
   }
 
   get resetTickOn() {

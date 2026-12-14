@@ -36,8 +36,7 @@ export default {
           total Time Theorems`;
       }
       if (this.id === 6) {
-        const achRows = Perk.firstPerk.isBought ? "" : ` and ${formatInt(13)} rows of Achievements`;
-        return `Requirement: ${format("1e4000")} Eternity Points${achRows}`;
+        return `Requirement: ${format("1e4000")} Eternity Points`;
       }
       return "";
     },
@@ -69,7 +68,7 @@ export default {
         case 5:
           return () => Tab.dimensions.time.show();
         case 6:
-          return () => Tab.reality.glyphs.show();
+          return () => Tab.nexus.upgrades.show();
         default:
           throw new Error("Unrecognized Dilation study was clicked");
       }

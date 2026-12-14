@@ -119,7 +119,8 @@ export function timeDimensionCommonMultiplier() {
       Pelle.isDoomed ? null : RealityUpgrade(22),
       AlchemyResource.dimensionality,
       PelleRifts.chaos
-    );
+    )
+    .times(NexusUpgrade.tdMult.effectValue);
 
   if (EternityChallenge(9).isRunning) {
     mult = mult.times(

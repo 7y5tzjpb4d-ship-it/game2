@@ -422,6 +422,10 @@ window.player = {
   nexus: {
     points: DC.D0,
     count: 0,
+    // Fastest Nexus in real time (ms), for the Nexus speed milestones
+    bestRealTime: 999999999999,
+    // Nexus Upgrade levels by id
+    upgrades: {},
   },
   reality: {
     realityMachines: DC.D0,

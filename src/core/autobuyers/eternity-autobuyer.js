@@ -54,7 +54,7 @@ export class EternityAutobuyerState extends AutobuyerState {
   }
 
   get hasAdditionalModes() {
-    return RealityUpgrade(13).isBought;
+    return RealityUpgrade(13).isBought || NexusSpeedMilestone.eternityModes.isReached;
   }
 
   autoEternitiesAvailable(considerMilestoneReached) {

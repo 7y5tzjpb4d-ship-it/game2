@@ -1,0 +1,76 @@
+<script>
+import NexusUpgradeButton from "./NexusUpgradeButton";
+
+export default {
+  name: "NexusUpgradesTab",
+  components: {
+    NexusUpgradeButton
+  },
+  data() {
+    return {
+      points: new Decimal(0),
+    };
+  },
+  computed: {
+    repeatable: () => NexusUpgrade.all.filter(u => u.isRepeatable),
+    oneTime: () => NexusUpgrade.all.filter(u => !u.isRepeatable),
+  },
+  methods: {
+    update() {
+      this.points.copyFrom(Currency.nexusPoints.value);
+    }
+  }
+};
+</script>
+
+<template>
+  <div class="l-nexus-tab">
+    <div class="c-nexus-tab__header">
+      You have
+      <span class="c-nexus-tab__points">{{ format(points, 2) }}</span>
+      {{ pluralize("Nexus Point", points) }}.
+    </div>
+    <div>Repeatable upgrades can be bought again and again; each purchase triples their cost.</div>
+    <div class="l-nexus-tab__grid">
+      <NexusUpgradeButton
+        v-for="upgrade in repeatable"
+        :key="upgrade.id"
+        :upgrade="upgrade"
+      />
+    </div>
+    <div class="l-nexus-tab__grid">
+      <NexusUpgradeButton
+        v-for="upgrade in oneTime"
+        :key="upgrade.id"
+        :upgrade="upgrade"
+      />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.l-nexus-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.c-nexus-tab__header {
+  font-size: 1.5rem;
+}
+
+.c-nexus-tab__points {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-reality);
+}
+
+.l-nexus-tab__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100rem;
+}
+</style>

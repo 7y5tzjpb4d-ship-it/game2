@@ -204,7 +204,7 @@ export const Tabs = (function() {
       Tab.challenges,
       Tab.infinity,
       Tab.eternity,
-      Tab.reality,
+      Tab.nexus,
       Tab.celestials,
       Tab.shop
     ],
@@ -214,7 +214,7 @@ export const Tabs = (function() {
       Tab.challenges,
       Tab.infinity,
       Tab.eternity,
-      Tab.reality,
+      Tab.nexus,
       Tab.celestials,
       Tab.achievements,
       Tab.statistics,
