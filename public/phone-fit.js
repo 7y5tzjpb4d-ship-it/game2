@@ -21,18 +21,31 @@
     return over;
   }
 
-  function fitTabs() {
+  // The elements the page scrolls in (the game UI scrolls inside .c-game-ui)
+  function scrollers() {
+    return [document.scrollingElement, document.querySelector(".c-game-ui")].filter(Boolean);
+  }
+
+  // fresh: measure from the unshrunk size (after switching tabs or resizing). Otherwise only shrink further if
+  // something sticks out: taking the zoom off and putting it back changes the page height for a moment, which made
+  // iOS Safari jump to the bottom of long tabs (e.g. Time Studies) while scrolling.
+  function fitTabs(fresh) {
+    const saved = scrollers().map(el => [el, el.scrollTop]);
     for (const el of document.querySelectorAll(TAB_CONTENT)) {
-      el.style.zoom = "";
+      if (fresh) el.style.zoom = "";
+      const current = Number(el.style.zoom) || 1;
       const width = el.getBoundingClientRect().width;
       const over = overflowOf(el);
       // Contents are centered, so they stick out by about the same amount on both sides
-      if (width > 0 && over > 1) el.style.zoom = String(width / (width + 2 * over));
+      if (width > 0 && over > 1) el.style.zoom = String(current * width / (width + 2 * over));
+    }
+    for (const [el, top] of saved) {
+      if (el.scrollTop !== top) el.scrollTop = top;
     }
   }
 
   // Check regularly (tab contents change as the game progresses) and right after any tap (e.g. switching tabs)
-  setInterval(fitTabs, 500);
-  document.addEventListener("click", () => setTimeout(fitTabs, 50), true);
-  window.addEventListener("resize", fitTabs);
+  setInterval(() => fitTabs(false), 500);
+  document.addEventListener("click", () => setTimeout(() => fitTabs(true), 50), true);
+  window.addEventListener("resize", () => fitTabs(true));
 }());
