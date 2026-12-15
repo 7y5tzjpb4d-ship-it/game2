@@ -49,6 +49,20 @@ export default {
         bestRate: new Decimal(0),
         bestRarity: 0,
       },
+      nexus: {
+        isUnlocked: false,
+        count: 0,
+        points: new Decimal(0),
+        hasBest: false,
+        bestReal: TimeSpan.zero,
+        this: TimeSpan.zero,
+        thisReal: TimeSpan.zero,
+        isAvailable: false,
+        pendingPoints: new Decimal(0),
+        milestones: 0,
+        speedMilestones: 0,
+        upgradeLevels: 0,
+      },
       matterScale: [],
       lastMatterTime: 0,
       paperclips: 0,
@@ -56,6 +70,8 @@ export default {
     };
   },
   computed: {
+    milestoneCount: () => NexusMilestone.all.length,
+    speedMilestoneCount: () => NexusSpeedMilestone.all.length,
     // These are here to avoid extra spaces in-game pre-reality and to get around codefactor 120-char limits in the
     // HTML template due to the fact that adding a linebreak also adds a space
     infinityCountString() {
@@ -140,6 +156,24 @@ export default {
         reality.thisReal.setFrom(records.thisReality.realTime);
         reality.bestRate.copyFrom(bestReality.RMmin);
         reality.bestRarity = Math.max(strengthToRarity(bestReality.glyphStrength), 0);
+      }
+      const nexus = this.nexus;
+      nexus.isUnlocked = progress.isNexusUnlocked && !isRealityUnlocked;
+      if (nexus.isUnlocked) {
+        nexus.count = player.nexus.count;
+        nexus.points.copyFrom(Currency.nexusPoints.value);
+        nexus.hasBest = player.nexus.bestRealTime < 999999999999;
+        nexus.bestReal.setFrom(player.nexus.bestRealTime);
+        nexus.this.setFrom(records.thisReality.time);
+        nexus.thisReal.setFrom(records.thisReality.realTime);
+        nexus.isAvailable = Nexus.isAvailable;
+        if (nexus.isAvailable) nexus.pendingPoints.copyFrom(Nexus.gainedPoints);
+        nexus.milestones = NexusMilestone.all.countWhere(m => m.isReached);
+        nexus.speedMilestones = NexusSpeedMilestone.all.countWhere(m => m.isReached);
+        nexus.upgradeLevels = NexusUpgrade.all.map(u => u.level).sum();
+        // Like Reality, real time is also shown once the Nexus is unlocked
+        infinity.thisReal.setFrom(records.thisInfinity.realTime);
+        eternity.thisReal.setFrom(records.thisEternity.realTime);
       }
       this.updateMatterScale();
 
@@ -245,7 +279,7 @@ export default {
       </div>
       <div>
         You have spent {{ infinity.this.toStringShort() }} in this Infinity.
-        <span v-if="reality.isUnlocked">
+        <span v-if="reality.isUnlocked || nexus.isUnlocked">
           ({{ infinity.thisReal.toStringShort() }} real time)
         </span>
       </div>
@@ -264,7 +298,9 @@ export default {
         Eternity
       </div>
       <div>
-        You have {{ eternityCountString }}<span v-if="reality.isUnlocked"> this Reality</span>.
+        You have {{ eternityCountString }}<span v-if="reality.isUnlocked"> this Reality</span><span
+          v-else-if="nexus.isUnlocked"
+        > this Nexus</span>.
       </div>
       <div v-if="infinity.projectedBanked.gt(0)">
         You will gain {{ formatDecimalAmount(infinity.projectedBanked.floor()) }}
@@ -278,17 +314,20 @@ export default {
         Your fastest Eternity was {{ eternity.best.toStringShort() }}.
       </div>
       <div v-else>
-        You have no fastest Eternity<span v-if="reality.isUnlocked"> this Reality</span>.
+        You have no fastest Eternity<span v-if="reality.isUnlocked"> this Reality</span><span
+          v-else-if="nexus.isUnlocked"
+        > this Nexus</span>.
       </div>
       <div>
         You have spent {{ eternity.this.toStringShort() }} in this Eternity.
-        <span v-if="reality.isUnlocked">
+        <span v-if="reality.isUnlocked || nexus.isUnlocked">
           ({{ eternity.thisReal.toStringShort() }} real time)
         </span>
       </div>
       <div>
         Your best Eternity Points per minute
         <span v-if="reality.isUnlocked">this Reality </span>
+        <span v-else-if="nexus.isUnlocked">this Nexus </span>
         is {{ format(eternity.bestRate, 2, 2) }}.
       </div>
       <br>
@@ -318,6 +357,36 @@ export default {
         Your best Reality Machines per minute is {{ format(reality.bestRate, 2, 2) }}.
       </div>
       <div>Your best Glyph rarity is {{ formatRarity(reality.bestRarity) }}.</div>
+      <br>
+    </div>
+    <div
+      v-if="nexus.isUnlocked"
+      class="c-stats-tab-subheader c-stats-tab-general"
+    >
+      <div class="c-stats-tab-title c-stats-tab-reality">
+        Nexus
+      </div>
+      <div>You have entered the Nexus {{ quantifyInt("time", nexus.count) }}.</div>
+      <div>You have {{ format(nexus.points, 2) }} {{ pluralize("Nexus Point", nexus.points) }}.</div>
+      <div v-if="nexus.hasBest">
+        Your fastest real-time Nexus was {{ nexus.bestReal.toStringShort() }}.
+      </div>
+      <div v-else>
+        You have no fastest real-time Nexus yet.
+      </div>
+      <div>
+        You have spent {{ nexus.this.toStringShort() }} in this Nexus.
+        ({{ nexus.thisReal.toStringShort() }} real time)
+      </div>
+      <div v-if="nexus.isAvailable">
+        Entering the Nexus now would give {{ format(nexus.pendingPoints, 2) }}
+        {{ pluralize("Nexus Point", nexus.pendingPoints) }}.
+      </div>
+      <div>
+        You have reached {{ formatInt(nexus.milestones) }}/{{ formatInt(milestoneCount) }} Nexus Milestones
+        and {{ formatInt(nexus.speedMilestones) }}/{{ formatInt(speedMilestoneCount) }} Speed Milestones.
+      </div>
+      <div>You have bought {{ quantifyInt("Nexus Upgrade level", nexus.upgradeLevels) }}.</div>
       <br>
     </div>
   </div>
