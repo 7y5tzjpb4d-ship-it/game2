@@ -76,6 +76,12 @@ export const EP = {
     isActive: () => RealityUpgrade(12).canBeApplied && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
+  nexusUpgrade: {
+    name: "Nexus Upgrade - Eternal Echo",
+    multValue: () => NexusUpgrade.epMult.effectValue,
+    isActive: () => NexusUpgrade.epMult.isBought,
+    icon: MultiplierTabIcons.UPGRADE("nexus"),
+  },
   pelle: {
     name: "Pelle Strike - Vacuum Rift",
     multValue: () => PelleRifts.vacuum.milestones[2].effectOrDefault(1),

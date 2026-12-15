@@ -80,6 +80,8 @@ export const MultiplierTabIcons = {
         return { symbol: `<b>Ψ</b>${icon}`, color: "var(--color-dilation)" };
       case "reality":
         return { symbol: `<b>Ϟ</b>${icon}`, color: "var(--color-reality)" };
+      case "nexus":
+        return { symbol: `<b>⬡</b>${icon}`, color: "var(--color-reality)" };
       case "imaginary":
         return { symbol: `<i class="far fa-lightbulb" />${icon}`, color: "var(--color-ra--base)" };
       default:

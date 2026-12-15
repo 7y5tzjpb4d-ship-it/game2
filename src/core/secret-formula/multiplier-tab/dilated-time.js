@@ -46,6 +46,12 @@ export const DT = {
     isActive: () => RealityUpgrade(1).canBeApplied && getDilationGainPerSecond().neq(0) && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
+  nexusUpgrade: {
+    name: "Nexus Upgrade - Dilated Current",
+    multValue: () => NexusUpgrade.dtMult.effectValue,
+    isActive: () => NexusUpgrade.dtMult.isBought && getDilationGainPerSecond().neq(0),
+    icon: MultiplierTabIcons.UPGRADE("nexus"),
+  },
   glyph: {
     name: "Glyph Effects",
     multValue: () => {

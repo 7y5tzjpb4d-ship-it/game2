@@ -56,6 +56,12 @@ export const replicanti = {
     isActive: () => PlayerProgress.realityUnlocked() && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
+  nexusUpgrade: {
+    name: "Nexus Upgrade - Replicant Surge",
+    multValue: () => NexusUpgrade.replicantiSpeed.effectValue,
+    isActive: () => NexusUpgrade.replicantiSpeed.isBought,
+    icon: MultiplierTabIcons.UPGRADE("nexus"),
+  },
   alchemy: {
     name: "Alchemy Resource - Replication",
     multValue: () => AlchemyResource.replication.effectOrDefault(1),

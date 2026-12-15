@@ -216,6 +216,13 @@ export const TD = {
     isActive: () => !Pelle.isDoomed && RealityUpgrade(22).canBeApplied,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
+  nexusUpgrade: {
+    name: "Nexus Upgrade - Temporal Anchor",
+    multValue: dim => Decimal.pow(NexusUpgrade.tdMult.effectValue,
+      dim ? 1 : MultiplierTabHelper.activeDimCount("TD")),
+    isActive: () => NexusUpgrade.tdMult.isBought,
+    icon: MultiplierTabIcons.UPGRADE("nexus"),
+  },
   glyph: {
     name: "Glyph Effects",
     powValue: () => getAdjustedGlyphEffect("timepow") * getAdjustedGlyphEffect("effarigdimensions"),
