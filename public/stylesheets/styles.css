@@ -2732,22 +2732,22 @@ br {
   cursor: pointer;
 }
 
+/* The invisible file input covers exactly its own button. It used to have a huge ::before to enlarge the hit area,
+   which iOS Safari does not clip, so taps on nearby buttons (eg. "Import save") opened the file picker instead. */
 .c-file-import-button {
   position: relative;
+  overflow: hidden;
 }
 
 .c-file-import {
   width: 100%;
-  height: 5.5rem;
+  height: 100%;
   position: absolute;
+  top: 0;
+  left: 0;
   opacity: 0;
-  margin: -1.9rem -2rem;
-}
-
-.c-file-import::before {
-  content: " ";
-  font-size: 100rem;
-  padding: 10rem 20rem;
+  margin: 0;
+  font-size: 0;
   cursor: pointer;
 }
 
