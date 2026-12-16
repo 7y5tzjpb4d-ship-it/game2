@@ -113,7 +113,7 @@ class BlackHoleState {
    * Exists to avoid recursion in calculation of whether the black hole is permanent.
    */
   get rawInterval() {
-    return this.intervalUpgrade.value * Achievement(145).effectOrDefault(1);
+    return this.intervalUpgrade.value;
   }
 
   /**
@@ -127,14 +127,14 @@ class BlackHoleState {
    * Multiplier to time the black hole gives when active.
    */
   get power() {
-    return this.powerUpgrade.value * Achievement(158).effectOrDefault(1);
+    return this.powerUpgrade.value;
   }
 
   /**
    * Amount of time the black hole is active for.
    */
   get duration() {
-    return this.durationUpgrade.value * Achievement(155).effectOrDefault(1);
+    return this.durationUpgrade.value;
   }
 
   get isUnlocked() {

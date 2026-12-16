@@ -213,7 +213,7 @@ export const discordRichPresence = {
     },
     {
       name: () => V.displayName,
-      hasReached: () => Achievement(151).isUnlocked,
+      hasReached: () => VUnlocks.vAchievementUnlock.isUnlocked,
       mainResource: () => `${format(player.reality.realityMachines, 2)} RM`,
       resourceList: [
         () => `Best GL: ${formatInt(player.records.bestReality.glyphLevel)}`,

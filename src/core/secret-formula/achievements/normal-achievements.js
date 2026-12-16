@@ -1018,12 +1018,13 @@ export const normalAchievements = [
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     reward: "Removes the downsides from Time Study 131 and 133 in the Active and Idle Time Study paths."
   },
+  // Rows 14 and 15 are Nexus achievements in this mod (Reality, Glyphs and Celestials do not exist)
   {
     id: 141,
-    name: "Snap back to reality",
-    description: "Make a new Reality.",
-    checkRequirement: () => true,
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
+    name: "A new nexus of possibilities",
+    description: "Enter the Nexus.",
+    checkRequirement: () => player.nexus.count >= 1,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     get reward() {
       return `${formatX(4)} Infinity Point gain, and increase the multiplier for buying ${formatInt(10)}
       Antimatter Dimensions by +${format(0.1, 0, 1)}.`;
@@ -1035,146 +1036,113 @@ export const normalAchievements = [
   },
   {
     id: 142,
-    name: "How does this work?",
-    description: "Unlock the automator.",
-    checkRequirement: () => Player.automatorUnlocked,
-    checkEvent: [GAME_EVENT.REALITY_RESET_AFTER, GAME_EVENT.REALITY_UPGRADE_BOUGHT, GAME_EVENT.PERK_BOUGHT,
-      GAME_EVENT.BLACK_HOLE_UNLOCKED],
+    name: "Second time's the charm",
+    get description() { return `Enter the Nexus ${formatInt(2)} times.`; },
+    checkRequirement: () => player.nexus.count >= 2,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     get reward() { return `Dimension Boosts are ${formatPercents(0.5)} stronger.`; },
     effect: 1.5,
   },
   {
     id: 143,
-    name: "Yo dawg, I heard you liked reskins...",
-    get description() {
-      return `Have all your Eternities in your past ${formatInt(10)} Eternities be at least
-      ${format(Decimal.NUMBER_MAX_VALUE, 1, 0)} times higher Eternity Points than the previous one.`;
-    },
-    checkRequirement: () => {
-      if (player.records.recentEternities.some(i => i[0] === Number.MAX_VALUE)) return false;
-      const eternities = player.records.recentEternities.map(run => run[2]);
-      for (let i = 0; i < eternities.length - 1; i++) {
-        if (eternities[i].lt(eternities[i + 1].times(Decimal.NUMBER_MAX_VALUE))) return false;
-      }
-      return true;
-    },
-    checkEvent: GAME_EVENT.ETERNITY_RESET_AFTER,
+    name: "Third Nexus's a crowd",
+    get description() { return `Enter the Nexus ${formatInt(3)} times.`; },
+    checkRequirement: () => player.nexus.count >= 3,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     reward: "Galaxies no longer reset Dimension Boosts."
   },
   {
     id: 144,
-    name: "Is this an Interstellar reference?",
-    description: "Unlock the Black Hole.",
-    checkRequirement: () => BlackHole(1).isUnlocked,
-    checkEvent: GAME_EVENT.BLACK_HOLE_UNLOCKED,
+    name: "Pocket change",
+    get description() { return `Have ${formatInt(10)} Nexus Points at once.`; },
+    checkRequirement: () => Currency.nexusPoints.gte(10),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 145,
-    name: "Are you sure these are the right way around?",
-    description: "Have either Black Hole interval smaller than its duration.",
-    checkRequirement: () => BlackHoles.list.some(bh => bh.interval < bh.duration),
-    checkEvent: GAME_EVENT.BLACK_HOLE_UPGRADE_BOUGHT,
-    get reward() { return `Black Hole intervals are ${formatPercents(0.1)} shorter.`; },
-    effect: 0.9
+    name: "One of each, please",
+    description: "Buy every one-time Nexus Upgrade.",
+    checkRequirement: () => NexusUpgrade.all.filter(u => u.group === "single").every(u => u.isBought),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 146,
-    name: "Perks of living",
-    description: "Have all Perks bought.",
-    checkRequirement: () => player.reality.perks.size === Perks.all.length,
-    checkEvent: GAME_EVENT.PERK_BOUGHT,
-    get reward() { return `+${formatPercents(0.01)} Glyph rarity.`; },
-    effect: 1
+    name: "Level grinder",
+    get description() { return `Have any repeatable Nexus Upgrade at level ${formatInt(5)}.`; },
+    checkRequirement: () => NexusUpgrade.all.some(u => u.group === "repeat" && u.level >= 5),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 147,
-    name: "Master of Reality",
-    description: "Have all Reality upgrades bought.",
-    checkRequirement: () => RealityUpgrades.allBought,
-    checkEvent: GAME_EVENT.REALITY_UPGRADE_BOUGHT,
-    reward: "Unlock Teresa, the Celestial of Reality."
+    name: "Good vibrations",
+    description: "Buy a Resonance upgrade.",
+    checkRequirement: () => NexusUpgrade.all.some(u => u.group === "pow" && u.isBought),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 148,
-    name: "Royal flush",
-    description: "Reality with one of each basic Glyph type.",
-    checkRequirement: () => BASIC_GLYPH_TYPES
-      .every(type => Glyphs.activeList.some(g => g.type === type)),
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
-    reward: "Gained Glyph level is increased by number of distinct Glyph types equipped.",
-    effect: () => (new Set(Glyphs.activeWithoutCompanion.map(g => g.type))).size,
-    formatEffect: value => `+${formatInt(value)}`
+    name: "Milestone maniac",
+    description: "Reach every Nexus Milestone.",
+    checkRequirement: () => NexusMilestone.all.every(m => m.isReached),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 151,
-    name: "You really didn't need it anyway",
-    get description() {
-      return `Get ${formatInt(800)} Antimatter Galaxies without
-      buying 8th Antimatter Dimensions in your current Infinity.`;
-    },
-    checkRequirement: () => player.galaxies >= 800 && player.requirementChecks.infinity.noAD8,
-    checkEvent: GAME_EVENT.GALAXY_RESET_AFTER,
-    reward: "Unlock V, the Celestial of Achievements."
+    name: "Under a day",
+    get description() { return `Enter the Nexus in under ${formatInt(24)} hours (real time).`; },
+    checkRequirement: () => player.nexus.bestRealTime <= 24 * 3600 * 1000,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 152,
-    name: "Y'all got any more of them Glyphs?",
-    get description() { return `Have ${formatInt(100)} Glyphs in your inventory.`; },
-    checkRequirement: () => Glyphs.inventoryList.length >= 100,
-    checkEvent: GAME_EVENT.GLYPHS_CHANGED
+    name: "Shift work",
+    get description() { return `Enter the Nexus in under ${formatInt(6)} hours (real time).`; },
+    checkRequirement: () => player.nexus.bestRealTime <= 6 * 3600 * 1000,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 153,
-    name: "More like \"reallydoesn'tmatter\"",
-    description: "Reality without producing antimatter.",
-    checkRequirement: () => player.requirementChecks.reality.noAM,
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
+    name: "Hoarder of the Nexus",
+    get description() { return `Have ${formatInt(100)} Nexus Points at once.`; },
+    checkRequirement: () => Currency.nexusPoints.gte(100),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 154,
-    name: "I am speed",
-    get description() { return `Reality in under ${formatInt(5)} seconds (game time).`; },
-    checkRequirement: () => Time.thisReality.totalSeconds <= 5,
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
-    get reward() { return `${formatPercents(0.1)} chance each Reality of ${formatX(2)} Realities and Perk Points.`; },
-    effect: 0.1
+    name: "Express lane",
+    get description() { return `Enter the Nexus in under ${formatInt(2)} hours (real time).`; },
+    checkRequirement: () => player.nexus.bestRealTime <= 2 * 3600 * 1000,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 155,
-    name: "Achievement #15983",
-    get description() { return `Play for ${formatFloat(13.7, 1)} billion years.`; },
-    checkRequirement: () => Time.totalTimePlayed.totalYears > 13.7e9,
+    name: "I am speed",
+    get description() { return `Enter the Nexus in under ${formatInt(30)} minutes (real time).`; },
+    checkRequirement: () => player.nexus.bestRealTime <= 30 * 60 * 1000,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
-    get reward() { return `Black Hole durations are ${formatPercents(0.1)} longer.`; },
-    effect: 1.1
   },
   {
     id: 156,
-    name: "College Dropout",
-    description: "Reality without buying Time Theorems.",
-    checkRequirement: () => player.requirementChecks.reality.noPurchasedTT,
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
-    get reward() { return `Gain ${formatX(2.5, 0, 1)} generated Time Theorems, and a free coupon to McDonalds™️.`; },
+    name: "Theorem collector",
+    get description() { return `Have ${formatInt(100000)} total Time Theorems.`; },
+    checkRequirement: () => Currency.timeTheorems.max.gte(1e5),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    get reward() { return `Gain ${formatX(2.5, 0, 1)} generated Time Theorems.`; },
     effect: 2.5
   },
   {
     id: 157,
-    name: "It's super effective!",
-    get description() { return `Get a Glyph with ${formatInt(4)} effects.`; },
-    checkRequirement: () => Glyphs.activeList.concat(Glyphs.inventoryList).map(
-      glyph => getGlyphEffectsFromBitmask(glyph.effects, 0, 0)
-        .filter(effect => effect.isGenerated).length
-    ).max() >= 4,
-    checkEvent: GAME_EVENT.GLYPHS_CHANGED
+    name: "Beyond the threshold",
+    get description() { return `Reach ${formatPostBreak(DC.E6000)} Eternity Points.`; },
+    checkRequirement: () => Currency.eternityPoints.gte(DC.E6000),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 158,
-    name: "Bruh, are you like, inside the hole?",
-    description: "Make both Black Holes permanent.",
-    checkRequirement: () => BlackHole(1).isPermanent && BlackHole(2).isPermanent,
-    checkEvent: GAME_EVENT.BLACK_HOLE_UPGRADE_BOUGHT,
-    get reward() { return `Black Hole power increased by ${formatPercents(0.1)}.`; },
-    effect: 1.1
+    name: "Perfect harmony",
+    description: "Max every Resonance upgrade.",
+    checkRequirement: () => NexusUpgrade.all.filter(u => u.group === "pow").every(u => u.isMaxed),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 161,

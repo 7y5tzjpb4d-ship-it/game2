@@ -1494,7 +1494,7 @@ ${VUnlocks.vAchievementUnlock.isUnlocked
       Celestial.`
     : "<span style='color: var(--color-bad);'>(unlock V's Reality to see further details)</span>"}
 `,
-      isUnlocked: () => Achievement(151).isUnlocked,
+      isUnlocked: () => VUnlocks.vAchievementUnlock.isUnlocked,
       tags: ["reality", "lategame", "endgame", "girlfriend", "challenges", "achievement", "space", "theorems",
         "study", "triad", "celestial"],
       tab: "celestials/v"

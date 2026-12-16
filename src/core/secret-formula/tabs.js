@@ -411,7 +411,7 @@ export const tabs = [
         name: "V",
         symbol: "⌬",
         component: "VTab",
-        condition: () => Achievement(151).isUnlocked,
+        condition: () => VUnlocks.vAchievementUnlock.isUnlocked,
         id: 4,
         hidable: true,
       },

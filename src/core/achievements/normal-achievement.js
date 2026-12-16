@@ -2,6 +2,8 @@ import { GameMechanicState } from "../game-mechanics";
 
 import { SteamRuntime } from "@/steam";
 
+const FIRST_FUTURE_ACHIEVEMENT_ROW = 16;
+
 class AchievementState extends GameMechanicState {
   constructor(config) {
     super(config);
@@ -32,7 +34,13 @@ class AchievementState extends GameMechanicState {
     return this.row < 18;
   }
 
+  // Rows from here on belong to later chapters of the Nexus mod; they can't be shown or unlocked yet
+  get isFutureChapter() {
+    return this.row >= FIRST_FUTURE_ACHIEVEMENT_ROW;
+  }
+
   get isUnlocked() {
+    if (this.isFutureChapter) return false;
     return (player.achievementBits[this.row - 1] & this._bitmask) !== 0;
   }
 
@@ -55,7 +63,7 @@ class AchievementState extends GameMechanicState {
   }
 
   unlock(auto) {
-    if (this.isUnlocked) return;
+    if (this.isUnlocked || this.isFutureChapter) return;
     player.achievementBits[this.row - 1] |= this._bitmask;
     if (this.id === 85 || this.id === 93) {
       Autobuyer.bigCrunch.bumpAmount(4);
@@ -94,7 +102,7 @@ export const Achievements = {
   /**
    * @type {AchievementState[]}
    */
-  all: Achievement.index.compact(),
+  all: Achievement.index.compact().filter(a => !a.isFutureChapter),
 
   /**
    * @type {AchievementState[]}
@@ -183,6 +191,15 @@ export const Achievements = {
     }
   }
 };
+
+// Rows 14 and above used to be Reality achievements; a few of them (eg. 143, 151) could be earned before Reality,
+// so clear them once on older saves. The new Nexus achievements are rechecked every tick.
+EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => {
+  if ((player.nexus.achievementVersion ?? 0) >= 1) return;
+  for (let row = 14; row <= player.achievementBits.length; row++) player.achievementBits[row - 1] = 0;
+  player.nexus.achievementVersion = 1;
+  Achievements._power.invalidate();
+});
 
 EventHub.logic.on(GAME_EVENT.PERK_BOUGHT, () => {
   player.reality.achTimer = Math.clampMax(player.reality.achTimer, Achievements.period);

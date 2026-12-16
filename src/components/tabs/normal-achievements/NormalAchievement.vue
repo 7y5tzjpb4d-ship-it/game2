@@ -43,7 +43,12 @@ export default {
     config() {
       return this.achievement.config;
     },
+    // Nexus achievements (rows 14-15) have no artwork yet: the original images carry the old Reality names
+    isNexusTile() {
+      return this.achievement.row === 14 || this.achievement.row === 15;
+    },
     styleObject() {
+      if (this.isNexusTile) return { "background-image": "none" };
       return {
         "background-position": `-${(this.achievement.column - 1) * 104}px -${(this.achievement.row - 1) * 104}px`
       };
@@ -180,6 +185,12 @@ export default {
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
+    <div
+      v-if="isNexusTile"
+      class="o-achievement__nexus-name"
+    >
+      {{ processedName }}
+    </div>
     <HintText
       :key="garbleKey"
       type="achievements"
@@ -235,6 +246,26 @@ export default {
 </template>
 
 <style scoped>
+.o-achievement__nexus-name {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #0b4d12;
+  padding: 0.6rem;
+  pointer-events: none;
+}
+
+.o-achievement--unlocked .o-achievement__nexus-name {
+  color: black;
+}
+
 .o-achievement-time {
   font-weight: bold;
   color: var(--color-accent);
