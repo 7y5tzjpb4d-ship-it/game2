@@ -1,5 +1,7 @@
 # Antimatter Dimensions
 
+> **Nexus MOD**: この MOD の全体構成メモは [docs/NEXUS_MOD.md](docs/NEXUS_MOD.md) にあります。
+
 ## Run
 
 To run the game locally, you will need to install
