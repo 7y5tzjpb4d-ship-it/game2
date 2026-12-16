@@ -39,6 +39,7 @@ export const Nexus = {
 
   reset() {
     if (!this.isAvailable) return;
+    EventHub.dispatch(GAME_EVENT.NEXUS_RESET_BEFORE);
     const gained = this.gainedPoints;
     const realTime = player.records.thisReality.realTime;
     Currency.nexusPoints.add(gained);

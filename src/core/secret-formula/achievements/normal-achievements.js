@@ -1123,10 +1123,10 @@ export const normalAchievements = [
   },
   {
     id: 156,
-    name: "Theorem collector",
-    get description() { return `Have ${formatInt(100000)} total Time Theorems.`; },
-    checkRequirement: () => Currency.timeTheorems.max.gte(1e5),
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    name: "College Dropout",
+    description: "Enter the Nexus without buying Time Theorems.",
+    checkRequirement: () => player.requirementChecks.reality.noPurchasedTT,
+    checkEvent: GAME_EVENT.NEXUS_RESET_BEFORE,
     get reward() { return `Gain ${formatX(2.5, 0, 1)} generated Time Theorems.`; },
     effect: 2.5
   },
