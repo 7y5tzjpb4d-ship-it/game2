@@ -287,13 +287,13 @@ const nexusUpgradeConfigs = [
     id: "ttCost",
     name: "Theorem Forge",
     group: "repeat",
-    // Each level is worth about +3 TT from antimatter, +5 from IP and +33 from EP (log10 divisor per level below)
-    description: () => `Divide Time Theorem costs: Antimatter by ${formatPostBreak(Decimal.pow10(60000))},
-      IP by ${formatPostBreak(Decimal.pow10(500))}, EP by ${format(1e10)}`,
+    // Each level is worth about +2 TT from antimatter, +3 from IP and +20 from EP (log10 divisor per level below)
+    description: () => `Divide Time Theorem costs: Antimatter by ${formatPostBreak(Decimal.pow10(40000))},
+      IP by ${formatPostBreak(Decimal.pow10(300))}, EP by ${format(1e6)}`,
     effect: level => ({
-      am: Decimal.pow10(60000 * level),
-      ip: Decimal.pow10(500 * level),
-      ep: Decimal.pow10(10 * level),
+      am: Decimal.pow10(40000 * level),
+      ip: Decimal.pow10(300 * level),
+      ep: Decimal.pow10(6 * level),
     }),
     formatEffect: value => `/${formatPostBreak(value.am)}, /${formatPostBreak(value.ip)}, /${format(value.ep)}`,
     cost: scaledCost(2, 3),
