@@ -12,6 +12,7 @@ export default {
       level: 0,
       isMaxed: false,
       isAffordable: false,
+      isUnlocked: true,
       cost: 0,
       effectText: "",
     };
@@ -29,7 +30,12 @@ export default {
         "c-nexus-upgrade--bought": this.isMaxed,
         "c-nexus-upgrade--available": !this.isMaxed && this.isAffordable,
         "c-nexus-upgrade--unavailable": !this.isMaxed && !this.isAffordable,
+        "c-nexus-upgrade--locked": !this.isUnlocked,
       };
+    },
+    levelText() {
+      const max = this.upgrade.maxLevel;
+      return Number.isFinite(max) ? `${formatInt(this.level)}/${formatInt(max)}` : formatInt(this.level);
     }
   },
   methods: {
@@ -38,6 +44,7 @@ export default {
       this.level = upgrade.level;
       this.isMaxed = upgrade.isMaxed;
       this.isAffordable = upgrade.isAffordable;
+      this.isUnlocked = upgrade.isUnlocked;
       this.cost = upgrade.cost;
       this.effectText = upgrade.isRepeatable ? this.config.formatEffect(upgrade.effectValue) : "";
     }
@@ -55,10 +62,13 @@ export default {
     </div>
     <div>{{ description }}</div>
     <div v-if="upgrade.isRepeatable">
-      Level {{ formatInt(level) }} (currently {{ effectText }})
+      Level {{ levelText }} (currently {{ effectText }})
     </div>
     <div v-if="isMaxed">
-      Bought
+      {{ upgrade.isRepeatable ? "Maxed" : "Bought" }}
+    </div>
+    <div v-else-if="!isUnlocked">
+      Locked
     </div>
     <div v-else>
       Cost: {{ quantifyInt("Nexus Point", cost) }}
@@ -101,6 +111,10 @@ export default {
   color: black;
   background-color: var(--color-reality);
   cursor: default;
+}
+
+.c-nexus-upgrade--locked {
+  opacity: 0.5;
 }
 
 .c-nexus-upgrade--unavailable {

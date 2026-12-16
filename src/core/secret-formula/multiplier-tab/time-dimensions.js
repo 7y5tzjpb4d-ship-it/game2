@@ -217,10 +217,11 @@ export const TD = {
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
   nexusUpgrade: {
-    name: "Nexus Upgrade - Temporal Anchor",
+    name: "Nexus Upgrades - Temporal Anchor/Resonance",
     multValue: dim => Decimal.pow(NexusUpgrade.tdMult.effectValue,
       dim ? 1 : MultiplierTabHelper.activeDimCount("TD")),
-    isActive: () => NexusUpgrade.tdMult.isBought,
+    powValue: () => NexusUpgrade.tdPow.effectValue,
+    isActive: () => NexusUpgrade.tdMult.isBought || NexusUpgrade.tdPow.isBought,
     icon: MultiplierTabIcons.UPGRADE("nexus"),
   },
   glyph: {

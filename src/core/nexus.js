@@ -157,6 +157,12 @@ export const NexusSpeedMilestone = nexusSpeedMilestoneConfigs.mapToObject(
 NexusSpeedMilestone.all = Object.values(NexusSpeedMilestone);
 
 // Nexus Upgrades, bought with Nexus Points. Repeatable ones have a level; one-time ones have a level of 0 or 1.
+function scaledCost(base, growth) {
+  return level => (level <= 10
+    ? base * growth ** level
+    : base * growth ** 10 * 10 ** (level - 10));
+}
+
 class NexusUpgradeState {
   constructor(config) {
     this.config = config;
@@ -164,7 +170,18 @@ class NexusUpgradeState {
 
   get id() { return this.config.id; }
 
-  get isRepeatable() { return this.config.repeatable === true; }
+  get group() { return this.config.group; }
+
+  get isRepeatable() { return this.config.group !== "single"; }
+
+  get maxLevel() {
+    if (this.config.group === "single") return 1;
+    return this.config.maxLevel ?? Infinity;
+  }
+
+  get isUnlocked() {
+    return this.config.isUnlocked === undefined || this.config.isUnlocked();
+  }
 
   get level() {
     return player.nexus.upgrades[this.id] ?? 0;
@@ -179,7 +196,7 @@ class NexusUpgradeState {
   }
 
   get isMaxed() {
-    return !this.isRepeatable && this.isBought;
+    return this.level >= this.maxLevel;
   }
 
   get cost() {
@@ -187,7 +204,7 @@ class NexusUpgradeState {
   }
 
   get isAffordable() {
-    return !this.isMaxed && Currency.nexusPoints.gte(this.cost);
+    return this.isUnlocked && !this.isMaxed && Currency.nexusPoints.gte(this.cost);
   }
 
   get effectValue() {
@@ -199,62 +216,142 @@ class NexusUpgradeState {
     Currency.nexusPoints.subtract(this.cost);
     this.level++;
     GameCache.timeDimensionCommonMultiplier.invalidate();
+    GameCache.infinityDimensionCommonMultiplier.invalidate();
+    GameCache.antimatterDimensionFinalMultipliers.invalidate();
+    GameCache.totalIPMult.invalidate();
     return true;
   }
 }
+
+const powUnlock = () => player.nexus.count >= 5;
 
 const nexusUpgradeConfigs = [
   {
     id: "epMult",
     name: "Eternal Echo",
-    repeatable: true,
+    group: "repeat",
     description: () => `Multiply Eternity Point gain by ${formatX(5)}`,
     effect: level => Decimal.pow(5, level),
     formatEffect: value => formatX(value, 2),
-    cost: level => 3 ** level,
+    cost: scaledCost(1, 3),
+  },
+  {
+    id: "ipMult",
+    name: "Infinite Reservoir",
+    group: "repeat",
+    description: () => `Multiply Infinity Point gain by ${formatX(1e10)}`,
+    effect: level => Decimal.pow(1e10, level),
+    formatEffect: value => formatX(value, 2),
+    cost: scaledCost(1, 3),
+  },
+  {
+    id: "idMult",
+    name: "Boundless Lattice",
+    group: "repeat",
+    description: () => `Multiply all Infinity Dimensions by ${formatX(1e10)}`,
+    effect: level => Decimal.pow(1e10, level),
+    formatEffect: value => formatX(value, 2),
+    cost: scaledCost(1, 3),
   },
   {
     id: "tdMult",
     name: "Temporal Anchor",
-    repeatable: true,
+    group: "repeat",
     description: () => `Multiply all Time Dimensions by ${formatX(100)}`,
     effect: level => Decimal.pow(100, level),
     formatEffect: value => formatX(value, 2),
-    cost: level => 3 ** level,
+    cost: scaledCost(1, 3),
   },
   {
     id: "dtMult",
     name: "Dilated Current",
-    repeatable: true,
+    group: "repeat",
     description: () => `Multiply Dilated Time gain by ${formatX(3)}`,
     effect: level => Decimal.pow(3, level),
     formatEffect: value => formatX(value, 2),
-    cost: level => 2 * 3 ** level,
+    cost: scaledCost(2, 3),
+  },
+  {
+    id: "eternityMult",
+    name: "Eternal Cascade",
+    group: "repeat",
+    description: () => `Multiply Eternities gained by ${formatX(3)}`,
+    effect: level => Decimal.pow(3, level),
+    formatEffect: value => formatX(value, 2),
+    cost: scaledCost(2, 3),
+  },
+  {
+    id: "ttCost",
+    name: "Theorem Forge",
+    group: "repeat",
+    description: () => `Divide Time Theorem costs (Antimatter, IP and EP) by ${format(1e5)}`,
+    effect: level => Decimal.pow(1e5, level),
+    formatEffect: value => `/${format(value, 2)}`,
+    cost: scaledCost(2, 3),
+  },
+  {
+    id: "tpMult",
+    name: "Tachyon Lens",
+    group: "repeat",
+    description: () => `Multiply Tachyon Particle gain by ${formatX(2)}`,
+    effect: level => Decimal.pow(2, level),
+    formatEffect: value => formatX(value, 2),
+    cost: scaledCost(4, 3),
   },
   {
     id: "headStart",
     name: "Head Start",
-    description: () => `Start every Nexus with ${format(1e15)} Eternity Points`,
-    effect: () => DC.E15,
-    cost: () => 2,
+    group: "repeat",
+    description: () => `Start every Nexus with Eternity Points (${formatX(1e15)} per level, from ${format(1e15)})`,
+    effect: level => Decimal.pow(1e15, level),
+    formatEffect: value => format(value, 2),
+    cost: scaledCost(2, 3),
+  },
+  {
+    id: "adPow",
+    name: "Antimatter Resonance",
+    group: "pow",
+    maxLevel: 10,
+    isUnlocked: powUnlock,
+    description: () => `Raise Antimatter Dimension multipliers to a power (+${format(0.005, 3, 3)} per level)`,
+    effect: level => 1 + 0.005 * level,
+    formatEffect: value => formatPow(value, 3, 3),
+    cost: level => 5 * 5 ** level,
+  },
+  {
+    id: "idPow",
+    name: "Infinite Resonance",
+    group: "pow",
+    maxLevel: 10,
+    isUnlocked: powUnlock,
+    description: () => `Raise Infinity Dimension multipliers to a power (+${format(0.005, 3, 3)} per level)`,
+    effect: level => 1 + 0.005 * level,
+    formatEffect: value => formatPow(value, 3, 3),
+    cost: level => 5 * 5 ** level,
+  },
+  {
+    id: "tdPow",
+    name: "Temporal Resonance",
+    group: "pow",
+    maxLevel: 10,
+    isUnlocked: powUnlock,
+    description: () => `Raise Time Dimension multipliers to a power (+${format(0.005, 3, 3)} per level)`,
+    effect: level => 1 + 0.005 * level,
+    formatEffect: value => formatPow(value, 3, 3),
+    cost: level => 8 * 5 ** level,
   },
   {
     id: "replicantiSpeed",
     name: "Replicant Surge",
+    group: "single",
     description: () => `Replicanti grow ${formatX(3)} faster`,
     effect: level => (level > 0 ? 3 : 1),
     cost: () => 3,
   },
   {
-    id: "tpMult",
-    name: "Tachyon Lens",
-    description: () => `Multiply Tachyon Particle gain by ${formatX(2)}`,
-    effect: level => (level > 0 ? 2 : 1),
-    cost: () => 4,
-  },
-  {
     id: "npMult",
     name: "Nexus Resonance",
+    group: "single",
     description: () => `Multiply Nexus Point gain by ${formatX(2)}`,
     effect: level => (level > 0 ? 2 : 1),
     cost: () => 6,

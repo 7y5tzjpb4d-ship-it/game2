@@ -95,6 +95,12 @@ export const IP = {
     isActive: () => Ra.unlocks.unlockGlyphAlchemy.canBeApplied,
     icon: MultiplierTabIcons.ALCHEMY,
   },
+  nexusUpgrade: {
+    name: "Nexus Upgrade - Infinite Reservoir",
+    multValue: () => NexusUpgrade.ipMult.effectValue,
+    isActive: () => NexusUpgrade.ipMult.isBought,
+    icon: MultiplierTabIcons.UPGRADE("nexus"),
+  },
   pelle: {
     name: "Pelle Strike - Vacuum Rift",
     multValue: () => DC.D1.timesEffectsOf(PelleRifts.vacuum),

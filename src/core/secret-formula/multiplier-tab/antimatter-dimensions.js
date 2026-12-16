@@ -346,6 +346,12 @@ export const AD = {
     isActive: () => Ra.unlocks.unlockGlyphAlchemy.canBeApplied && !EternityChallenge(11).isRunning,
     icon: MultiplierTabIcons.ALCHEMY,
   },
+  nexusUpgrade: {
+    name: "Nexus Upgrade - Antimatter Resonance",
+    powValue: () => NexusUpgrade.adPow.effectValue,
+    isActive: () => NexusUpgrade.adPow.isBought && !EternityChallenge(11).isRunning,
+    icon: MultiplierTabIcons.UPGRADE("nexus"),
+  },
   pelle: {
     name: "Pelle Upgrades",
     multValue: dim => Decimal.pow(PelleUpgrade.antimatterDimensionMult.effectOrDefault(1),

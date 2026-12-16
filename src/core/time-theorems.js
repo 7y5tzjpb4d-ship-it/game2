@@ -21,7 +21,9 @@ export class TimeTheoremPurchaseType {
   */
   get currency() { throw new NotImplementedError(); }
 
-  get cost() { return this.costBase.times(this.costIncrement.pow(this.amount)); }
+  get cost() { return this.costBase.times(this.costIncrement.pow(this.amount)).div(this.costDivisor); }
+
+  get costDivisor() { return NexusUpgrade.ttCost.effectValue; }
 
   /**
    * @abstract
@@ -104,7 +106,7 @@ TimeTheoremPurchaseType.ep = new class extends TimeTheoremPurchaseType {
 
   bulkCost(amount) {
     if (Perk.ttFree.canBeApplied) return this.cost.times(this.costIncrement.pow(amount - 1));
-    return this.costIncrement.pow(amount + this.amount).subtract(this.cost);
+    return this.costIncrement.pow(amount + this.amount).div(this.costDivisor).subtract(this.cost);
   }
 }();
 
