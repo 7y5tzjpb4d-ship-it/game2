@@ -215,6 +215,8 @@ class NexusUpgradeState {
     if (!this.isAffordable) return false;
     Currency.nexusPoints.subtract(this.cost);
     this.level++;
+    // Head Start also applies right away, so buying it after a Nexus helps the current run too
+    if (this.id === "headStart") Currency.eternityPoints.bumpTo(this.effectValue);
     GameCache.timeDimensionCommonMultiplier.invalidate();
     GameCache.infinityDimensionCommonMultiplier.invalidate();
     GameCache.antimatterDimensionFinalMultipliers.invalidate();
@@ -302,7 +304,7 @@ const nexusUpgradeConfigs = [
     id: "headStart",
     name: "Head Start",
     group: "repeat",
-    description: () => `Start every Nexus with Eternity Points (${formatX(1e15)} per level, from ${format(1e15)})`,
+    description: () => `Start every Nexus with Eternity Points (${formatX(1e15)} per level, from ${format(1e15)}); also applies on purchase`,
     effect: level => Decimal.pow(1e15, level),
     formatEffect: value => format(value, 2),
     cost: scaledCost(2, 3),
