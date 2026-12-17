@@ -65,28 +65,28 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | Infinite Reservoir | IP ×1e10 | 1×3^Lv |
 | Boundless Lattice | 全 ID ×1e10 | 1×3^Lv |
 | Temporal Anchor | 全 TD ×100 | 1×3^Lv |
-| Dilated Current | DT ×3 | 2×3^Lv |
+| Dilated Current | DT ×3 | 1×3^Lv |
 | Eternal Cascade | 獲得 Eternity 数 ×3 | 2×3^Lv |
-| Tachyon Lens | TP ×2 | 4×3^Lv |
-| Head Start | 開始 EP 1e15^Lv（購入時にも即適用） | 2×3^Lv |
+| Tachyon Lens | TP ×2 | 1×3^Lv |
 | Antimatter Resonance | AD 倍率 ^(1+0.01×Lv)・Lv100 まで（最大 ^2） | 6×4^Lv |
 | Infinite Resonance | ID 倍率 ^(1+0.01×Lv)・Lv100 まで | 20×4^Lv |
 | Temporal Resonance | TD 倍率 ^(1+0.01×Lv)・Lv100 まで | 30×4^Lv |
 | Replicant Surge | Replicanti の成長 ×3 | 3×3^Lv |
-| Theorem Forge | TT 価格を AM ÷1e40000、IP ÷1e300、EP ÷1e6（1Lv で毎周回 約25 TT がほぼタダ） | 5×3^Lv |
 | Nexus Resonance | NP ×2 | 6×3^Lv |
 
 Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、繰り返しグループに統合し上限を Lv100 にした。解放条件（Nexus 5 回）は撤廃。効果は 1 Lv あたり +0.01（以前は +0.005）。価格は初 Nexus 直前の実測倍率（1 Lv あたり AD ≈ IP×1e19 相当、ID ≈ ×1e63、TD ≈ ×1e39。Lattice は ×1e10/Lv、Anchor は ×100/Lv）から決めた。序盤の周回ではほぼ効かないため、ID/TD は高め。
 
 以前あった「買い切り（One-time）」区分（Replicant Surge・Theorem Forge・Nexus Resonance、価格 3/5/6）は廃止し、3 つとも繰り返し購入に変更した（初期価格は据え置き）。
 
+その後 **Head Start と Theorem Forge は削除**（セーブ読み込み時に使った NP を返却）。Dilation の 2 つ（Dilated Current・Tachyon Lens）は初期価格を 1 に下げた。
+
 ### 調整の経緯
 
-- **Theorem Forge**
+- **Theorem Forge**（削除済み）
   - 価格を割る効果は「その分の TT を最初から持っている」のと同じで、1Lv あたり一定数の TT が増える計算になる。
   - ÷1e5（約 +17 TT）は弱いという判断になった。
   - その後 約 +130、+41、+25 TT/Lv と調整し、「約 +25 TT・買い切り 5 NP」に落ち着いた。現在は同じ効果のまま繰り返し購入（5×3^Lv）。
-- **Head Start**
+- **Head Start**（削除済み）
   - 以前は Nexus 時にしか付与されず、Nexus 後に買うとその周回では効かなかった。
   - 購入時にも即付与するよう修正した。
 - **2周目の重さ**

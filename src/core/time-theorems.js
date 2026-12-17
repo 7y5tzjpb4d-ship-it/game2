@@ -21,13 +21,7 @@ export class TimeTheoremPurchaseType {
   */
   get currency() { throw new NotImplementedError(); }
 
-  get cost() { return this.costBase.times(this.costIncrement.pow(this.amount)).div(this.costDivisor); }
-
-  /** @abstract */
-  get forgeKey() { throw new NotImplementedError(); }
-
-  // Nexus Upgrade "Theorem Forge" divides each currency's costs by its own amount
-  get costDivisor() { return NexusUpgrade.ttCost.effectValue[this.forgeKey]; }
+  get cost() { return this.costBase.times(this.costIncrement.pow(this.amount)); }
 
   /**
    * @abstract
@@ -87,7 +81,6 @@ TimeTheoremPurchaseType.am = new class extends TimeTheoremPurchaseType {
   set amount(value) { player.timestudy.amBought = value; }
 
   get currency() { return Currency.antimatter; }
-  get forgeKey() { return "am"; }
   get costBase() { return DC.E20000; }
   get costIncrement() { return DC.E20000; }
 }();
@@ -97,7 +90,6 @@ TimeTheoremPurchaseType.ip = new class extends TimeTheoremPurchaseType {
   set amount(value) { player.timestudy.ipBought = value; }
 
   get currency() { return Currency.infinityPoints; }
-  get forgeKey() { return "ip"; }
   get costBase() { return DC.D1; }
   get costIncrement() { return DC.E100; }
 }();
@@ -107,13 +99,12 @@ TimeTheoremPurchaseType.ep = new class extends TimeTheoremPurchaseType {
   set amount(value) { player.timestudy.epBought = value; }
 
   get currency() { return Currency.eternityPoints; }
-  get forgeKey() { return "ep"; }
   get costBase() { return DC.D1; }
   get costIncrement() { return DC.D2; }
 
   bulkCost(amount) {
     if (Perk.ttFree.canBeApplied) return this.cost.times(this.costIncrement.pow(amount - 1));
-    return this.costIncrement.pow(amount + this.amount).div(this.costDivisor).subtract(this.cost);
+    return this.costIncrement.pow(amount + this.amount).subtract(this.cost);
   }
 }();
 

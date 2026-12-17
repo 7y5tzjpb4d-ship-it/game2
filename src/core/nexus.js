@@ -59,7 +59,6 @@ export const Nexus = {
   // Called right after a Nexus reset
   applyStartingBonuses() {
     if (NexusMilestone.startEternities.isReached) Currency.eternities.bumpTo(1000);
-    if (NexusUpgrade.headStart.isBought) Currency.eternityPoints.bumpTo(NexusUpgrade.headStart.effectValue);
   },
 };
 
@@ -164,6 +163,14 @@ function scaledCost(base, growth) {
     : base * growth ** 10 * 10 ** (level - 10));
 }
 
+// Total NP spent on the first `levels` levels of an upgrade priced with scaledCost(base, growth)
+function scaledCostSum(base, growth, levels) {
+  const cost = scaledCost(base, growth);
+  let total = 0;
+  for (let l = 0; l < levels; l++) total += cost(l);
+  return total;
+}
+
 class NexusUpgradeState {
   constructor(config) {
     this.config = config;
@@ -216,8 +223,6 @@ class NexusUpgradeState {
     if (!this.isAffordable) return false;
     Currency.nexusPoints.subtract(this.cost);
     this.level++;
-    // Head Start also applies right away, so buying it after a Nexus helps the current run too
-    if (this.id === "headStart") Currency.eternityPoints.bumpTo(this.effectValue);
     GameCache.timeDimensionCommonMultiplier.invalidate();
     GameCache.infinityDimensionCommonMultiplier.invalidate();
     GameCache.antimatterDimensionFinalMultipliers.invalidate();
@@ -271,7 +276,7 @@ const nexusUpgradeConfigs = [
     description: () => `Multiply Dilated Time gain by ${formatX(3)}`,
     effect: level => Decimal.pow(3, level),
     formatEffect: value => formatX(value, 2),
-    cost: scaledCost(2, 3),
+    cost: scaledCost(1, 3),
   },
   {
     id: "eternityMult",
@@ -289,17 +294,7 @@ const nexusUpgradeConfigs = [
     description: () => `Multiply Tachyon Particle gain by ${formatX(2)}`,
     effect: level => Decimal.pow(2, level),
     formatEffect: value => formatX(value, 2),
-    cost: scaledCost(4, 3),
-  },
-  {
-    id: "headStart",
-    name: "Head Start",
-    group: "repeat",
-    description: () => `Start every Nexus with Eternity Points (${formatX(1e15)} per level,
-      from ${format(1e15)}); also applies on purchase`,
-    effect: level => Decimal.pow(1e15, level),
-    formatEffect: value => format(value, 2),
-    cost: scaledCost(2, 3),
+    cost: scaledCost(1, 3),
   },
   {
     id: "adPow",
@@ -344,21 +339,6 @@ const nexusUpgradeConfigs = [
     cost: scaledCost(3, 3),
   },
   {
-    id: "ttCost",
-    name: "Theorem Forge",
-    group: "repeat",
-    // Each level is worth about +2 TT from antimatter, +3 from IP and +20 from EP
-    description: () => `Divide Time Theorem costs: Antimatter by ${formatPostBreak(Decimal.pow10(40000))},
-      IP by ${formatPostBreak(Decimal.pow10(300))}, EP by ${format(1e6)}`,
-    effect: level => ({
-      am: Decimal.pow10(40000 * level),
-      ip: Decimal.pow10(300 * level),
-      ep: Decimal.pow10(6 * level),
-    }),
-    formatEffect: value => `/${formatPostBreak(value.am)}, /${formatPostBreak(value.ip)}, /${format(value.ep)}`,
-    cost: scaledCost(5, 3),
-  },
-  {
     id: "npMult",
     name: "Nexus Resonance",
     group: "repeat",
@@ -381,7 +361,7 @@ NexusUpgrade.categories = [
   {
     name: "Eternity",
     color: "var(--color-eternity)",
-    ids: ["epMult", "eternityMult", "headStart", "ttCost", "tdMult", "tdPow"],
+    ids: ["epMult", "eternityMult", "tdMult", "tdPow"],
   },
   {
     name: "Time Dilation",
@@ -394,3 +374,13 @@ NexusUpgrade.categories = [
     ids: ["npMult"],
   },
 ].map(c => ({ ...c, upgrades: c.ids.map(id => NexusUpgrade[id]) }));
+
+// Head Start and Theorem Forge were removed: refund the NP spent on them
+EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => {
+  const removed = { headStart: 2, ttCost: 5 };
+  for (const [id, base] of Object.entries(removed)) {
+    const level = player.nexus.upgrades[id] ?? 0;
+    if (level > 0) Currency.nexusPoints.add(scaledCostSum(base, 3, level));
+    delete player.nexus.upgrades[id];
+  }
+});
