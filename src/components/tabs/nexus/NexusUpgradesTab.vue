@@ -12,7 +12,7 @@ export default {
     };
   },
   computed: {
-    upgrades: () => NexusUpgrade.all,
+    categories: () => NexusUpgrade.categories,
   },
   methods: {
     update() {
@@ -36,13 +36,25 @@ export default {
       Each purchase multiplies the cost by {{ formatInt(3) }} ({{ formatInt(4) }} for Resonance upgrades),
       and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
     </div>
-    <div class="l-nexus-tab__grid">
-      <NexusUpgradeButton
-        v-for="upgrade in upgrades"
-        :key="upgrade.id"
-        :upgrade="upgrade"
-      />
-    </div>
+    <template v-for="category in categories">
+      <div
+        :key="category.name + '-title'"
+        class="c-nexus-tab__category"
+        :style="{ color: category.color }"
+      >
+        {{ category.name }}
+      </div>
+      <div
+        :key="category.name + '-grid'"
+        class="l-nexus-tab__grid"
+      >
+        <NexusUpgradeButton
+          v-for="upgrade in category.upgrades"
+          :key="upgrade.id"
+          :upgrade="upgrade"
+        />
+      </div>
+    </template>
   </div>
 </template>
 
@@ -64,6 +76,13 @@ export default {
   font-weight: bold;
   color: var(--color-reality);
   margin-top: 0.5rem;
+}
+
+.c-nexus-tab__category {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+  margin-bottom: -0.5rem;
 }
 
 .c-nexus-tab__points {

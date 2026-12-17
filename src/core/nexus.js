@@ -371,3 +371,26 @@ const nexusUpgradeConfigs = [
 
 export const NexusUpgrade = nexusUpgradeConfigs.mapToObject(c => c.id, c => new NexusUpgradeState(c));
 NexusUpgrade.all = Object.values(NexusUpgrade);
+// Groups shown on the Nexus Upgrades tab, by what each upgrade strengthens
+NexusUpgrade.categories = [
+  {
+    name: "Antimatter & Infinity",
+    color: "var(--color-infinity)",
+    ids: ["adPow", "ipMult", "idMult", "idPow", "replicantiSpeed"],
+  },
+  {
+    name: "Eternity",
+    color: "var(--color-eternity)",
+    ids: ["epMult", "eternityMult", "headStart", "ttCost", "tdMult", "tdPow"],
+  },
+  {
+    name: "Time Dilation",
+    color: "var(--color-dilation)",
+    ids: ["dtMult", "tpMult"],
+  },
+  {
+    name: "Nexus",
+    color: "var(--color-reality)",
+    ids: ["npMult"],
+  },
+].map(c => ({ ...c, upgrades: c.ids.map(id => NexusUpgrade[id]) }));

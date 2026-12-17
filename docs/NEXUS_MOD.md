@@ -56,7 +56,7 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 
 ## 4. Nexus Upgrades
 
-画面上は「Nexus upgrades」の 1 区分のみ。すべて繰り返し購入でき、Lv10 を超えると価格の伸びが ×3（Resonance は ×4）から ×10 になります。
+画面上は「Nexus upgrades」の下に、強化対象ごとの見出し（Antimatter & Infinity / Eternity / Time Dilation / Nexus）で分けて並べる（`NexusUpgrade.categories`）。すべて繰り返し購入でき、Lv10 を超えると価格の伸びが ×3（Resonance は ×4）から ×10 になります。
 
 
 | 名前 | 効果（1Lv ごと） | 価格 |
