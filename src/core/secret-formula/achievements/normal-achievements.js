@@ -1076,7 +1076,7 @@ export const normalAchievements = [
     id: 147,
     name: "Good vibrations",
     description: "Buy a Resonance upgrade.",
-    checkRequirement: () => NexusUpgrade.all.some(u => u.group === "pow" && u.isBought),
+    checkRequirement: () => NexusUpgrade.all.some(u => u.config.resonance && u.isBought),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
@@ -1141,7 +1141,7 @@ export const normalAchievements = [
     id: 158,
     name: "Perfect harmony",
     description: "Max every Resonance upgrade.",
-    checkRequirement: () => NexusUpgrade.all.filter(u => u.group === "pow").every(u => u.isMaxed),
+    checkRequirement: () => NexusUpgrade.all.filter(u => u.config.resonance).every(u => u.isMaxed),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {

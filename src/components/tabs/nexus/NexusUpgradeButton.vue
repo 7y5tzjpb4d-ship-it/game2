@@ -68,7 +68,7 @@ export default {
       {{ upgrade.isRepeatable ? "Maxed" : "Bought" }}
     </div>
     <div v-else-if="!isUnlocked">
-      Locked
+      {{ config.lockedText ? config.lockedText() : "Locked" }}
     </div>
     <div v-else>
       Cost: {{ quantifyInt("Nexus Point", cost) }}

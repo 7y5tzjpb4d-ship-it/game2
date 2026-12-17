@@ -9,18 +9,15 @@ export default {
   data() {
     return {
       points: new Decimal(0),
-      powUnlocked: false,
     };
   },
   computed: {
     repeatable: () => NexusUpgrade.all.filter(u => u.group === "repeat"),
-    pow: () => NexusUpgrade.all.filter(u => u.group === "pow"),
     oneTime: () => NexusUpgrade.all.filter(u => u.group === "single"),
   },
   methods: {
     update() {
       this.points.copyFrom(Currency.nexusPoints.value);
-      this.powUnlocked = NexusUpgrade.adPow.isUnlocked;
     }
   }
 };
@@ -37,28 +34,12 @@ export default {
       Repeatable upgrades
     </div>
     <div>
-      Each purchase multiplies the cost by {{ formatInt(3) }}
-      ({{ formatInt(10) }} after level {{ formatInt(10) }}).
+      Each purchase multiplies the cost by {{ formatInt(3) }} ({{ formatInt(5) }} for Resonance upgrades),
+      and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
     </div>
     <div class="l-nexus-tab__grid">
       <NexusUpgradeButton
         v-for="upgrade in repeatable"
-        :key="upgrade.id"
-        :upgrade="upgrade"
-      />
-    </div>
-    <div class="c-nexus-tab__section">
-      Resonance upgrades
-    </div>
-    <div v-if="!powUnlocked">
-      Unlocked after {{ formatInt(5) }} Nexuses.
-    </div>
-    <div v-else>
-      Up to {{ formatInt(10) }} levels each; each purchase multiplies the cost by {{ formatInt(5) }}.
-    </div>
-    <div class="l-nexus-tab__grid">
-      <NexusUpgradeButton
-        v-for="upgrade in pow"
         :key="upgrade.id"
         :upgrade="upgrade"
       />

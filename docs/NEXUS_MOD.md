@@ -70,14 +70,11 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | Eternal Cascade | 獲得 Eternity 数 ×3 | 2×3^Lv |
 | Tachyon Lens | TP ×2 | 4×3^Lv |
 | Head Start | 開始 EP 1e15^Lv（購入時にも即適用） | 2×3^Lv |
+| Antimatter Resonance | AD 倍率 ^(1+0.005×Lv)・Nexus 5 回で解放・Lv100 まで（最大 ^1.5） | 5×5^Lv |
+| Infinite Resonance | ID 倍率 ^(1+0.005×Lv)・Nexus 5 回で解放・Lv100 まで | 5×5^Lv |
+| Temporal Resonance | TD 倍率 ^(1+0.005×Lv)・Nexus 5 回で解放・Lv100 まで | 8×5^Lv |
 
-### Resonance（指数強化・Nexus 5 回で解放・Lv10 まで）
-
-| 名前 | 効果 | 価格 |
-|---|---|---|
-| Antimatter Resonance | AD 倍率 ^(1+0.005×Lv) | 5×5^Lv |
-| Infinite Resonance | ID 倍率 ^(1+0.005×Lv) | 5×5^Lv |
-| Temporal Resonance | TD 倍率 ^(1+0.005×Lv) | 8×5^Lv |
+Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、繰り返しグループに統合し上限を Lv100 にした。
 
 ### 買い切り（One-time）
 
@@ -119,7 +116,7 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | 144 | Pocket change | NP を 10 同時所持 | — |
 | 145 | One of each, please | 買い切り Nexus Upgrade を全部購入 | — |
 | 146 | Level grinder | 繰り返し Nexus Upgrade のどれかを Lv5 | — |
-| 147 | Good vibrations | Resonance を 1 つ購入 | — |
+| 147 | Good vibrations | Resonance を 1 Lv 購入 | — |
 | 148 | Milestone maniac | Nexus Milestone を全達成 | — |
 | 151 | Under a day | 24 時間以内に Nexus（実時間） | — |
 | 152 | Shift work | 6 時間以内に Nexus | — |
@@ -128,7 +125,7 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | 155 | I am speed | 30 分以内に Nexus | — |
 | 156 | College Dropout | TT を買わずに Nexus | 生成 TT ×2.5 |
 | 157 | Beyond the threshold | EP e6000 | — |
-| 158 | Perfect harmony | Resonance を 3 つとも最大 | — |
+| 158 | Perfect harmony | Resonance を 3 つとも Lv100 | — |
 
 旧実績の報酬を参照していた処理は外してあります。
 外した参照先はブラックホール・Glyph・Teresa 解放・V タブなどです。
