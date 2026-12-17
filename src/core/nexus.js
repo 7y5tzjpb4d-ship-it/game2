@@ -226,7 +226,6 @@ class NexusUpgradeState {
   }
 }
 
-const powUnlock = () => player.nexus.count >= 5;
 
 const nexusUpgradeConfigs = [
   {
@@ -308,12 +307,10 @@ const nexusUpgradeConfigs = [
     group: "repeat",
     resonance: true,
     maxLevel: 100,
-    isUnlocked: powUnlock,
-    lockedText: () => `Unlocked after ${formatInt(5)} Nexuses`,
     description: () => `Raise Antimatter Dimension multipliers to a power (+${format(0.005, 3, 3)} per level)`,
     effect: level => 1 + 0.005 * level,
     formatEffect: value => formatPow(value, 3, 3),
-    cost: scaledCost(5, 5),
+    cost: scaledCost(3, 4),
   },
   {
     id: "idPow",
@@ -321,12 +318,10 @@ const nexusUpgradeConfigs = [
     group: "repeat",
     resonance: true,
     maxLevel: 100,
-    isUnlocked: powUnlock,
-    lockedText: () => `Unlocked after ${formatInt(5)} Nexuses`,
     description: () => `Raise Infinity Dimension multipliers to a power (+${format(0.005, 3, 3)} per level)`,
     effect: level => 1 + 0.005 * level,
     formatEffect: value => formatPow(value, 3, 3),
-    cost: scaledCost(5, 5),
+    cost: scaledCost(10, 4),
   },
   {
     id: "tdPow",
@@ -334,12 +329,10 @@ const nexusUpgradeConfigs = [
     group: "repeat",
     resonance: true,
     maxLevel: 100,
-    isUnlocked: powUnlock,
-    lockedText: () => `Unlocked after ${formatInt(5)} Nexuses`,
     description: () => `Raise Time Dimension multipliers to a power (+${format(0.005, 3, 3)} per level)`,
     effect: level => 1 + 0.005 * level,
     formatEffect: value => formatPow(value, 3, 3),
-    cost: scaledCost(8, 5),
+    cost: scaledCost(15, 4),
   },
   {
     id: "replicantiSpeed",

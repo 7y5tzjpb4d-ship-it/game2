@@ -34,7 +34,7 @@ export default {
       Repeatable upgrades
     </div>
     <div>
-      Each purchase multiplies the cost by {{ formatInt(3) }} ({{ formatInt(5) }} for Resonance upgrades),
+      Each purchase multiplies the cost by {{ formatInt(3) }} ({{ formatInt(4) }} for Resonance upgrades),
       and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
     </div>
     <div class="l-nexus-tab__grid">
