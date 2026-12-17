@@ -70,11 +70,11 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | Eternal Cascade | 獲得 Eternity 数 ×3 | 2×3^Lv |
 | Tachyon Lens | TP ×2 | 4×3^Lv |
 | Head Start | 開始 EP 1e15^Lv（購入時にも即適用） | 2×3^Lv |
-| Antimatter Resonance | AD 倍率 ^(1+0.005×Lv)・Lv100 まで（最大 ^1.5） | 3×4^Lv |
-| Infinite Resonance | ID 倍率 ^(1+0.005×Lv)・Lv100 まで | 10×4^Lv |
-| Temporal Resonance | TD 倍率 ^(1+0.005×Lv)・Lv100 まで | 15×4^Lv |
+| Antimatter Resonance | AD 倍率 ^(1+0.01×Lv)・Lv100 まで（最大 ^2） | 6×4^Lv |
+| Infinite Resonance | ID 倍率 ^(1+0.01×Lv)・Lv100 まで | 20×4^Lv |
+| Temporal Resonance | TD 倍率 ^(1+0.01×Lv)・Lv100 まで | 30×4^Lv |
 
-Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、繰り返しグループに統合し上限を Lv100 にした。解放条件（Nexus 5 回）は撤廃。価格は初 Nexus 直前の実測倍率（1 Lv あたり AD ≈ IP×1e9 相当、ID ≈ ×1e31、TD ≈ ×1e19。Lattice は ×1e10/Lv、Anchor は ×100/Lv）から決めた。序盤の周回ではほぼ効かないため、ID/TD は高め。
+Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、繰り返しグループに統合し上限を Lv100 にした。解放条件（Nexus 5 回）は撤廃。効果は 1 Lv あたり +0.01（以前は +0.005）。価格は初 Nexus 直前の実測倍率（1 Lv あたり AD ≈ IP×1e19 相当、ID ≈ ×1e63、TD ≈ ×1e39。Lattice は ×1e10/Lv、Anchor は ×100/Lv）から決めた。序盤の周回ではほぼ効かないため、ID/TD は高め。
 
 ### 買い切り（One-time）
 
