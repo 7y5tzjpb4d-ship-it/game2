@@ -12,8 +12,7 @@ export default {
     };
   },
   computed: {
-    repeatable: () => NexusUpgrade.all.filter(u => u.group === "repeat"),
-    oneTime: () => NexusUpgrade.all.filter(u => u.group === "single"),
+    upgrades: () => NexusUpgrade.all,
   },
   methods: {
     update() {
@@ -31,7 +30,7 @@ export default {
       {{ pluralize("Nexus Point", points) }}.
     </div>
     <div class="c-nexus-tab__section">
-      Repeatable upgrades
+      Nexus upgrades
     </div>
     <div>
       Each purchase multiplies the cost by {{ formatInt(3) }} ({{ formatInt(4) }} for Resonance upgrades),
@@ -39,17 +38,7 @@ export default {
     </div>
     <div class="l-nexus-tab__grid">
       <NexusUpgradeButton
-        v-for="upgrade in repeatable"
-        :key="upgrade.id"
-        :upgrade="upgrade"
-      />
-    </div>
-    <div class="c-nexus-tab__section">
-      One-time upgrades
-    </div>
-    <div class="l-nexus-tab__grid">
-      <NexusUpgradeButton
-        v-for="upgrade in oneTime"
+        v-for="upgrade in upgrades"
         :key="upgrade.id"
         :upgrade="upgrade"
       />

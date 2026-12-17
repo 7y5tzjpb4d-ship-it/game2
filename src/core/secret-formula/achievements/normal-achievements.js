@@ -1061,8 +1061,8 @@ export const normalAchievements = [
   {
     id: 145,
     name: "One of each, please",
-    description: "Buy every one-time Nexus Upgrade.",
-    checkRequirement: () => NexusUpgrade.all.filter(u => u.group === "single").every(u => u.isBought),
+    description: "Buy at least one level of every Nexus Upgrade.",
+    checkRequirement: () => NexusUpgrade.all.every(u => u.isBought),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {

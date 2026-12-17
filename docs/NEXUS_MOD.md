@@ -22,7 +22,7 @@ Antimatter Dimensions の Reality 以降を、新レイヤー **Nexus** に置�
 - 基本式は Reality Machine と同じ形：`1000^(log10(EP)/4000 - 1)`
 - 1〜10 の範囲は線形補間：`27/4000 × log10(EP) − 26`
   - 例：e4000 で 1、e4148 で 2、e4296 で 3
-- Nexus Resonance（買い切り）で ×2、上限 1e1000
+- Nexus Resonance で ×2^Lv、上限 1e1000
 
 ### Nexus でリセットされるもの
 
@@ -56,9 +56,8 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 
 ## 4. Nexus Upgrades
 
-繰り返し購入のアップグレードは、Lv10 を超えると価格の伸びが ×3 から ×10 になります。
+画面上は「Nexus upgrades」の 1 区分のみ。すべて繰り返し購入でき、Lv10 を超えると価格の伸びが ×3（Resonance は ×4）から ×10 になります。
 
-### 繰り返し（Repeatable）
 
 | 名前 | 効果（1Lv ごと） | 価格 |
 |---|---|---|
@@ -73,23 +72,20 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | Antimatter Resonance | AD 倍率 ^(1+0.01×Lv)・Lv100 まで（最大 ^2） | 6×4^Lv |
 | Infinite Resonance | ID 倍率 ^(1+0.01×Lv)・Lv100 まで | 20×4^Lv |
 | Temporal Resonance | TD 倍率 ^(1+0.01×Lv)・Lv100 まで | 30×4^Lv |
+| Replicant Surge | Replicanti の成長 ×3 | 3×3^Lv |
+| Theorem Forge | TT 価格を AM ÷1e40000、IP ÷1e300、EP ÷1e6（1Lv で毎周回 約25 TT がほぼタダ） | 5×3^Lv |
+| Nexus Resonance | NP ×2 | 6×3^Lv |
 
 Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、繰り返しグループに統合し上限を Lv100 にした。解放条件（Nexus 5 回）は撤廃。効果は 1 Lv あたり +0.01（以前は +0.005）。価格は初 Nexus 直前の実測倍率（1 Lv あたり AD ≈ IP×1e19 相当、ID ≈ ×1e63、TD ≈ ×1e39。Lattice は ×1e10/Lv、Anchor は ×100/Lv）から決めた。序盤の周回ではほぼ効かないため、ID/TD は高め。
 
-### 買い切り（One-time）
-
-| 名前 | 効果 | 価格 |
-|---|---|---|
-| Replicant Surge | Replicanti の成長 ×3 | 3 |
-| Theorem Forge | TT 価格を AM ÷1e40000、IP ÷1e300、EP ÷1e6（毎周回 約25 TT がほぼタダ） | 5 |
-| Nexus Resonance | NP ×2 | 6 |
+以前あった「買い切り（One-time）」区分（Replicant Surge・Theorem Forge・Nexus Resonance、価格 3/5/6）は廃止し、3 つとも繰り返し購入に変更した（初期価格は据え置き）。
 
 ### 調整の経緯
 
 - **Theorem Forge**
   - 価格を割る効果は「その分の TT を最初から持っている」のと同じで、1Lv あたり一定数の TT が増える計算になる。
   - ÷1e5（約 +17 TT）は弱いという判断になった。
-  - その後 約 +130、+41、+25 TT/Lv と調整し、最終的に「約 +25 TT・買い切り 5 NP」に落ち着いた。
+  - その後 約 +130、+41、+25 TT/Lv と調整し、「約 +25 TT・買い切り 5 NP」に落ち着いた。現在は同じ効果のまま繰り返し購入（5×3^Lv）。
 - **Head Start**
   - 以前は Nexus 時にしか付与されず、Nexus 後に買うとその周回では効かなかった。
   - 購入時にも即付与するよう修正した。
@@ -114,7 +110,7 @@ Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、�
 | 142 | Second time's the charm | Nexus 2 回 | Dimension Boost 50% 強化 |
 | 143 | Third Nexus's a crowd | Nexus 3 回 | Galaxy で Dimension Boost がリセットされない |
 | 144 | Pocket change | NP を 10 同時所持 | — |
-| 145 | One of each, please | 買い切り Nexus Upgrade を全部購入 | — |
+| 145 | One of each, please | すべての Nexus Upgrade を 1 Lv 以上購入 | — |
 | 146 | Level grinder | 繰り返し Nexus Upgrade のどれかを Lv5 | — |
 | 147 | Good vibrations | Resonance を 1 Lv 購入 | — |
 | 148 | Milestone maniac | Nexus Milestone を全達成 | — |

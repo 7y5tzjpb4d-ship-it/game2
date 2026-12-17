@@ -337,48 +337,37 @@ const nexusUpgradeConfigs = [
   {
     id: "replicantiSpeed",
     name: "Replicant Surge",
-    group: "single",
+    group: "repeat",
     description: () => `Replicanti grow ${formatX(3)} faster`,
-    effect: level => (level > 0 ? 3 : 1),
-    cost: () => 3,
+    effect: level => Decimal.pow(3, level),
+    formatEffect: value => formatX(value, 2),
+    cost: scaledCost(3, 3),
   },
   {
     id: "ttCost",
     name: "Theorem Forge",
-    group: "single",
-    // Worth about +2 TT from antimatter, +3 from IP and +20 from EP (the first few become almost free)
+    group: "repeat",
+    // Each level is worth about +2 TT from antimatter, +3 from IP and +20 from EP
     description: () => `Divide Time Theorem costs: Antimatter by ${formatPostBreak(Decimal.pow10(40000))},
       IP by ${formatPostBreak(Decimal.pow10(300))}, EP by ${format(1e6)}`,
-    effect: level => {
-      const l = Math.min(level, 1);
-      return {
-        am: Decimal.pow10(40000 * l),
-        ip: Decimal.pow10(300 * l),
-        ep: Decimal.pow10(6 * l),
-      };
-    },
-    cost: () => 5,
+    effect: level => ({
+      am: Decimal.pow10(40000 * level),
+      ip: Decimal.pow10(300 * level),
+      ep: Decimal.pow10(6 * level),
+    }),
+    formatEffect: value => `/${formatPostBreak(value.am)}, /${formatPostBreak(value.ip)}, /${format(value.ep)}`,
+    cost: scaledCost(5, 3),
   },
   {
     id: "npMult",
     name: "Nexus Resonance",
-    group: "single",
+    group: "repeat",
     description: () => `Multiply Nexus Point gain by ${formatX(2)}`,
-    effect: level => (level > 0 ? 2 : 1),
-    cost: () => 6,
+    effect: level => Decimal.pow(2, level),
+    formatEffect: value => formatX(value, 2),
+    cost: scaledCost(6, 3),
   },
 ];
 
 export const NexusUpgrade = nexusUpgradeConfigs.mapToObject(c => c.id, c => new NexusUpgradeState(c));
 NexusUpgrade.all = Object.values(NexusUpgrade);
-
-// Theorem Forge used to be repeatable (each level n cost 2 * 3^(n-1) NP); it is now a one-time upgrade.
-// Refund the NP spent on levels beyond the first.
-EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => {
-  const level = player.nexus.upgrades.ttCost ?? 0;
-  if (level <= 1) return;
-  let refund = 0;
-  for (let l = 1; l < level; l++) refund += 2 * 3 ** l;
-  Currency.nexusPoints.add(refund);
-  player.nexus.upgrades.ttCost = 1;
-});
