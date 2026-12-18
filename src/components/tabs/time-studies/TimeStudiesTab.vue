@@ -74,21 +74,11 @@ export default {
     }
   },
   created() {
-    const incrementRenderedCount = () => {
-      let shouldRequestNextFrame = false;
-      if (this.renderedStudyCount < this.allStudies.length) {
-        this.renderedStudyCount += 2;
-        shouldRequestNextFrame = true;
-      }
-      if (this.renderedConnectionCount < this.allConnections.length) {
-        this.renderedConnectionCount += 2;
-        shouldRequestNextFrame = true;
-      }
-      if (shouldRequestNextFrame) {
-        this.renderAnimationId = requestAnimationFrame(incrementRenderedCount);
-      }
-    };
-    incrementRenderedCount();
+    // Render the whole tree at once. It used to be added a few studies per frame (about 0.75 s in total), and
+    // iOS Safari ignores a tap while new elements keep appearing, so the buttons above the tree didn't respond
+    // right after opening the tab.
+    this.renderedStudyCount = this.allStudies.length;
+    this.renderedConnectionCount = this.allConnections.length;
 
     // CSS controlling the fade in/out for the Enslaved study is an animation happening over the course of 1 second.
     // Removing it normally via key-switching ends up getting rid of it immediately without animating, which we do if it
@@ -99,12 +89,7 @@ export default {
         : 0;
     });
 
-    // Scroll to top because time studies tab is rendered progressively
-    // and we don't want the player to see empty space while it's loading.
     document.body.scrollTop = 0;
-  },
-  beforeDestroy() {
-    cancelAnimationFrame(this.renderAnimationId);
   },
   methods: {
     update() {
