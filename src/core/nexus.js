@@ -78,7 +78,8 @@ const nexusMilestoneConfigs = [
   {
     id: "startBroken",
     nexuses: 1,
-    reward: "Start every Nexus with 100 Eternities, Infinity broken, all Normal Challenges completed, " +
+    reward: "Start every Nexus with 100 Eternities, Infinity broken, all (Break) Infinity Upgrades, " +
+      "all Normal Challenges completed, " +
       "Replicanti unlocked and all pre-Eternity autobuyers at their fastest",
   },
   {

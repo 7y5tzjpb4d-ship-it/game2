@@ -35,7 +35,7 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 
 | 回数 | 効果 |
 |---|---|
-| 1 | Break Infinity 済み・全 NC 達成・Replicanti 解放・AD オートバイヤー強化で開始（Reality Upgrade 10 相当） |
+| 1 | Break Infinity 済み・Infinity / Break Infinity アップグレード全購入済み（リピータブルは最大）・全 NC 達成・Replicanti 解放・AD オートバイヤー強化で開始（Reality Upgrade 10 相当） |
 | 2 | Eternity Upgrade を保持 |
 | 3 | Eternity Challenge の達成回数を保持 |
 | 5 | Time Study・TT・Dilation スタディを保持 |

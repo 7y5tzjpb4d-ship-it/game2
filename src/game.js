@@ -52,7 +52,9 @@ export function playerInfinityUpgradesOnReset() {
     return;
   }
 
-  if (RealityUpgrade(10).isBought || EternityMilestone.keepBreakUpgrades.isReached) {
+  // Nexus Milestone 1 also starts every Nexus with all (Break) Infinity Upgrades, like Reality Upgrade 10
+  if (RealityUpgrade(10).isBought || NexusMilestone.startBroken.isReached ||
+    EternityMilestone.keepBreakUpgrades.isReached) {
     player.infinityUpgrades = breakInfinityUpgrades;
     player.infinityRebuyables = [8, 7, 10];
   } else if (EternityMilestone.keepInfinityUpgrades.isReached) {
