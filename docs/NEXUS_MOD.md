@@ -67,7 +67,7 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | Temporal Anchor | 全 TD ×100 | 1×3^Lv |
 | Dilated Current | DT ×3 | 1×3^Lv |
 | Eternal Cascade | 獲得 Eternity 数 ×3 | 2×3^Lv |
-| Tachyon Lens | TP ×2 | 1×3^Lv |
+| Tachyon Lens | TP ×3 | 1×3^Lv |
 | Antimatter Resonance | AD 倍率 ^(1+0.01×Lv)・Lv100 まで（最大 ^2） | 6×4^Lv |
 | Infinite Resonance | ID 倍率 ^(1+0.01×Lv)・Lv100 まで | 20×4^Lv |
 | Temporal Resonance | TD 倍率 ^(1+0.01×Lv)・Lv100 まで | 30×4^Lv |
