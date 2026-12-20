@@ -235,9 +235,9 @@ class NexusUpgradeState {
 
 
 // Each level of a Nexus Upgrade counts as one more equipped Glyph of its type, with every effect of that type.
-// The Glyph is fixed: level 2 and Common (strength 1), about what a first Reality would give
+// The Glyph is fixed: level 1 and Common (strength 1), the weakest Glyph there is
 // (its Power effect is Antimatter Dimensions ^1.03).
-const NEXUS_GLYPH_LEVEL = 2;
+const NEXUS_GLYPH_LEVEL = 1;
 const NEXUS_GLYPH_STRENGTH = 1;
 
 const nexusUpgradeConfigs = [

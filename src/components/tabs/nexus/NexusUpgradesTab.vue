@@ -33,7 +33,7 @@ export default {
       Nexus upgrades
     </div>
     <div class="c-nexus-tab__info">
-      Each level of an upgrade counts as one more equipped level {{ formatInt(2) }} Common Glyph of that type,
+      Each level of an upgrade counts as one more equipped level {{ formatInt(1) }} Common Glyph of that type,
       with all of its effects. Each purchase multiplies the cost by {{ formatInt(3) }},
       and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
     </div>
