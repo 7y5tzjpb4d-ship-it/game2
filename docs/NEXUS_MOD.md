@@ -58,7 +58,8 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 
 **グリフ方式**：項目は Power・Infinity・Replicanti・Eternity・Dilation の 5 つ。1 Lv 買うごとに「そのタイプのグリフを 1 個多く装備した」扱いになり、そのタイプの効果がすべて付く。
 
-- 基準のグリフは**レベル 1・Common（strength 1）**で固定（存在しうる最弱のグリフ）。Power の AD 累乗は 1 レベルあたり ^1.028。
+- 基準のグリフは**レベル 1・Common（strength 1）**で固定（存在しうる最弱のグリフ）で、さらに**各効果の強化分を半分**にしている（`halveGlyphEffect`）。
+  - 半分の意味：累乗系は上乗せ分を半分（+0.028→+0.014）、足し算系は値を半分、倍率系は平方根（×1e10→×1e5）。
   - strength を 1 未満にすると一部の効果（Dimension Boost 倍率、Infinity 倍率、DT 倍率）が 1 倍未満＝弱体化になるため、strength は 1 のまま。
   - レベル 1 では Power の「Dimension Boost 倍率」は ×1（効果なし）になる。
 - 効果の重なり方は本家のグリフと同じ（累乗は指数を足し算、倍率は掛け算）。
@@ -67,13 +68,13 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 
 | 名前 | グリフ | 1 Lv あたりの効果 |
 |---|---|---|
-| Power | Power | AD 累乗 +0.028、AD ×1e10、Dimension Boost 倍率 ×1（効果なし）、10個買いボーナス ×1.083（累計は ×(1+0.083×Lv)） |
-| Infinity | Infinity | ID 累乗 +0.020、Infinity Power 変換率 +0.04、IP ×6.4e5、Infinity 回数 ×2 |
-| Replicanti | Replication | Replicanti 速度 ×3、Replicanti 倍率の累乗 +0.14、Replicanti 量に応じた DT 倍率（+3.0/e10000） |
-| Eternity | Time | TD 累乗 +0.023、ゲーム速度 ×1.05、Eternity 回数 ×3.48、EP ×100 |
-| Dilation | Dilation | DT ×2、Tachyon Galaxy の閾値 ×0.99、TT 生成 0.36/時、Dilation 中の AD 累乗 +0.14 |
+| Power | Power | AD 累乗 +0.014、AD ×1e5、Dimension Boost 倍率 ×1（効果なし）、10個買いボーナス ×1.04（累計は ×(1+0.04×Lv)） |
+| Infinity | Infinity | ID 累乗 +0.010、Infinity Power 変換率 +0.02、IP ×800、Infinity 回数 ×1.41 |
+| Replicanti | Replication | Replicanti 速度 ×1.73、Replicanti 倍率の累乗 +0.07、Replicanti 量に応じた DT 倍率（+1.73/e10000） |
+| Eternity | Time | TD 累乗 +0.012、ゲーム速度 ×1.025、Eternity 回数 ×1.87、EP ×10 |
+| Dilation | Dilation | DT ×1.41、Tachyon Galaxy の閾値 ×0.995、TT 生成 0.18/時、Dilation 中の AD 累乗 +0.07 |
 
-（以前はレベル 2 グリフ基準だったが、強すぎたためレベル 1 に下げた。）
+（以前はレベル 2 グリフ基準だったが、強すぎたためレベル 1 に下げ、さらに強化分を半分にした。）
 
 Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti 係数）は、この MOD にグリフがないため対象外。
 

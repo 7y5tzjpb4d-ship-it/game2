@@ -235,10 +235,29 @@ class NexusUpgradeState {
 
 
 // Each level of a Nexus Upgrade counts as one more equipped Glyph of its type, with every effect of that type.
-// The Glyph is fixed: level 1 and Common (strength 1), the weakest Glyph there is
-// (its Power effect is Antimatter Dimensions ^1.03).
+// The Glyph is fixed: level 1 and Common (strength 1), the weakest Glyph there is,
+// and each of its effects only gives half of its boost (see halveGlyphEffect).
 const NEXUS_GLYPH_LEVEL = 1;
 const NEXUS_GLYPH_STRENGTH = 1;
+
+// How each effect stacks, to know what "half the boost" means for it
+const NEXUS_GLYPH_STACKING = {
+  powerpow: "power", powerbuy10: "power", infinitypow: "power", replicationpow: "power", timepow: "power",
+  dilationpow: "power",
+  infinityrate: "add", dilationTTgen: "add",
+  replicationdtgain: "dtgain",
+};
+
+// Half the boost: half the added power or amount, the square root of a multiplier
+function halveGlyphEffect(effectKey, value) {
+  switch (NEXUS_GLYPH_STACKING[effectKey]) {
+    case "power": return 1 + (value - 1) / 2;
+    case "add": return value / 2;
+    // Stacks as a multiplier relative to 0.0001
+    case "dtgain": return 0.0001 * Math.sqrt(value / 0.0001);
+    default: return value instanceof Decimal ? value.sqrt() : Math.sqrt(value);
+  }
+}
 
 const nexusUpgradeConfigs = [
   {
@@ -278,7 +297,8 @@ NexusUpgrade.all = Object.values(NexusUpgrade);
 Object.defineProperty(NexusUpgrade, "anyBought", { get: () => NexusUpgrade.all.some(u => u.isBought) });
 
 // What one level adds to the given Glyph effect
-NexusUpgrade.glyphEffectPerLevel = effectKey => GlyphEffects[effectKey].effect(NEXUS_GLYPH_LEVEL, NEXUS_GLYPH_STRENGTH);
+NexusUpgrade.glyphEffectPerLevel = effectKey =>
+  halveGlyphEffect(effectKey, GlyphEffects[effectKey].effect(NEXUS_GLYPH_LEVEL, NEXUS_GLYPH_STRENGTH));
 
 // Values to add to the equipped Glyphs' values of an effect: one per level of the upgrade that has it
 NexusUpgrade.glyphEffectValues = effectKey => {
