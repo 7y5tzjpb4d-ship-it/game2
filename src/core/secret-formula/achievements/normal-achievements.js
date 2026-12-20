@@ -1026,11 +1026,12 @@ export const normalAchievements = [
     checkRequirement: () => player.nexus.count >= 1,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     get reward() {
-      return `${formatX(4)} Infinity Point gain, and increase the multiplier for buying ${formatInt(10)}
-      Antimatter Dimensions by +${format(0.1, 0, 1)}.`;
+      return `${formatX(10)} Dilated Time and Tachyon Particle gain, and increase the multiplier for buying
+      ${formatInt(10)} Antimatter Dimensions by +${format(0.1, 0, 1)}.`;
     },
     effects: {
-      ipGain: 4,
+      dtGain: 10,
+      tpGain: 10,
       buyTenMult: 0.1
     }
   },

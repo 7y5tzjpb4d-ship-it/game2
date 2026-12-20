@@ -13,8 +13,8 @@ export const general = {
       // There is also a banked infinities gain effect, but we don't track that in the multiplier tab
       if (ach === 131) return Achievement(131).canBeApplied
         ? Achievement(131).effects.infinitiesGain.effectOrDefault(1) : 1;
-      // There is also a buy10 effect, but we don't track that in the multiplier tab
-      if (ach === 141) return Achievement(141).canBeApplied ? Achievement(141).effects.ipGain.effectOrDefault(1) : 1;
+      // Only its Dilated Time effect is listed per resource (TP is in its own tab, buy10 isn't tracked)
+      if (ach === 141) return Achievement(141).canBeApplied ? Achievement(141).effects.dtGain.effectOrDefault(1) : 1;
       if (ach === 183) return 1;
       if (!dim) return Achievement(ach).canBeApplied ? Achievement(ach).effectOrDefault(1) : 1;
 

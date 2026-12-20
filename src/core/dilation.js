@@ -128,6 +128,7 @@ export function getDilationGainPerSecond() {
       DilationUpgrade.dtGain,
       Achievement(132),
       Achievement(137),
+      Achievement(141).effects.dtGain,
       RealityUpgrade(1),
       AlchemyResource.dilation,
       Ra.unlocks.continuousTTBoost.effects.dilatedTime,
@@ -150,6 +151,7 @@ export function tachyonGainMultiplier() {
     DilationUpgrade.tachyonGain,
     GlyphSacrifice.dilation,
     Achievement(132),
+    Achievement(141).effects.tpGain,
     RealityUpgrade(4),
     RealityUpgrade(8),
     RealityUpgrade(15)

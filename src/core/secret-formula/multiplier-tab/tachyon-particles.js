@@ -37,9 +37,9 @@ export const TP = {
     icon: MultiplierTabIcons.ACHIEVEMENT,
   },
   achievement: {
-    name: "Achievement 132",
-    multValue: () => Achievement(132).effectOrDefault(1),
-    isActive: () => Achievement(132).canBeApplied,
+    name: "Achievements",
+    multValue: () => Achievement(132).effectOrDefault(1) * Achievement(141).effects.tpGain.effectOrDefault(1),
+    isActive: () => Achievement(132).canBeApplied || Achievement(141).canBeApplied,
     icon: MultiplierTabIcons.ACHIEVEMENT,
   },
   dilation: {

@@ -106,7 +106,7 @@ Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、�
 
 | ID | 名前 | 条件 | 報酬 |
 |---|---|---|---|
-| 141 | A new nexus of possibilities | 初 Nexus | IP×4、10個買い倍率 +0.1 |
+| 141 | A new nexus of possibilities | 初 Nexus | DT・TP 獲得 ×10、10個買い倍率 +0.1（以前は IP×4） |
 | 142 | Second time's the charm | Nexus 2 回 | Dimension Boost 50% 強化 |
 | 143 | Third Nexus's a crowd | Nexus 3 回 | Galaxy で Dimension Boost がリセットされない |
 | 144 | Pocket change | NP を 10 同時所持 | — |
