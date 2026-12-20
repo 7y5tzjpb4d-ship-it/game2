@@ -61,14 +61,14 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 - 基準のグリフは**レベル 1・Common（strength 1）**で固定（存在しうる最弱のグリフ）で、さらに**各効果の強化分を半分**にしている（`halveGlyphEffect`）。
   - 半分の意味：累乗系は上乗せ分を半分（+0.028→+0.014）、足し算系は値を半分、倍率系は平方根（×1e10→×1e5）。
   - strength を 1 未満にすると一部の効果（Dimension Boost 倍率、Infinity 倍率、DT 倍率）が 1 倍未満＝弱体化になるため、strength は 1 のまま。
-  - レベル 1 では Power の「Dimension Boost 倍率」は ×1（効果なし）になる。
+  - Power の「Dimension Boost 倍率」だけはレベル 1 グリフだとちょうど ×1（効果なし）になるため、例外で 1 Lv あたり固定 ×1.2（累計 ×1.2^Lv）。
 - 効果の重なり方は本家のグリフと同じ（累乗は指数を足し算、倍率は掛け算）。
 - 実装は `getGlyphEffectValues`（`src/core/glyphs/glyph-effects.js`）に NU のレベル分の値を足しているだけ。ゲーム中の適用箇所や倍率の内訳（Glyph Effects）は本家のものをそのまま使う。
 - 価格はすべて 1×3^Lv（Lv10 を超えると伸びが ×10）。上限なし。
 
 | 名前 | グリフ | 1 Lv あたりの効果 |
 |---|---|---|
-| Power | Power | AD 累乗 +0.014、AD ×1e5、Dimension Boost 倍率 ×1（効果なし）、10個買いボーナス ×1.04（累計は ×(1+0.04×Lv)） |
+| Power | Power | AD 累乗 +0.014、AD ×1e5、Dimension Boost 倍率 ×1.2（累計 ×1.2^Lv）、10個買いボーナス ×1.04（累計は ×(1+0.04×Lv)） |
 | Infinity | Infinity | ID 累乗 +0.010、Infinity Power 変換率 +0.02、IP ×800、Infinity 回数 ×1.41 |
 | Replicanti | Replication | Replicanti 速度 ×1.73、Replicanti 倍率の累乗 +0.07、Replicanti 量に応じた DT 倍率（+1.73/e10000） |
 | Eternity | Time | TD 累乗 +0.012、ゲーム速度 ×1.025、Eternity 回数 ×1.87、EP ×10 |

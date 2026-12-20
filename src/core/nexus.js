@@ -297,8 +297,10 @@ NexusUpgrade.all = Object.values(NexusUpgrade);
 Object.defineProperty(NexusUpgrade, "anyBought", { get: () => NexusUpgrade.all.some(u => u.isBought) });
 
 // What one level adds to the given Glyph effect
-NexusUpgrade.glyphEffectPerLevel = effectKey =>
-  halveGlyphEffect(effectKey, GlyphEffects[effectKey].effect(NEXUS_GLYPH_LEVEL, NEXUS_GLYPH_STRENGTH));
+// (The Dimension Boost multiplier would be exactly x1 at level 1, so it is a fixed x1.2 per level instead)
+NexusUpgrade.glyphEffectPerLevel = effectKey => (effectKey === "powerdimboost"
+  ? 1.2
+  : halveGlyphEffect(effectKey, GlyphEffects[effectKey].effect(NEXUS_GLYPH_LEVEL, NEXUS_GLYPH_STRENGTH)));
 
 // Values to add to the equipped Glyphs' values of an effect: one per level of the upgrade that has it
 NexusUpgrade.glyphEffectValues = effectKey => {
