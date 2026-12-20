@@ -226,11 +226,11 @@ export const ID = {
     icon: MultiplierTabIcons.TICKSPEED,
   },
   glyph: {
-    name: "Glyph Effects",
+    name: "Nexus Upgrades",
     multValue: () => 1,
     powValue: () => getAdjustedGlyphEffect("infinitypow") * getAdjustedGlyphEffect("effarigdimensions"),
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
-    icon: MultiplierTabIcons.GENERIC_GLYPH,
+    icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
   alchemy: {
     name: "Glyph Alchemy",

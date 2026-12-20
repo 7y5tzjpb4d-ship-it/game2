@@ -62,13 +62,13 @@ export const EP = {
     icon: MultiplierTabIcons.TIME_STUDY,
   },
   glyph: {
-    name: "Equipped Glyphs",
+    name: "Nexus Upgrades",
     multValue: () => DC.D1
       .timesEffectsOf(Pelle.isDoomed ? null : GlyphEffect.epMult)
       .times(Pelle.specialGlyphEffect.time),
     powValue: () => (GlyphAlteration.isAdded("time") ? getSecondaryGlyphEffect("timeEP") : 1),
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
-    icon: MultiplierTabIcons.GENERIC_GLYPH,
+    icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
   realityUpgrade: {
     name: "Reality Upgrade - The Knowing Existence",

@@ -27,7 +27,7 @@ export const replicanti = {
     icon: MultiplierTabIcons.TIME_STUDY,
   },
   glyph: {
-    name: "Glyph Effects",
+    name: "Nexus Upgrades",
     multValue: () => {
       const baseEffect = (Pelle.isDoomed ? DC.D1 : getAdjustedGlyphEffect("replicationspeed"))
         .times(Pelle.specialGlyphEffect.replication);
@@ -37,7 +37,7 @@ export const replicanti = {
     },
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) &&
       (!Pelle.isDoomed || Pelle.specialGlyphEffect.replication > 1),
-    icon: MultiplierTabIcons.GENERIC_GLYPH,
+    icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
   amplifierRep: {
     name: "Reality Upgrade - Replicative Amplifier",

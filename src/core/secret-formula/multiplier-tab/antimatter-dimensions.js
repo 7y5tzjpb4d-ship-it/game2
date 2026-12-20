@@ -301,7 +301,7 @@ export const AD = {
     icon: MultiplierTabIcons.CHALLENGE("eternity"),
   },
   glyph: {
-    name: "Glyph Effects",
+    name: "Nexus Upgrades",
     multValue: dim => {
       const mult = getAdjustedGlyphEffect("powermult");
       return Decimal.pow(mult, dim ? 1 : MultiplierTabHelper.activeDimCount("AD"));
@@ -311,7 +311,7 @@ export const AD = {
       return totalPow * (player.dilation.active ? getAdjustedGlyphEffect("dilationpow") : 1);
     },
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) && !EternityChallenge(11).isRunning,
-    icon: MultiplierTabIcons.GENERIC_GLYPH,
+    icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
   v: {
     name: "5 V-Achievement Milestone - AD Power based on Space Theorems",

@@ -22,10 +22,10 @@ export const eternities = {
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
   glyph: {
-    name: "Equipped Glyphs",
+    name: "Nexus Upgrades",
     multValue: () => getAdjustedGlyphEffect("timeetermult"),
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
-    icon: MultiplierTabIcons.GENERIC_GLYPH,
+    icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
   ra: {
     name: "Ra Upgrade - Multiplier based on TT",

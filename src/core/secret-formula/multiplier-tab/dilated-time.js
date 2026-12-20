@@ -49,7 +49,7 @@ export const DT = {
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
   glyph: {
-    name: "Glyph Effects",
+    name: "Nexus Upgrades",
     multValue: () => {
       const dtMult = getAdjustedGlyphEffect("dilationDT").times(Pelle.specialGlyphEffect.dilation);
       const repliDT = Replicanti.areUnlocked
@@ -58,7 +58,7 @@ export const DT = {
       return dtMult.times(repliDT);
     },
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) && getDilationGainPerSecond().neq(0),
-    icon: MultiplierTabIcons.GENERIC_GLYPH
+    icon: MultiplierTabIcons.NEXUS_UPGRADE
   },
   ra1: {
     name: "Ra Upgrade - Multiplier based on TT",

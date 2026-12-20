@@ -27,11 +27,11 @@ export const gamespeed = {
     overlay: ["Δ", `<i class="fas fa-clock" />`, `<i class="fas fa-circle" />`],
   },
   glyph: {
-    name: "Equipped Glyphs",
+    name: "Nexus Upgrades",
     multValue: () => getAdjustedGlyphEffect("timespeed"),
     powValue: () => getAdjustedGlyphEffect("effarigblackhole"),
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) && !EternityChallenge(12).isRunning,
-    icon: MultiplierTabIcons.GENERIC_GLYPH,
+    icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
   blackHoleCurr: {
     name: "Current Black Hole Speedup",

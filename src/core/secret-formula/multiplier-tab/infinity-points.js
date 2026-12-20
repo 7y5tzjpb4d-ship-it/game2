@@ -82,11 +82,11 @@ export const IP = {
     icon: MultiplierTabIcons.UPGRADE("dilation"),
   },
   glyph: {
-    name: "Equipped Glyphs",
+    name: "Nexus Upgrades",
     multValue: () => Pelle.specialGlyphEffect.infinity.times(Pelle.isDoomed ? 1 : getAdjustedGlyphEffect("infinityIP")),
     powValue: () => (GlyphAlteration.isAdded("infinity") ? getSecondaryGlyphEffect("infinityIP") : 1),
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
-    icon: MultiplierTabIcons.GENERIC_GLYPH,
+    icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
   alchemy: {
     name: "Glyph Alchemy",

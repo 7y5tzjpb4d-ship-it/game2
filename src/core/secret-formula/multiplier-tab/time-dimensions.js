@@ -217,10 +217,10 @@ export const TD = {
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
   glyph: {
-    name: "Glyph Effects",
+    name: "Nexus Upgrades",
     powValue: () => getAdjustedGlyphEffect("timepow") * getAdjustedGlyphEffect("effarigdimensions"),
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
-    icon: MultiplierTabIcons.GENERIC_GLYPH
+    icon: MultiplierTabIcons.NEXUS_UPGRADE
   },
   alchemy: {
     name: "Glyph Alchemy",
