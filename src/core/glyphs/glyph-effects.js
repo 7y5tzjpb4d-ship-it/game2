@@ -70,7 +70,9 @@ export function getGlyphEffectValues(effectKey) {
   return player.reality.glyphs.active
     .filter(glyph => ((1 << GlyphEffects[effectKey].bitmaskIndex) & glyph.effects) !== 0)
     .filter(glyph => generatedTypes.includes(glyph.type) === GlyphEffects[effectKey].isGenerated)
-    .map(glyph => getSingleGlyphEffectFromBitmask(effectKey, glyph));
+    .map(glyph => getSingleGlyphEffectFromBitmask(effectKey, glyph))
+    // Nexus Upgrades: each level counts as one more equipped Glyph of its type
+    .concat(NexusUpgrade.glyphEffectValues(effectKey));
 }
 
 // Combines all specified glyph effects, reduces some boilerplate

@@ -35,7 +35,8 @@ export const replicanti = {
         Decimal.log10(Replicanti.amount) * getSecondaryGlyphEffect("replicationdtgain"), 1);
       return GlyphAlteration.isAdded("replication") ? baseEffect.times(alteredEffect) : baseEffect;
     },
-    isActive: () => PlayerProgress.realityUnlocked() && (!Pelle.isDoomed || Pelle.specialGlyphEffect.replication > 1),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) &&
+      (!Pelle.isDoomed || Pelle.specialGlyphEffect.replication > 1),
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   amplifierRep: {
@@ -55,12 +56,6 @@ export const replicanti = {
     multValue: () => RealityUpgrade(23).effectOrDefault(1),
     isActive: () => PlayerProgress.realityUnlocked() && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
-  },
-  nexusUpgrade: {
-    name: "Nexus Upgrade - Replicant Surge",
-    multValue: () => NexusUpgrade.replicantiSpeed.effectValue,
-    isActive: () => NexusUpgrade.replicantiSpeed.isBought,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
   },
   alchemy: {
     name: "Alchemy Resource - Replication",

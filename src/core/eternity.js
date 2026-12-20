@@ -237,7 +237,6 @@ export function gainedEternities() {
     ? new Decimal(1)
     : new Decimal(getAdjustedGlyphEffect("timeetermult"))
       .timesEffectsOf(RealityUpgrade(3), Achievement(113))
-      .times(NexusUpgrade.eternityMult.effectValue)
       .pow(AlchemyResource.eternity.effectValue);
 }
 

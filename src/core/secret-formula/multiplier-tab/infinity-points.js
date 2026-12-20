@@ -85,7 +85,7 @@ export const IP = {
     name: "Equipped Glyphs",
     multValue: () => Pelle.specialGlyphEffect.infinity.times(Pelle.isDoomed ? 1 : getAdjustedGlyphEffect("infinityIP")),
     powValue: () => (GlyphAlteration.isAdded("infinity") ? getSecondaryGlyphEffect("infinityIP") : 1),
-    isActive: () => PlayerProgress.realityUnlocked(),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   alchemy: {
@@ -93,12 +93,6 @@ export const IP = {
     multValue: () => Replicanti.amount.powEffectOf(AlchemyResource.exponential),
     isActive: () => Ra.unlocks.unlockGlyphAlchemy.canBeApplied,
     icon: MultiplierTabIcons.ALCHEMY,
-  },
-  nexusUpgrade: {
-    name: "Nexus Upgrade - Infinite Reservoir",
-    multValue: () => NexusUpgrade.ipMult.effectValue,
-    isActive: () => NexusUpgrade.ipMult.isBought,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
   },
   pelle: {
     name: "Pelle Strike - Vacuum Rift",

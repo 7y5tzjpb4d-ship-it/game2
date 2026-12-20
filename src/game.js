@@ -134,8 +134,7 @@ function totalEPMult() {
         TimeStudy(123),
         RealityUpgrade(12),
         GlyphEffect.epMult
-      )
-      .times(NexusUpgrade.epMult.effectValue);
+      );
 }
 
 export function gainedEternityPoints() {

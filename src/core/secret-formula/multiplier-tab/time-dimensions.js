@@ -216,18 +216,10 @@ export const TD = {
     isActive: () => !Pelle.isDoomed && RealityUpgrade(22).canBeApplied,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
-  nexusUpgrade: {
-    name: "Nexus Upgrades - Temporal Anchor/Resonance",
-    multValue: dim => Decimal.pow(NexusUpgrade.tdMult.effectValue,
-      dim ? 1 : MultiplierTabHelper.activeDimCount("TD")),
-    powValue: () => NexusUpgrade.tdPow.effectValue,
-    isActive: () => NexusUpgrade.tdMult.isBought || NexusUpgrade.tdPow.isBought,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
-  },
   glyph: {
     name: "Glyph Effects",
     powValue: () => getAdjustedGlyphEffect("timepow") * getAdjustedGlyphEffect("effarigdimensions"),
-    isActive: () => PlayerProgress.realityUnlocked(),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.GENERIC_GLYPH
   },
   alchemy: {

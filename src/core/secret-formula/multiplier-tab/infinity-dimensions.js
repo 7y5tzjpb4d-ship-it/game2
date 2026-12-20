@@ -229,7 +229,7 @@ export const ID = {
     name: "Glyph Effects",
     multValue: () => 1,
     powValue: () => getAdjustedGlyphEffect("infinitypow") * getAdjustedGlyphEffect("effarigdimensions"),
-    isActive: () => PlayerProgress.realityUnlocked(),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   alchemy: {
@@ -246,14 +246,6 @@ export const ID = {
       dim ? 1 : MultiplierTabHelper.activeDimCount("ID")),
     isActive: () => ImaginaryUpgrade(8).canBeApplied,
     icon: MultiplierTabIcons.UPGRADE("imaginary"),
-  },
-  nexusUpgrade: {
-    name: "Nexus Upgrades - Boundless Lattice/Infinite Resonance",
-    multValue: dim => Decimal.pow(NexusUpgrade.idMult.effectValue,
-      dim ? 1 : MultiplierTabHelper.activeDimCount("ID")),
-    powValue: () => NexusUpgrade.idPow.effectValue,
-    isActive: () => NexusUpgrade.idMult.isBought || NexusUpgrade.idPow.isBought,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
   },
   pelle: {
     name: "Pelle Rift Effects",

@@ -119,8 +119,7 @@ export function timeDimensionCommonMultiplier() {
       Pelle.isDoomed ? null : RealityUpgrade(22),
       AlchemyResource.dimensionality,
       PelleRifts.chaos
-    )
-    .times(NexusUpgrade.tdMult.effectValue);
+    );
 
   if (EternityChallenge(9).isRunning) {
     mult = mult.times(
@@ -220,7 +219,6 @@ class TimeDimensionState extends DimensionState {
     mult = mult.pow(Ra.momentumValue);
     mult = mult.pow(ImaginaryUpgrade(11).effectOrDefault(1));
     mult = mult.powEffectOf(PelleRifts.paradox);
-    mult = mult.pow(NexusUpgrade.tdPow.effectValue);
 
     if (player.dilation.active || PelleStrikes.dilation.hasStrike) {
       mult = dilatedValueOf(mult);

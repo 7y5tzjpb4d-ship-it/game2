@@ -30,7 +30,7 @@ export const gamespeed = {
     name: "Equipped Glyphs",
     multValue: () => getAdjustedGlyphEffect("timespeed"),
     powValue: () => getAdjustedGlyphEffect("effarigblackhole"),
-    isActive: () => PlayerProgress.realityUnlocked() && !EternityChallenge(12).isRunning,
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) && !EternityChallenge(12).isRunning,
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   blackHoleCurr: {

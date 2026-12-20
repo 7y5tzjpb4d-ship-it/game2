@@ -67,7 +67,7 @@ export const EP = {
       .timesEffectsOf(Pelle.isDoomed ? null : GlyphEffect.epMult)
       .times(Pelle.specialGlyphEffect.time),
     powValue: () => (GlyphAlteration.isAdded("time") ? getSecondaryGlyphEffect("timeEP") : 1),
-    isActive: () => PlayerProgress.realityUnlocked(),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   realityUpgrade: {
@@ -75,12 +75,6 @@ export const EP = {
     multValue: () => RealityUpgrade(12).effectOrDefault(1),
     isActive: () => RealityUpgrade(12).canBeApplied && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
-  },
-  nexusUpgrade: {
-    name: "Nexus Upgrade - Eternal Echo",
-    multValue: () => NexusUpgrade.epMult.effectValue,
-    isActive: () => NexusUpgrade.epMult.isBought,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
   },
   pelle: {
     name: "Pelle Strike - Vacuum Rift",

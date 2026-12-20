@@ -60,12 +60,6 @@ export const TP = {
     isActive: () => PlayerProgress.realityUnlocked() && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
-  nexusUpgrade: {
-    name: "Nexus Upgrade - Tachyon Lens",
-    multValue: () => NexusUpgrade.tpMult.effectValue,
-    isActive: () => NexusUpgrade.tpMult.isBought,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
-  },
   dilationGlyphSacrifice: {
     name: "Dilation Glyph Sacrifice",
     multValue: () => GlyphSacrifice.dilation.effectValue,

@@ -21,16 +21,10 @@ export const eternities = {
     isActive: () => RealityUpgrade(3).canBeApplied,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
-  nexusUpgrade: {
-    name: "Nexus Upgrade - Eternal Cascade",
-    multValue: () => NexusUpgrade.eternityMult.effectValue,
-    isActive: () => NexusUpgrade.eternityMult.isBought,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
-  },
   glyph: {
     name: "Equipped Glyphs",
     multValue: () => getAdjustedGlyphEffect("timeetermult"),
-    isActive: () => PlayerProgress.realityUnlocked(),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   ra: {

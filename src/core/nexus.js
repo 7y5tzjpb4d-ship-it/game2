@@ -3,7 +3,7 @@ import { DC } from "./constants";
 // Nexus: this mod's replacement for Reality (placeholder name).
 // It unlocks at the same point as Reality (the Nexus study plus 1e4000 EP),
 // and Nexus Point gain uses the same formula as Reality Machines, without the
-// pre-Reality EP softcap; Nexus Upgrades can multiply it.
+// pre-Reality EP softcap.
 export const Nexus = {
   get pointCap() { return DC.E1000; },
 
@@ -20,12 +20,12 @@ export const Nexus = {
   },
 
   get gainedPoints() {
-    return this.baseGainedPoints.times(NexusUpgrade.npMult.effectValue).floor().clampMax(this.pointCap);
+    return this.baseGainedPoints.clampMax(this.pointCap);
   },
 
   // EP required to have a total gain of the given amount (inverse of gainedPoints)
   epRequiredFor(points) {
-    const amount = Decimal.divide(points, NexusUpgrade.npMult.effectValue).ceil();
+    const amount = new Decimal(points).ceil();
     if (amount.lte(1)) return DC.E4000;
     if (amount.lte(10)) return Decimal.pow10(4000 / 27 * (amount.toNumber() + 26));
     return Decimal.pow10(4000 * (amount.log10() / 3 + 1));
@@ -157,7 +157,7 @@ export const NexusSpeedMilestone = nexusSpeedMilestoneConfigs.mapToObject(
   c => c.id, c => new NexusSpeedMilestoneState(c));
 NexusSpeedMilestone.all = Object.values(NexusSpeedMilestone);
 
-// Nexus Upgrades, bought with Nexus Points. Repeatable ones have a level; one-time ones have a level of 0 or 1.
+// Nexus Upgrades, bought with Nexus Points. Each has a level and can be bought any number of times.
 function scaledCost(base, growth) {
   return level => (level <= 10
     ? base * growth ** level
@@ -228,160 +228,86 @@ class NexusUpgradeState {
     GameCache.infinityDimensionCommonMultiplier.invalidate();
     GameCache.antimatterDimensionFinalMultipliers.invalidate();
     GameCache.totalIPMult.invalidate();
+    GameCache.glyphEffects.invalidate();
     return true;
   }
 }
 
 
+// Each level of a Nexus Upgrade counts as one more equipped Glyph of its type, with every effect of that type.
+// The Glyph is fixed: level 2 and Common (strength 1), about what a first Reality would give
+// (its Power effect is Antimatter Dimensions ^1.03).
+const NEXUS_GLYPH_LEVEL = 2;
+const NEXUS_GLYPH_STRENGTH = 1;
+
 const nexusUpgradeConfigs = [
   {
-    id: "epMult",
-    name: "Eternal Echo",
-    group: "repeat",
-    description: () => `Multiply Eternity Point gain by ${formatX(5)}`,
-    effect: level => Decimal.pow(5, level),
-    formatEffect: value => formatX(value, 2),
+    id: "power",
+    name: "Power",
+    glyphEffects: ["powerpow", "powermult", "powerdimboost", "powerbuy10"],
     cost: scaledCost(1, 3),
   },
   {
-    id: "ipMult",
-    name: "Infinite Reservoir",
-    group: "repeat",
-    description: () => `Multiply Infinity Point gain by ${formatX(1e10)}`,
-    effect: level => Decimal.pow(1e10, level),
-    formatEffect: value => formatX(value, 2),
+    id: "infinity",
+    name: "Infinity",
+    glyphEffects: ["infinitypow", "infinityrate", "infinityIP", "infinityinfmult"],
     cost: scaledCost(1, 3),
   },
   {
-    id: "idMult",
-    name: "Boundless Lattice",
-    group: "repeat",
-    description: () => `Multiply all Infinity Dimensions by ${formatX(1e10)}`,
-    effect: level => Decimal.pow(1e10, level),
-    formatEffect: value => formatX(value, 2),
+    id: "replication",
+    name: "Replicanti",
+    glyphEffects: ["replicationspeed", "replicationpow", "replicationdtgain"],
     cost: scaledCost(1, 3),
   },
   {
-    id: "tdMult",
-    name: "Temporal Anchor",
-    group: "repeat",
-    description: () => `Multiply all Time Dimensions by ${formatX(100)}`,
-    effect: level => Decimal.pow(100, level),
-    formatEffect: value => formatX(value, 2),
+    id: "time",
+    name: "Eternity",
+    glyphEffects: ["timepow", "timespeed", "timeetermult", "timeEP"],
     cost: scaledCost(1, 3),
   },
   {
-    id: "dtMult",
-    name: "Dilated Current",
-    group: "repeat",
-    description: () => `Multiply Dilated Time gain by ${formatX(3)}`,
-    effect: level => Decimal.pow(3, level),
-    formatEffect: value => formatX(value, 2),
+    id: "dilation",
+    name: "Dilation",
+    glyphEffects: ["dilationDT", "dilationgalaxyThreshold", "dilationTTgen", "dilationpow"],
     cost: scaledCost(1, 3),
   },
-  {
-    id: "eternityMult",
-    name: "Eternal Cascade",
-    group: "repeat",
-    description: () => `Multiply Eternities gained by ${formatX(3)}`,
-    effect: level => Decimal.pow(3, level),
-    formatEffect: value => formatX(value, 2),
-    cost: scaledCost(2, 3),
-  },
-  {
-    id: "tpMult",
-    name: "Tachyon Lens",
-    group: "repeat",
-    description: () => `Multiply Tachyon Particle gain by ${formatX(3)}`,
-    effect: level => Decimal.pow(3, level),
-    formatEffect: value => formatX(value, 2),
-    cost: scaledCost(1, 3),
-  },
-  {
-    id: "adPow",
-    name: "Antimatter Resonance",
-    group: "repeat",
-    resonance: true,
-    maxLevel: 100,
-    description: () => `Raise Antimatter Dimension multipliers to a power (+${format(0.01, 2, 2)} per level)`,
-    effect: level => 1 + 0.01 * level,
-    formatEffect: value => formatPow(value, 2, 2),
-    cost: scaledCost(6, 4),
-  },
-  {
-    id: "idPow",
-    name: "Infinite Resonance",
-    group: "repeat",
-    resonance: true,
-    maxLevel: 100,
-    description: () => `Raise Infinity Dimension multipliers to a power (+${format(0.01, 2, 2)} per level)`,
-    effect: level => 1 + 0.01 * level,
-    formatEffect: value => formatPow(value, 2, 2),
-    cost: scaledCost(20, 4),
-  },
-  {
-    id: "tdPow",
-    name: "Temporal Resonance",
-    group: "repeat",
-    resonance: true,
-    maxLevel: 100,
-    description: () => `Raise Time Dimension multipliers to a power (+${format(0.01, 2, 2)} per level)`,
-    effect: level => 1 + 0.01 * level,
-    formatEffect: value => formatPow(value, 2, 2),
-    cost: scaledCost(30, 4),
-  },
-  {
-    id: "replicantiSpeed",
-    name: "Replicant Surge",
-    group: "repeat",
-    description: () => `Replicanti grow ${formatX(3)} faster`,
-    effect: level => Decimal.pow(3, level),
-    formatEffect: value => formatX(value, 2),
-    cost: scaledCost(3, 3),
-  },
-  {
-    id: "npMult",
-    name: "Nexus Resonance",
-    group: "repeat",
-    description: () => `Multiply Nexus Point gain by ${formatX(2)}`,
-    effect: level => Decimal.pow(2, level),
-    formatEffect: value => formatX(value, 2),
-    cost: scaledCost(6, 3),
-  },
-];
+].map(config => ({ ...config, group: "repeat", effect: level => level }));
 
 export const NexusUpgrade = nexusUpgradeConfigs.mapToObject(c => c.id, c => new NexusUpgradeState(c));
 NexusUpgrade.all = Object.values(NexusUpgrade);
-// Groups shown on the Nexus Upgrades tab, by what each upgrade strengthens
-NexusUpgrade.categories = [
-  {
-    name: "Antimatter & Infinity",
-    color: "var(--color-infinity)",
-    ids: ["adPow", "ipMult", "idMult", "idPow", "replicantiSpeed"],
-  },
-  {
-    name: "Eternity",
-    color: "var(--color-eternity)",
-    ids: ["epMult", "eternityMult", "tdMult", "tdPow"],
-  },
-  {
-    name: "Time Dilation",
-    color: "var(--color-dilation)",
-    ids: ["dtMult", "tpMult"],
-  },
-  {
-    name: "Nexus",
-    color: "var(--color-reality)",
-    ids: ["npMult"],
-  },
-].map(c => ({ ...c, upgrades: c.ids.map(id => NexusUpgrade[id]) }));
+Object.defineProperty(NexusUpgrade, "anyBought", { get: () => NexusUpgrade.all.some(u => u.isBought) });
 
-// Head Start and Theorem Forge were removed: refund the NP spent on them
+// What one level adds to the given Glyph effect
+NexusUpgrade.glyphEffectPerLevel = effectKey => GlyphEffects[effectKey].effect(NEXUS_GLYPH_LEVEL, NEXUS_GLYPH_STRENGTH);
+
+// Values to add to the equipped Glyphs' values of an effect: one per level of the upgrade that has it
+NexusUpgrade.glyphEffectValues = effectKey => {
+  const upgrade = NexusUpgrade.all.find(u => u.config.glyphEffects.includes(effectKey));
+  if (upgrade === undefined || upgrade.level === 0) return [];
+  return Array(upgrade.level).fill(NexusUpgrade.glyphEffectPerLevel(effectKey));
+};
+
+// Glyph effect text: what one level adds (perLevel) or the total from all levels
+NexusUpgrade.glyphEffectText = (effectKey, perLevel) => {
+  const effect = GlyphEffects[effectKey];
+  const desc = perLevel ? effect.singleDesc : (effect.totalDesc ?? effect.singleDesc);
+  const text = typeof desc === "function" ? desc() : desc;
+  const value = perLevel ? NexusUpgrade.glyphEffectPerLevel(effectKey) : getAdjustedGlyphEffect(effectKey);
+  const formatValue = perLevel ? (effect.formatSingleEffect ?? effect.formatEffect) : effect.formatEffect;
+  return text.replace("{value}", formatValue(value)).replace(/\s+/gu, " ");
+};
+
+// The old Nexus Upgrades were replaced: refund the NP spent on them ([base cost, cost growth] of each)
 EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => {
-  const removed = { headStart: 2, ttCost: 5 };
-  for (const [id, base] of Object.entries(removed)) {
+  const removed = {
+    epMult: [1, 3], ipMult: [1, 3], idMult: [1, 3], tdMult: [1, 3], dtMult: [1, 3], eternityMult: [2, 3],
+    tpMult: [1, 3], adPow: [6, 4], idPow: [20, 4], tdPow: [30, 4], replicantiSpeed: [3, 3], npMult: [6, 3],
+    headStart: [2, 3], ttCost: [5, 3],
+  };
+  for (const [id, [base, growth]] of Object.entries(removed)) {
     const level = player.nexus.upgrades[id] ?? 0;
-    if (level > 0) Currency.nexusPoints.add(scaledCostSum(base, 3, level));
+    if (level > 0) Currency.nexusPoints.add(scaledCostSum(base, growth, level));
     delete player.nexus.upgrades[id];
   }
+  GameCache.glyphEffects.invalidate();
 });

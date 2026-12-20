@@ -22,7 +22,7 @@ Antimatter Dimensions の Reality 以降を、新レイヤー **Nexus** に置�
 - 基本式は Reality Machine と同じ形：`1000^(log10(EP)/4000 - 1)`
 - 1〜10 の範囲は線形補間：`27/4000 × log10(EP) − 26`
   - 例：e4000 で 1、e4148 で 2、e4296 で 3
-- Nexus Resonance で ×2^Lv、上限 1e1000
+- 上限 1e1000（NP を増やす Nexus Upgrade は現在なし）
 
 ### Nexus でリセットされるもの
 
@@ -56,29 +56,24 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 
 ## 4. Nexus Upgrades
 
-画面上は「Nexus upgrades」の下に、強化対象ごとの見出し（Antimatter & Infinity / Eternity / Time Dilation / Nexus）で分けて並べる（`NexusUpgrade.categories`）。すべて繰り返し購入でき、Lv10 を超えると価格の伸びが ×3（Resonance は ×4）から ×10 になります。
+**グリフ方式**：項目は Power・Infinity・Replicanti・Eternity・Dilation の 5 つ。1 Lv 買うごとに「そのタイプのグリフを 1 個多く装備した」扱いになり、そのタイプの効果がすべて付く。
 
+- 基準のグリフは**レベル 2・Common（strength 1）**で固定。初 Reality で出るグリフ程度で、Power の AD 累乗はちょうど ^1.03 になる。
+- 効果の重なり方は本家のグリフと同じ（累乗は指数を足し算、倍率は掛け算）。
+- 実装は `getGlyphEffectValues`（`src/core/glyphs/glyph-effects.js`）に NU のレベル分の値を足しているだけ。ゲーム中の適用箇所や倍率の内訳（Glyph Effects）は本家のものをそのまま使う。
+- 価格はすべて 1×3^Lv（Lv10 を超えると伸びが ×10）。上限なし。
 
-| 名前 | 効果（1Lv ごと） | 価格 |
+| 名前 | グリフ | 1 Lv あたりの効果 |
 |---|---|---|
-| Eternal Echo | EP ×5 | 1×3^Lv |
-| Infinite Reservoir | IP ×1e10 | 1×3^Lv |
-| Boundless Lattice | 全 ID ×1e10 | 1×3^Lv |
-| Temporal Anchor | 全 TD ×100 | 1×3^Lv |
-| Dilated Current | DT ×3 | 1×3^Lv |
-| Eternal Cascade | 獲得 Eternity 数 ×3 | 2×3^Lv |
-| Tachyon Lens | TP ×3 | 1×3^Lv |
-| Antimatter Resonance | AD 倍率 ^(1+0.01×Lv)・Lv100 まで（最大 ^2） | 6×4^Lv |
-| Infinite Resonance | ID 倍率 ^(1+0.01×Lv)・Lv100 まで | 20×4^Lv |
-| Temporal Resonance | TD 倍率 ^(1+0.01×Lv)・Lv100 まで | 30×4^Lv |
-| Replicant Surge | Replicanti の成長 ×3 | 3×3^Lv |
-| Nexus Resonance | NP ×2 | 6×3^Lv |
+| Power | Power | AD 累乗 +0.030、AD ×1.05e26、Dimension Boost 倍率 ×1.41、10個買いボーナス ×1.17（累計は ×(1+0.167×Lv)） |
+| Infinity | Infinity | ID 累乗 +0.022、Infinity Power 変換率 +0.046、IP ×4.10e7、Infinity 回数 ×5.66 |
+| Replicanti | Replication | Replicanti 速度 ×6、Replicanti 倍率の累乗 +0.16、Replicanti 量に応じた DT 倍率（+3.69/e10000） |
+| Eternity | Time | TD 累乗 +0.027、ゲーム速度 ×1.062、Eternity 回数 ×6.50、EP ×800 |
+| Dilation | Dilation | DT ×5.66、Tachyon Galaxy の閾値 ×0.989、TT 生成 0.51/時、Dilation 中の AD 累乗 +0.16 |
 
-Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、繰り返しグループに統合し上限を Lv100 にした。解放条件（Nexus 5 回）は撤廃。効果は 1 Lv あたり +0.01（以前は +0.005）。価格は初 Nexus 直前の実測倍率（1 Lv あたり AD ≈ IP×1e19 相当、ID ≈ ×1e63、TD ≈ ×1e39。Lattice は ×1e10/Lv、Anchor は ×100/Lv）から決めた。序盤の周回ではほぼ効かないため、ID/TD は高め。
+Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti 係数）は、この MOD にグリフがないため対象外。
 
-以前あった「買い切り（One-time）」区分（Replicant Surge・Theorem Forge・Nexus Resonance、価格 3/5/6）は廃止し、3 つとも繰り返し購入に変更した（初期価格は据え置き）。
-
-その後 **Head Start と Theorem Forge は削除**（セーブ読み込み時に使った NP を返却）。Dilation の 2 つ（Dilated Current・Tachyon Lens）は初期価格を 1 に下げた。
+以前の 12 項目（Eternal Echo・Resonance 系・Tachyon Lens など）は廃止した。古いセーブは読み込み時に、旧アップグレードに使った NP を全額返却する。
 
 ### 調整の経緯
 
@@ -111,8 +106,8 @@ Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、�
 | 143 | Third Nexus's a crowd | Nexus 3 回 | Galaxy で Dimension Boost がリセットされない |
 | 144 | Pocket change | NP を 10 同時所持 | — |
 | 145 | One of each, please | すべての Nexus Upgrade を 1 Lv 以上購入 | — |
-| 146 | Level grinder | 繰り返し Nexus Upgrade のどれかを Lv5 | — |
-| 147 | Good vibrations | Resonance を 1 Lv 購入 | — |
+| 146 | Level grinder | Nexus Upgrade のどれかを Lv5 | — |
+| 147 | Good vibrations | すべての Nexus Upgrade を Lv3 以上 | — |
 | 148 | Milestone maniac | Nexus Milestone を全達成 | — |
 | 151 | Under a day | 24 時間以内に Nexus（実時間） | — |
 | 152 | Shift work | 6 時間以内に Nexus | — |
@@ -121,7 +116,7 @@ Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、�
 | 155 | I am speed | 30 分以内に Nexus | — |
 | 156 | College Dropout | TT を買わずに Nexus | 生成 TT ×2.5 |
 | 157 | Beyond the threshold | EP e6000 | — |
-| 158 | Perfect harmony | Resonance を 3 つとも Lv100 | — |
+| 158 | Perfect harmony | すべての Nexus Upgrade を Lv15 以上 | — |
 
 旧実績の報酬を参照していた処理は外してあります。
 外した参照先はブラックホール・Glyph・Teresa 解放・V タブなどです。
@@ -131,7 +126,7 @@ Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、�
 ## 6. その他の画面・表示の変更
 
 - **Statistics**：Nexus セクションを追加した。内容は回数、NP、最速 Nexus、今周回の時間、マイルストーン達成数、アップグレード Lv 合計。
-- **Multiplier breakdown**：Nexus Upgrade の倍率・指数を表示する（⬡アイコン）。対象は AD・ID・TD・IP・EP・Eternity・DT・TP・Replicanti。
+- **Multiplier breakdown**：Nexus Upgrade の効果は本家の「Glyph Effects」の行に出る（NU を 1 つでも買うと表示）。
 - **ヘッダー**：「(Next EP at … IP)」を非表示にした。
 - **スマホ向けレイアウト**
   - ヘッダーで EP を IP の右に表示する。
@@ -156,7 +151,7 @@ Resonance の 3 つは以前は別グループ（Lv10 まで）だったが、�
 | `src/core/secret-formula/achievements/normal-achievements.js` | 14・15 行目の Nexus 実績 |
 | `src/core/achievements/normal-achievement.js` | 16 行目以降の非表示・旧セーブの移行 |
 | `src/core/secret-formula/multiplier-tab/` | 倍率内訳の Nexus 項目 |
-| 各ゲーム処理（`game.js`, `time-dimension.js`, `infinity-dimension.js`, `antimatter-dimension.js`, `dilation.js`, `replicanti.js`, `eternity.js`, `infinity-upgrades.js`, `time-theorems.js`） | Nexus Upgrade の効果の適用箇所 |
+| `src/core/glyphs/glyph-effects.js` | Nexus Upgrade をグリフ効果として足し込む箇所 |
 
 ---
 

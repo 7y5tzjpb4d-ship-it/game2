@@ -1069,15 +1069,15 @@ export const normalAchievements = [
   {
     id: 146,
     name: "Level grinder",
-    get description() { return `Have any repeatable Nexus Upgrade at level ${formatInt(5)}.`; },
-    checkRequirement: () => NexusUpgrade.all.some(u => u.group === "repeat" && u.level >= 5),
+    get description() { return `Have any Nexus Upgrade at level ${formatInt(5)}.`; },
+    checkRequirement: () => NexusUpgrade.all.some(u => u.level >= 5),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 147,
     name: "Good vibrations",
-    description: "Buy a Resonance upgrade.",
-    checkRequirement: () => NexusUpgrade.all.some(u => u.config.resonance && u.isBought),
+    get description() { return `Have every Nexus Upgrade at level ${formatInt(3)} or higher.`; },
+    checkRequirement: () => NexusUpgrade.all.every(u => u.level >= 3),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
@@ -1141,8 +1141,8 @@ export const normalAchievements = [
   {
     id: 158,
     name: "Perfect harmony",
-    description: "Max every Resonance upgrade.",
-    checkRequirement: () => NexusUpgrade.all.filter(u => u.config.resonance).every(u => u.isMaxed),
+    get description() { return `Have every Nexus Upgrade at level ${formatInt(15)} or higher.`; },
+    checkRequirement: () => NexusUpgrade.all.every(u => u.level >= 15),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {

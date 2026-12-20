@@ -310,7 +310,7 @@ export const AD = {
       const totalPow = getAdjustedGlyphEffect("powerpow") * getAdjustedGlyphEffect("effarigdimensions");
       return totalPow * (player.dilation.active ? getAdjustedGlyphEffect("dilationpow") : 1);
     },
-    isActive: () => PlayerProgress.realityUnlocked() && !EternityChallenge(11).isRunning,
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) && !EternityChallenge(11).isRunning,
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   v: {
@@ -345,12 +345,6 @@ export const AD = {
     },
     isActive: () => Ra.unlocks.unlockGlyphAlchemy.canBeApplied && !EternityChallenge(11).isRunning,
     icon: MultiplierTabIcons.ALCHEMY,
-  },
-  nexusUpgrade: {
-    name: "Nexus Upgrade - Antimatter Resonance",
-    powValue: () => NexusUpgrade.adPow.effectValue,
-    isActive: () => NexusUpgrade.adPow.isBought && !EternityChallenge(11).isRunning,
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
   },
   pelle: {
     name: "Pelle Upgrades",

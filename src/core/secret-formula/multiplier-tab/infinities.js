@@ -44,7 +44,7 @@ export const infinities = {
   glyph: {
     name: "Equipped Glyphs",
     multValue: () => getAdjustedGlyphEffect("infinityinfmult"),
-    isActive: () => PlayerProgress.realityUnlocked(),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.GENERIC_GLYPH,
   },
   ra: {

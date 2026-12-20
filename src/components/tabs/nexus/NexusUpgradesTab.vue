@@ -12,7 +12,7 @@ export default {
     };
   },
   computed: {
-    categories: () => NexusUpgrade.categories,
+    upgrades: () => NexusUpgrade.all,
   },
   methods: {
     update() {
@@ -32,29 +32,18 @@ export default {
     <div class="c-nexus-tab__section">
       Nexus upgrades
     </div>
-    <div>
-      Each purchase multiplies the cost by {{ formatInt(3) }} ({{ formatInt(4) }} for Resonance upgrades),
+    <div class="c-nexus-tab__info">
+      Each level of an upgrade counts as one more equipped level {{ formatInt(2) }} Common Glyph of that type,
+      with all of its effects. Each purchase multiplies the cost by {{ formatInt(3) }},
       and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
     </div>
-    <template v-for="category in categories">
-      <div
-        :key="category.name + '-title'"
-        class="c-nexus-tab__category"
-        :style="{ color: category.color }"
-      >
-        {{ category.name }}
-      </div>
-      <div
-        :key="category.name + '-grid'"
-        class="l-nexus-tab__grid"
-      >
-        <NexusUpgradeButton
-          v-for="upgrade in category.upgrades"
-          :key="upgrade.id"
-          :upgrade="upgrade"
-        />
-      </div>
-    </template>
+    <div class="l-nexus-tab__grid">
+      <NexusUpgradeButton
+        v-for="upgrade in upgrades"
+        :key="upgrade.id"
+        :upgrade="upgrade"
+      />
+    </div>
   </div>
 </template>
 
@@ -78,11 +67,8 @@ export default {
   margin-top: 0.5rem;
 }
 
-.c-nexus-tab__category {
-  font-size: 1.3rem;
-  font-weight: bold;
-  margin-top: 0.5rem;
-  margin-bottom: -0.5rem;
+.c-nexus-tab__info {
+  max-width: 60rem;
 }
 
 .c-nexus-tab__points {

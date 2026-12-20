@@ -48,12 +48,6 @@ export const DT = {
     isActive: () => RealityUpgrade(1).canBeApplied && getDilationGainPerSecond().neq(0) && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
-  nexusUpgrade: {
-    name: "Nexus Upgrade - Dilated Current",
-    multValue: () => NexusUpgrade.dtMult.effectValue,
-    isActive: () => NexusUpgrade.dtMult.isBought && getDilationGainPerSecond().neq(0),
-    icon: MultiplierTabIcons.UPGRADE("nexus"),
-  },
   glyph: {
     name: "Glyph Effects",
     multValue: () => {
@@ -63,7 +57,7 @@ export const DT = {
         : DC.D1;
       return dtMult.times(repliDT);
     },
-    isActive: () => PlayerProgress.realityUnlocked() && getDilationGainPerSecond().neq(0),
+    isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) && getDilationGainPerSecond().neq(0),
     icon: MultiplierTabIcons.GENERIC_GLYPH
   },
   ra1: {

@@ -168,7 +168,6 @@ function applyNDPowers(mult, tier) {
   multiplier = multiplier.pow(getAdjustedGlyphEffect("curseddimensions"));
 
   multiplier = multiplier.pow(VUnlocks.adPow.effectOrDefault(1));
-  multiplier = multiplier.pow(NexusUpgrade.adPow.effectValue);
 
   if (PelleStrikes.infinity.hasStrike) {
     multiplier = multiplier.pow(0.5);

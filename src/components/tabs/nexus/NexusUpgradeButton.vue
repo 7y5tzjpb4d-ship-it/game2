@@ -14,15 +14,13 @@ export default {
       isAffordable: false,
       isUnlocked: true,
       cost: 0,
-      effectText: "",
+      perLevel: [],
+      totals: [],
     };
   },
   computed: {
     config() {
       return this.upgrade.config;
-    },
-    description() {
-      return this.config.description();
     },
     classObject() {
       return {
@@ -36,6 +34,9 @@ export default {
     levelText() {
       const max = this.upgrade.maxLevel;
       return Number.isFinite(max) ? `${formatInt(this.level)}/${formatInt(max)}` : formatInt(this.level);
+    },
+    typeClass() {
+      return `c-nexus-upgrade__name--${this.config.id}`;
     }
   },
   methods: {
@@ -46,7 +47,9 @@ export default {
       this.isAffordable = upgrade.isAffordable;
       this.isUnlocked = upgrade.isUnlocked;
       this.cost = upgrade.cost;
-      this.effectText = upgrade.isRepeatable ? this.config.formatEffect(upgrade.effectValue) : "";
+      const effects = this.config.glyphEffects;
+      this.perLevel = effects.map(id => NexusUpgrade.glyphEffectText(id, true));
+      this.totals = upgrade.isBought ? effects.map(id => NexusUpgrade.glyphEffectText(id, false)) : [];
     }
   }
 };
@@ -57,15 +60,33 @@ export default {
     :class="classObject"
     @click="upgrade.purchase()"
   >
-    <div class="c-nexus-upgrade__name">
+    <div :class="['c-nexus-upgrade__name', typeClass]">
       {{ config.name }}
     </div>
-    <div>{{ description }}</div>
-    <div v-if="upgrade.isRepeatable">
-      Level {{ levelText }} (currently {{ effectText }})
+    <div class="c-nexus-upgrade__effects">
+      <div>Each level:</div>
+      <div
+        v-for="(line, i) in perLevel"
+        :key="'p' + i"
+      >
+        {{ line }}
+      </div>
+    </div>
+    <div>Level {{ levelText }}</div>
+    <div
+      v-if="totals.length"
+      class="c-nexus-upgrade__effects"
+    >
+      <div>Total:</div>
+      <div
+        v-for="(line, i) in totals"
+        :key="'t' + i"
+      >
+        {{ line }}
+      </div>
     </div>
     <div v-if="isMaxed">
-      {{ upgrade.isRepeatable ? "Maxed" : "Bought" }}
+      Maxed
     </div>
     <div v-else-if="!isUnlocked">
       {{ config.lockedText ? config.lockedText() : "Locked" }}
@@ -80,7 +101,7 @@ export default {
 .c-nexus-upgrade {
   display: flex;
   flex-direction: column;
-  width: 22rem;
+  width: 28rem;
   min-height: 12rem;
   justify-content: center;
   align-items: center;
@@ -100,6 +121,18 @@ export default {
 .c-nexus-upgrade__name {
   font-size: 1.3rem;
   font-weight: bold;
+}
+
+/* Same colors as the Glyph types */
+.c-nexus-upgrade__name--power { color: #22aa48; }
+.c-nexus-upgrade__name--infinity { color: #b67f33; }
+.c-nexus-upgrade__name--replication { color: #03a9f4; }
+.c-nexus-upgrade__name--time { color: #b241e3; }
+.c-nexus-upgrade__name--dilation { color: #64dd17; }
+
+.c-nexus-upgrade__effects {
+  font-size: 1rem;
+  line-height: 1.3;
 }
 
 .c-nexus-upgrade--available:hover {
