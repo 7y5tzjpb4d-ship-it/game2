@@ -62,7 +62,8 @@ export class PlayerProgress {
 
   static seenAlteredSpeed() {
     const ec12 = EternityChallenge(12);
-    return this.realityUnlocked() || ec12.completions > 0 || ec12.isRunning;
+    // In this mod the Eternity Nexus Upgrade also changes game speed
+    return this.realityUnlocked() || ec12.completions > 0 || ec12.isRunning || NexusUpgrade.time.isBought;
   }
 
   static challengeCompleted() {
