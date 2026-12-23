@@ -19,6 +19,12 @@ export default {
     };
   },
   computed: {
+    // Costs of 4 digits or more are shown in scientific notation (e.g. 2.19e3)
+    costText() {
+      const cost = new Decimal(this.cost);
+      if (cost.lt(1000)) return quantifyInt("Nexus Point", cost);
+      return `${cost.toExponential(2).replace("+", "")} Nexus Points`;
+    },
     config() {
       return this.upgrade.config;
     },
@@ -92,7 +98,7 @@ export default {
       {{ config.lockedText ? config.lockedText() : "Locked" }}
     </div>
     <div v-else>
-      Cost: {{ quantifyInt("Nexus Point", cost) }}
+      Cost: {{ costText }}
     </div>
   </button>
 </template>
