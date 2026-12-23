@@ -58,6 +58,10 @@ window.player = {
   auto: {
     autobuyersOn: true,
     disableContinuum: false,
+    nexus: {
+      amount: DC.D1,
+      isActive: false
+    },
     reality: {
       mode: 0,
       rm: DC.D1,

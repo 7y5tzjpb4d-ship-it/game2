@@ -15,7 +15,7 @@ export class TimeTheoremAutobuyerState extends AutobuyerState {
   }
 
   get hasUnlimitedBulk() {
-    return Perk.ttBuyMax.canBeApplied;
+    return Perk.ttBuyMax.canBeApplied || NexusSpeedMilestone.maxAutobuyers.isReached;
   }
 
   tick() {

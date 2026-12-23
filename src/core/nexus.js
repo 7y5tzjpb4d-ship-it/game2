@@ -159,27 +159,27 @@ const nexusSpeedMilestoneConfigs = [
   {
     id: "fasterAutobuyers",
     time: 10 * 60 * 1000,
-    reward: "Infinity Dimension, Time Dimension and Dilation Upgrade autobuyers work 3 times as fast",
+    reward: "Infinity Dimension, Time Dimension, Replicanti Upgrade and Dilation Upgrade autobuyers work 3 times as fast",
     autobuyerSpeed: 3,
   },
   {
-    id: "fasterAutobuyers2",
+    id: "maxAutobuyers",
     time: 5 * 60 * 1000,
-    reward: "Infinity Dimension, Time Dimension and Dilation Upgrade autobuyers work 4 times as fast again",
-    autobuyerSpeed: 4,
+    reward: "Maximize automation: those autobuyers work at their fastest (192 times as fast in total) " +
+      "and the Time Theorem Autobuyer buys max",
+    autobuyerSpeed: 64,
   },
   {
-    id: "fasterAutobuyers3",
+    id: "autoNexus",
     time: 60 * 1000,
-    reward: "Infinity Dimension, Time Dimension and Dilation Upgrade autobuyers work 16 times as fast again",
-    autobuyerSpeed: 16,
+    reward: "Unlock the Nexus Autobuyer",
   },
 ];
 
 export const NexusSpeedMilestone = nexusSpeedMilestoneConfigs.mapToObject(
   c => c.id, c => new NexusSpeedMilestoneState(c));
 NexusSpeedMilestone.all = Object.values(NexusSpeedMilestone);
-// How many times as fast the ID, TD and Dilation Upgrade autobuyers work (up to x192 = 3 x 4 x 16)
+// How many times as fast the ID, TD, Replicanti Upgrade and Dilation Upgrade autobuyers work (up to x192 = 3 x 64)
 Object.defineProperty(NexusSpeedMilestone, "autobuyerSpeed", {
   get: () => NexusSpeedMilestone.all
     .filter(m => m.isReached)

@@ -5,6 +5,7 @@ import DimensionAutobuyerBox from "./DimensionAutobuyerBox";
 import DimensionBoostAutobuyerBox from "./DimensionBoostAutobuyerBox";
 import EternityAutobuyerBox from "./EternityAutobuyerBox";
 import GalaxyAutobuyerBox from "./GalaxyAutobuyerBox";
+import NexusAutobuyerBox from "./NexusAutobuyerBox";
 import OpenModalHotkeysButton from "@/components/OpenModalHotkeysButton";
 import RealityAutobuyerBox from "./RealityAutobuyerBox";
 import SimpleAutobuyersMultiBox from "./SimpleAutobuyersMultiBox";
@@ -15,6 +16,7 @@ export default {
   components: {
     AutobuyerToggles,
     OpenModalHotkeysButton,
+    NexusAutobuyerBox,
     RealityAutobuyerBox,
     EternityAutobuyerBox,
     BigCrunchAutobuyerBox,
@@ -83,6 +85,7 @@ export default {
       Antimatter Dimension Autobuyers can have their bulk upgraded once interval is below {{ formatInt(100) }} ms.
     </b>
     <b v-if="hasInstant">Autobuyers with "Instant" interval will trigger every game tick ({{ gameTickLength }}).</b>
+    <NexusAutobuyerBox class="c-reality-pos" />
     <RealityAutobuyerBox class="c-reality-pos" />
     <EternityAutobuyerBox class="c-eternity-pos" />
     <BigCrunchAutobuyerBox class="c-infinity-pos" />
