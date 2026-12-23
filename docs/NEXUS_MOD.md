@@ -51,6 +51,7 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
 | 6 時間以内 | TD オートバイヤー |
 | 2 時間以内 | TT オートバイヤー |
 | 30 分以内 | Dilation Upgrade オートバイヤー |
+| 10 分以内 | ID・TD・Dilation Upgrade オートバイヤーの間隔が 1/3（1 秒→0.33 秒） |
 
 ---
 

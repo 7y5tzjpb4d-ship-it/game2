@@ -22,7 +22,8 @@ export class InfinityDimensionAutobuyerState extends IntervaledAutobuyerState {
   }
 
   get interval() {
-    return 1000 * Perk.autobuyerFasterID.effectOrDefault(1) / PerkShopUpgrade.autoSpeed.effectOrDefault(1);
+    return 1000 * Perk.autobuyerFasterID.effectOrDefault(1) / PerkShopUpgrade.autoSpeed.effectOrDefault(1) /
+      (NexusSpeedMilestone.fasterAutobuyers.isReached ? 3 : 1);
   }
 
   get isUnlocked() {

@@ -151,6 +151,11 @@ const nexusSpeedMilestoneConfigs = [
     time: 30 * 60 * 1000,
     reward: "Unlock autobuyers for the repeatable Dilation Upgrades",
   },
+  {
+    id: "fasterAutobuyers",
+    time: 10 * 60 * 1000,
+    reward: "Infinity Dimension, Time Dimension and Dilation Upgrade autobuyers work 3 times as fast",
+  },
 ];
 
 export const NexusSpeedMilestone = nexusSpeedMilestoneConfigs.mapToObject(
