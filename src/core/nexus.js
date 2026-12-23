@@ -137,6 +137,11 @@ const nexusSpeedMilestoneConfigs = [
     reward: "Unlock more Eternity Autobuyer options",
   },
   {
+    id: "epMultAutobuyer",
+    time: 12 * 3600 * 1000,
+    reward: "Unlock the autobuyer for the Eternity Point multiplier (x5) upgrade",
+  },
+  {
     id: "tdAutobuyers",
     time: 6 * 3600 * 1000,
     reward: "Unlock Time Dimension Autobuyers",
@@ -155,12 +160,31 @@ const nexusSpeedMilestoneConfigs = [
     id: "fasterAutobuyers",
     time: 10 * 60 * 1000,
     reward: "Infinity Dimension, Time Dimension and Dilation Upgrade autobuyers work 3 times as fast",
+    autobuyerSpeed: 3,
+  },
+  {
+    id: "fasterAutobuyers2",
+    time: 5 * 60 * 1000,
+    reward: "Infinity Dimension, Time Dimension and Dilation Upgrade autobuyers work 4 times as fast again",
+    autobuyerSpeed: 4,
+  },
+  {
+    id: "fasterAutobuyers3",
+    time: 60 * 1000,
+    reward: "Infinity Dimension, Time Dimension and Dilation Upgrade autobuyers work 16 times as fast again",
+    autobuyerSpeed: 16,
   },
 ];
 
 export const NexusSpeedMilestone = nexusSpeedMilestoneConfigs.mapToObject(
   c => c.id, c => new NexusSpeedMilestoneState(c));
 NexusSpeedMilestone.all = Object.values(NexusSpeedMilestone);
+// How many times as fast the ID, TD and Dilation Upgrade autobuyers work (up to x192 = 3 x 4 x 16)
+Object.defineProperty(NexusSpeedMilestone, "autobuyerSpeed", {
+  get: () => NexusSpeedMilestone.all
+    .filter(m => m.isReached)
+    .reduce((speed, m) => speed * (m.config.autobuyerSpeed ?? 1), 1)
+});
 
 // Nexus Upgrades, bought with Nexus Points. Each has a level and can be bought any number of times.
 function scaledCost(base, growth) {

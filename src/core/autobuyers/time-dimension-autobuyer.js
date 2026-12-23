@@ -19,7 +19,7 @@ export class TimeDimensionAutobuyerState extends IntervaledAutobuyerState {
 
   get interval() {
     return 1000 / PerkShopUpgrade.autoSpeed.effectOrDefault(1) /
-      (NexusSpeedMilestone.fasterAutobuyers.isReached ? 3 : 1);
+      NexusSpeedMilestone.autobuyerSpeed;
   }
 
   get isUnlocked() {
