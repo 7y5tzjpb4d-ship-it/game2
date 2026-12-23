@@ -75,6 +75,7 @@ export * from "./eternity";
 export * from "./eternity-challenge";
 export * from "./reality";
 export * from "./nexus";
+export * from "./flux";
 export * from "./replicanti";
 export * from "./time-theorems";
 export * from "./reality-upgrades";

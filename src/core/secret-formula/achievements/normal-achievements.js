@@ -1147,75 +1147,62 @@ export const normalAchievements = [
   },
   {
     id: 161,
-    name: "that's where you're wrong kiddo",
-    get description() { return `Get ${formatPostBreak(DC.E1E8)} antimatter while Dilated.`; },
-    checkRequirement: () => Currency.antimatter.exponent >= 100000000 && player.dilation.active,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER
+    name: "Flux capacitor",
+    description: "Buy the Flux Core.",
+    checkRequirement: () => FluxDimensions.isUnlocked,
+    checkEvent: [GAME_EVENT.FLUX_CORE_BOUGHT, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 162,
-    name: "Reinstalled the game and rejoined the server",
-    description: "Have every Time Study at once.",
-    checkRequirement: () => player.timestudy.studies.length >= 58,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER
+    name: "Going with the flow",
+    get description() { return `Have ${formatPostBreak(DC.E10)} Flux.`; },
+    checkRequirement: () => FluxDimensions.flux.gte(DC.E10),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 163,
-    name: "Actually, super easy! Barely an inconvenience!",
-    get description() {
-      return `Complete all the Eternity Challenges ${formatInt(5)} times with less than ${formatInt(1)}
-      second (game time) in your current Reality.`;
-    },
-    checkRequirement: () => EternityChallenges.all.map(ec => ec.completions).min() >= 5 &&
-      Time.thisReality.totalSeconds <= 1,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER
+    name: "Boost to the future",
+    description: "Perform a Flux Boost.",
+    checkRequirement: () => FluxDimensions.boosts >= 1,
+    checkEvent: [GAME_EVENT.FLUX_BOOST_AFTER, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 164,
-    name: "Infinity times two",
-    get description() { return `Get ${format(Decimal.NUMBER_MAX_VALUE, 1)} Infinities.`; },
-    checkRequirement: () => Currency.infinitiesTotal.gte(Decimal.NUMBER_MAX_VALUE),
+    name: "Hold your horses",
+    get description() {
+      return `Have ${formatPostBreak(DC.E30)} Flux without buying the highest unlocked Flux Dimension.`;
+    },
+    checkRequirement: () => FluxDimension(FluxDimensions.unlockedTiers).bought === 0 &&
+      FluxDimensions.flux.gte(DC.E30),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
-    get reward() { return `Gain ×${formatInt(1024)} more Infinities.`; },
-    effect: 1024
   },
   {
     id: 165,
-    name: "Perfectly balanced",
-    get description() { return `Get a level ${formatInt(5000)} Glyph with all Glyph level factors equally weighted.`; },
-    checkRequirement: () => gainedGlyphLevel().actualLevel >= 5000 &&
-      ["repl", "dt", "eternities"].every(
-        i => player.celestials.effarig.glyphWeights[i] === player.celestials.effarig.glyphWeights.ep),
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
-    reward: "Unlock optimal automatic Glyph level factor adjustment."
+    name: "Eight is enough",
+    description: "Unlock the 8th Flux Dimension.",
+    checkRequirement: () => FluxDimensions.unlockedTiers >= 8,
+    checkEvent: [GAME_EVENT.FLUX_BOOST_AFTER, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 166,
-    name: "Nicenice.",
-    get description() { return `Get a Glyph with level exactly ${formatInt(6969)}.`; },
-    checkRequirement: () => gainedGlyphLevel().actualLevel === 6969,
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
-    get reward() { return `+${formatInt(69)} to Glyph level.`; },
-    effect: 69
+    name: "Time is relative",
+    get description() { return `Have ${formatPostBreak(DC.E50)} Dilated Time.`; },
+    checkRequirement: () => Currency.dilatedTime.gte(DC.E50),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 167,
-    name: "Mr. Layer? Sorry, you're not on the list",
-    get description() { return `Reach ${format(Decimal.NUMBER_MAX_VALUE, 1, 0)} Reality Machines.`; },
-    checkRequirement: () => Currency.realityMachines.gte(Decimal.NUMBER_MAX_VALUE),
+    name: "Fluxing hard",
+    get description() { return `Have ${formatPostBreak(DC.E100)} Flux.`; },
+    checkRequirement: () => FluxDimensions.flux.gte(DC.E100),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
-    reward: "Gain more Reality Machines based on your current Reality Machines.",
-    effect: () => Math.clampMin(1, Currency.realityMachines.value.log2()),
-    formatEffect: value => `${formatX(value, 2, 2)}`
   },
   {
     id: 168,
-    name: "Woah, we're halfway there",
-    get description() { return `Get ${formatInt(50)} total Ra Celestial Memory levels.`; },
-    checkRequirement: () => Ra.totalPetLevel >= 50,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
-    get reward() { return `Get ${formatPercents(0.1)} more memories.`; },
-    effect: 1.1
+    name: "Supercharged",
+    get description() { return `Perform ${formatInt(8)} Flux Boosts.`; },
+    checkRequirement: () => FluxDimensions.boosts >= 8,
+    checkEvent: [GAME_EVENT.FLUX_BOOST_AFTER, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 171,

@@ -281,7 +281,6 @@ export function gainedInfinities() {
     RealityUpgrade(5),
     RealityUpgrade(7),
     Achievement(131).effects.infinitiesGain,
-    Achievement(164),
     Ra.unlocks.continuousTTBoost.effects.infinity
   );
   infGain = infGain.times(getAdjustedGlyphEffect("infinityinfmult"));
@@ -476,10 +475,6 @@ export function gameLoop(passDiff, options = {}) {
   Autobuyers.tick();
   Tutorial.tutorialLoop();
 
-  if (Achievement(165).isUnlocked && player.celestials.effarig.autoAdjustGlyphWeights) {
-    autoAdjustGlyphWeights();
-  }
-
   // We do these after autobuyers, since it's possible something there might
   // change a multiplier.
   GameCache.antimatterDimensionCommonMultiplier.invalidate();
@@ -581,6 +576,7 @@ export function gameLoop(passDiff, options = {}) {
   if (PlayerProgress.dilationUnlocked()) {
     Currency.dilatedTime.add(getDilationGainPerSecond().times(diff / 1000));
   }
+  FluxDimensions.tick(diff);
 
   updateTachyonGalaxies();
   Currency.timeTheorems.add(getTTPerSecond().times(diff / 1000));

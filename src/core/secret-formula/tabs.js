@@ -37,6 +37,15 @@ export const tabs = [
         id: 2,
         hidable: true,
       },
+      {
+        key: "flux",
+        name: "Flux Dimensions",
+        symbol: "Φ",
+        component: "FluxDimensionsTab",
+        condition: () => FluxDimensions.isUnlocked,
+        id: 3,
+        hidable: true,
+      },
     ]
   },
   {

@@ -1,7 +1,7 @@
 # Nexus MOD 全体構成メモ
 
 Antimatter Dimensions の Reality 以降を、新レイヤー **Nexus** に置き換えた MOD です。
-現在は **第0章**（Nexus の基本ループ）のみ実装しています。
+現在は **第0章**（Nexus の基本ループ）と **第1章**（Flux Dimensions）を実装しています。
 
 - 公開先: https://7y5tzjpb4d-ship-it.github.io/game2/ （master へ push すると自動デプロイ）
 - 主なプレイ環境: iPhone（スマホ向けレイアウト調整あり）
@@ -158,17 +158,73 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 | `src/core/secret-formula/tabs.js` | Reality タブ → Nexus タブ |
 | `src/core/secret-formula/eternity/time-studies/dilation-time-studies.js` | Nexus スタディの条件 |
 | `src/core/secret-formula/achievements/normal-achievements.js` | 14・15 行目の Nexus 実績 |
-| `src/core/achievements/normal-achievement.js` | 16 行目以降の非表示・旧セーブの移行 |
+| `src/core/achievements/normal-achievement.js` | 17 行目以降の非表示・旧セーブの移行 |
+| `src/core/flux.js` | 第1章 Flux Dimensions（調整値 `FLUX_CONFIG`） |
+| `src/components/tabs/flux-dimensions/` | Flux Dimensions タブの画面 |
 | `src/core/secret-formula/multiplier-tab/` | 倍率内訳の Nexus 項目 |
 | `src/core/glyphs/glyph-effects.js` | Nexus Upgrade をグリフ効果として足し込む箇所 |
 
 ---
 
-## 8. 今後の予定・メモ
+## 8. 第1章: Flux Dimensions
 
-- 第1章以降（実績 16〜18 行目の作り直しを含む）は未着手。
-- 第1章（Flux Dimension）の解禁条件（案）: Nexus Upgrades 画面の「Flux Core」を **1e8 NP** で購入。
-  - 根拠: 全 NU Lv11・Nexus 41 回・最速 41 秒のセーブから、1 周約 2 分で自動 Nexus を回すシミュレーション。
-  - NP 獲得: 全 NU Lv12 で約 400 万/時、Lv13 で約 800 万/時。Lv14 は 5 項目で計 約 3e8 NP（約 35 時間）と重く、第0章の伸びはここで頭打ちになる。
-  - NU を Lv13 まで上げつつ 1e8 NP を貯めると約 18 時間（理想的な周回の場合）。
+### 解禁
+- Nexus Upgrades 画面の下にある「Flux Core」を **1e8 NP** で購入すると解禁（実績 161）。Dimensions タブに「Flux Dimensions」（Φ）が追加される。
+- 根拠: 全 NU Lv11・Nexus 41 回・最速 41 秒のセーブから、1 周約 2 分で自動 Nexus を回すシミュレーション。NU を Lv13 まで上げつつ 1e8 NP を貯めると約 18 時間。
+
+### 仕組み
+- Flux Dimension（FD）は 8 段。**Dilated Time（DT）で購入**し、1 段目が Flux を、n 段目が (n-1) 段目を生産する。
+- コスト（log10, DT）: 基本 31 / 32 / 33.5 / 35 / 36.5 / 38 / 39.5 / 41、1 回ごとの上昇 0.5〜1.2（段ごとに +0.1）、さらに購入回数ごとに上昇幅が +0.15 ずつ増える（二次的に重くなる）。
+- 購入 1 回ごとにその FD が ×2。
+- **Flux Boost**: Flux と FD をリセットして、
+  - 1〜4 回目: 5・6・7・8 段目を順に解禁（必要: 4 段目を 5 回 → 5 段目 5 回 → 6 段目 6 回 → 7 段目 7 回）。
+  - 5 回目以降: 8 段目を 8, 9, 10, … 回購入で実行でき、全 FD ×5 ずつ。
+- 効果:
+  - DT 獲得 ×Flux^0.2（×1e30 を超えるとソフトキャップ）
+  - TP 獲得 ×Flux^0.05（×1e10 を超えるとソフトキャップ）
+  - NP 獲得 ×(1 + log10(Flux)/20)
+- 各 FD と Flux Boost に自動購入あり（Flux Boost の自動はタブ内のトグル）。
+- **Flux・FD・Flux Boost は Nexus で保持**される（毎回の Nexus で DT が 0 に戻るため、保持しないと 2 分周回では育たない）。当初案（Nexus でリセット）からの変更点。
+- 倍率内訳（統計）の Dilated Time / Tachyon Particles に「Flux」項目を追加。
+- 調整値は `src/core/flux.js` の `FLUX_CONFIG` にまとめてある。
+
+### 実績（16 行目を置き換え）
+| ID | 名前 | 条件 |
+|---|---|---|
+| 161 | Flux capacitor | Flux Core を購入 |
+| 162 | Going with the flow | Flux 1e10 |
+| 163 | Boost to the future | Flux Boost を 1 回 |
+| 164 | Hold your horses | 最上位の解禁済み FD を 1 つも買わずに Flux 1e30（Boost ごとにやり直せる） |
+| 165 | Eight is enough | 8 段目を解禁 |
+| 166 | Time is relative | DT 1e50 |
+| 167 | Fluxing hard | Flux 1e100 |
+| 168 | Supercharged | Flux Boost を 8 回 |
+
+- 旧 16 行目（Reality 用）の達成状況はセーブ読み込み時に消去（`achievementVersion` 2）。17 行目以降は非表示のまま。
+
+### 進行の目安（シミュレーション）
+全 NU Lv13・1e8 NP で Flux Core を買った直後から、2 分ごとの自動 Nexus、FD・Boost 自動 ON、NP は NU に安い順で投入（250ms 刻み）。
+
+| 経過（Flux Core 購入から） | 出来事 | NU レベル |
+|---|---|---|
+| 〜1 時間 | Flux 1e10（実績 162） | 13 |
+| 約 1.3 時間 | Boost 1（5 段目解禁） | 13 |
+| 約 3.3 時間 | Boost 2 | 13 |
+| 約 12 時間 | Boost 3 | 13〜14 |
+| 約 1.5 日（37 時間） | Boost 4・8 段目解禁（実績 165） | 14 |
+| 約 2 日（50 時間） | DT 1e50（実績 166） | 14 |
+| 約 4 日（99 時間） | Boost 5 | 15 |
+| 約 5.5 日（132 時間） | Boost 6 | 16 |
+| 約 6.4 日（153 時間） | Boost 7 | 17 |
+| 約 7 日（169 時間） | Boost 8（実績 168） | 17 |
+| 約 8.5 日（203 時間） | Flux 1e100（実績 167） | 18 |
+
+- 8.5 日時点: Flux 1e101、DT ×1.5e20、NP ×6.0、NP 所持 1e12、DT 最大 1e65。暴走（Boost が連続する状態）は起きていない。
+
+- 刻みを粗くする（1 秒）と Nexus 1 周の NP が大きく落ちるため、実プレイ（約 33ms 刻み）は上記よりやや速い可能性がある。
+- 初期案（購入コストが等比のみ、Boost 5 回目以降 ×3・必要数 +2）は 2 時間で Boost 44 回・Flux 1e506 まで暴走したため、二次的なコスト増加を入れて調整した。
+
+## 9. 今後の予定・メモ
+
+- 第2章以降（実績 17〜18 行目の作り直しを含む）は未着手。
 - 2周目の序盤短縮（開始 IP、TS 保持の前倒しなど）は案のみで保留中。

@@ -158,6 +158,10 @@ export const MultiplierTabIcons = {
     symbol: `<i class="fas fa-meteor" />`,
     color: "var(--color-dilation)",
   },
+  FLUX: {
+    symbol: "Φ",
+    color: "var(--color-dilation)",
+  },
   NEXUS_UPGRADE: {
     symbol: `<i class="fas fa-arrow-up" />`,
     color: "var(--color-reality)",

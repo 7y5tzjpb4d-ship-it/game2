@@ -2,7 +2,7 @@ import { GameMechanicState } from "../game-mechanics";
 
 import { SteamRuntime } from "@/steam";
 
-const FIRST_FUTURE_ACHIEVEMENT_ROW = 16;
+const FIRST_FUTURE_ACHIEVEMENT_ROW = 17;
 
 class AchievementState extends GameMechanicState {
   constructor(config) {
@@ -198,6 +198,15 @@ EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => {
   if ((player.nexus.achievementVersion ?? 0) >= 1) return;
   for (let row = 14; row <= player.achievementBits.length; row++) player.achievementBits[row - 1] = 0;
   player.nexus.achievementVersion = 1;
+  Achievements._power.invalidate();
+});
+
+// Row 16 used to hold old Reality achievements that could be silently earned while the row was hidden;
+// it now holds the Chapter 1 (Flux Dimensions) achievements, so clear it once on older saves.
+EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => {
+  if ((player.nexus.achievementVersion ?? 0) >= 2) return;
+  player.achievementBits[15] = 0;
+  player.nexus.achievementVersion = 2;
   Achievements._power.invalidate();
 });
 

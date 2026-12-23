@@ -43,9 +43,9 @@ export default {
     config() {
       return this.achievement.config;
     },
-    // Nexus achievements (rows 14-15) have no artwork yet: the original images carry the old Reality names
+    // Mod achievements (rows 14-16) have no artwork yet: the original images carry the old Reality names
     isNexusTile() {
-      return this.achievement.row === 14 || this.achievement.row === 15;
+      return this.achievement.row >= 14 && this.achievement.row <= 16;
     },
     styleObject() {
       if (this.isNexusTile) return { "background-image": "none" };

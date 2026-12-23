@@ -430,6 +430,18 @@ window.player = {
     bestRealTime: 999999999999,
     // Nexus Upgrade levels by id
     upgrades: {},
+    // Chapter 1: Flux Dimensions (kept on Nexus, reset by Flux Boosts)
+    flux: {
+      unlocked: false,
+      amount: DC.D0,
+      boosts: 0,
+      autoBoost: false,
+      dims: Array.range(0, 8).map(() => ({
+        amount: DC.D0,
+        bought: 0,
+        auto: false,
+      })),
+    },
   },
   reality: {
     realityMachines: DC.D0,

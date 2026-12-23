@@ -48,6 +48,12 @@ export const DT = {
     isActive: () => RealityUpgrade(1).canBeApplied && getDilationGainPerSecond().neq(0) && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
+  flux: {
+    name: "Flux",
+    multValue: () => FluxDimensions.dtMultiplier,
+    isActive: () => FluxDimensions.isUnlocked && getDilationGainPerSecond().neq(0),
+    icon: MultiplierTabIcons.FLUX,
+  },
   glyph: {
     name: "Nexus Upgrades",
     multValue: () => {

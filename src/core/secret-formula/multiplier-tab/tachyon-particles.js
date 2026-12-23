@@ -30,6 +30,12 @@ export const TP = {
     isActive: () => new Decimal(Currency.tachyonParticles.value).gt(0),
     icon: MultiplierTabIcons.TACHYON_PARTICLES,
   },
+  flux: {
+    name: "Flux",
+    multValue: () => FluxDimensions.tpMultiplier,
+    isActive: () => FluxDimensions.isUnlocked && new Decimal(Currency.tachyonParticles.value).gt(0),
+    icon: MultiplierTabIcons.FLUX,
+  },
   achievementMult: {
     name: "Achievement Multiplier",
     multValue: () => RealityUpgrade(8).effectOrDefault(1),

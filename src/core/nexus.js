@@ -16,6 +16,7 @@ export const Nexus = {
     let gain = DC.E3.pow(log10FinalEP / 4000 - 1);
     // Same as Reality Machines: increase base gain if it is below 10
     if (gain.gte(1) && gain.lt(10)) gain = new Decimal(27 / 4000 * log10FinalEP - 26);
+    if (gain.gte(1)) gain = gain.times(FluxDimensions.npMultiplier);
     return gain.floor();
   },
 
@@ -25,7 +26,7 @@ export const Nexus = {
 
   // EP required to have a total gain of the given amount (inverse of gainedPoints)
   epRequiredFor(points) {
-    const amount = new Decimal(points).ceil();
+    const amount = new Decimal(points).div(FluxDimensions.npMultiplier).ceil();
     if (amount.lte(1)) return DC.E4000;
     if (amount.lte(10)) return Decimal.pow10(4000 / 27 * (amount.toNumber() + 26));
     return Decimal.pow10(4000 * (amount.log10() / 3 + 1));
