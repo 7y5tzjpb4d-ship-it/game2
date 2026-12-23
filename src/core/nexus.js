@@ -46,6 +46,8 @@ export const Nexus = {
     Currency.nexusPoints.add(gained);
     player.nexus.count++;
     player.nexus.bestRealTime = Math.min(player.nexus.bestRealTime, realTime);
+    player.records.recentNexuses.pop();
+    player.records.recentNexuses.unshift([player.records.thisReality.time, realTime, gained, 1, ""]);
     // Reuse Reality's reset of everything up to and including Eternity, without giving any Reality
     // rewards. Achievements are kept; Nexus Milestones keep more (see finishProcessReality).
     finishProcessReality({

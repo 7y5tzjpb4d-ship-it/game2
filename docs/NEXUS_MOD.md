@@ -135,6 +135,7 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 ## 6. その他の画面・表示の変更
 
 - **Statistics**：Nexus セクションを追加した。内容は回数、NP、最速 Nexus、今周回の時間、マイルストーン達成数、アップグレード Lv 合計。
+- **Past Prestige Runs**：一番上に「Last 10 Nexuses」を追加した（時間・NP・回数とその毎分レート）。記録は `player.records.recentNexuses`。
 - **Multiplier breakdown**：Nexus Upgrade の効果は本家の「Glyph Effects」の行に出る（NU を 1 つでも買うと表示）。
 - **ヘッダー**：「(Next EP at … IP)」を非表示にした。
 - **スマホ向けレイアウト**

@@ -9,6 +9,13 @@ export default {
   data() {
     return {
       layers: {
+        nexus: {
+          name: "Nexus",
+          plural: "Nexuses",
+          currency: "NP",
+          condition: () => player.nexus.count > 0,
+          getRuns: () => player.records.recentNexuses,
+        },
         reality: {
           name: "Reality",
           plural: "Realities",
