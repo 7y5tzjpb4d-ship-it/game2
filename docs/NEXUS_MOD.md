@@ -208,6 +208,7 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 ### 暴走バグと修正（2026-12）
 - 旧仕様（DT ×Flux^0.2、TP ×Flux^0.05）では、**Dilation 中**に「Flux → DT・TP 増加 → FD を買う → Flux 増加」のループが止まらず、ユーザーのセーブで Flux Core 購入から約 5 分で Boost 37、約 9 分で Boost 50（Flux 1e400、DT 1e300）まで暴走した。Dilation に入らない検証しかしていなかったため見逃していた。
 - 修正: DT への効果を Flux の対数ベース（×(1+log10 Flux)^3）に変え、TP への効果は削除。代わりに FD の基本コストを 1e6 倍に上げた。
+- 修正前のセーブは読み込み時に 1 回だけ、第1章を Flux Core 購入直後の状態に戻す（`player.nexus.flux.version` 1）。対象: Flux・FD・Flux Boost を 0 に、16 行目の実績は 161 以外を消去、TP は 1e18 を上限に切り下げ、DT は 0。Flux Core・NP・NU・FD の自動購入設定はそのまま。
 
 ### 検証（修正後、ユーザーのセーブ: 全 NU Lv13・NP 3e7 に +1e8 NP して Flux Core 購入）
 | 条件 | 結果 |

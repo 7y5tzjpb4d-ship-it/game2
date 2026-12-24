@@ -224,3 +224,24 @@ export const FluxDimensions = {
     }
   },
 };
+
+// The first version of Chapter 1 could chain dozens of Flux Boosts within minutes during Dilation (Flux multiplied
+// DT and TP by powers of Flux). Once, on older saves, return Chapter 1 to just after buying the Flux Core:
+// Flux, Flux Dimensions and Flux Boosts reset, row 16 achievements other than the Flux Core one cleared, and
+// Tachyon Particles inflated by the old Flux effect capped at FLUX_TP_CAP_ON_FIX.
+const FLUX_TP_CAP_ON_FIX = 1e18;
+EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => {
+  // Not in the default player object, so that older saves load without it
+  const flux = player.nexus.flux;
+  if ((flux.version ?? 0) >= 1) return;
+  flux.version = 1;
+  if (!flux.unlocked) return;
+  flux.boosts = 0;
+  FluxDimensions.resetDimensions();
+  player.achievementBits[15] &= 1;
+  Achievements._power.invalidate();
+  if (Currency.tachyonParticles.value.gt(FLUX_TP_CAP_ON_FIX)) {
+    Currency.tachyonParticles.value = new Decimal(FLUX_TP_CAP_ON_FIX);
+  }
+  Currency.dilatedTime.reset();
+});
