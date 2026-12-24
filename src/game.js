@@ -420,7 +420,23 @@ export function realTimeMechanics(realDiff) {
 // case it uses the gap between now and the last time the function was called (capped at a day). This is on average
 // equal to the update rate, but may be much larger if the game was unfocused or the device went to sleep for some time.
 // eslint-disable-next-line complexity
+// Long real-time ticks (a slow update rate, or a throttled background tab) are split into steps of at most this
+// many ms, so that autobuyers can still do the many prestiges a Nexus run needs
+const MAX_SUBTICK_MS = 33;
+const MAX_SUBTICKS = 31;
+
 export function gameLoop(passDiff, options = {}) {
+  if (passDiff === undefined && !options.isSubtick && !Speedrun.isPausedAtStart() && !GameEnd.creditsEverClosed) {
+    const tickDiff = Math.clamp(Date.now() - player.lastUpdate, 1, 8.64e7);
+    if (tickDiff > MAX_SUBTICK_MS && tickDiff <= 6e4) {
+      const steps = Math.min(Math.ceil(tickDiff / MAX_SUBTICK_MS), MAX_SUBTICKS);
+      for (let i = 0; i < steps; i++) {
+        gameLoop(tickDiff / steps, { isSubtick: true, skipUI: i < steps - 1 });
+      }
+      return;
+    }
+  }
+
   PerformanceStats.start("Frame Time");
   PerformanceStats.start("Game Update");
 
@@ -638,7 +654,7 @@ export function gameLoop(passDiff, options = {}) {
   }
 
   EventHub.dispatch(GAME_EVENT.GAME_TICK_AFTER);
-  GameUI.update();
+  if (!options.skipUI) GameUI.update();
   player.lastUpdate = thisUpdate;
   PerformanceStats.end("Game Update");
 }
