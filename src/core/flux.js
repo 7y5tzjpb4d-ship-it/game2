@@ -15,7 +15,7 @@ export const FLUX_CONFIG = {
   // Base cost of each tier (log10, in Dilated Time)
   costBaseLog: [37, 38, 39.5, 41, 42.5, 44, 45.5, 47],
   // Cost increase per purchase (log10); it grows by costScalingLog with every purchase
-  costIncreaseLog: [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2],
+  costIncreaseLog: [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.1],
   costScalingLog: 0.15,
   multPerPurchase: 2,
   multPerExtraBoost: 5,
@@ -23,11 +23,13 @@ export const FLUX_CONFIG = {
   boostRequirements: [5, 5, 6, 7],
   boostReqAfter: 8,
   boostReqStep: 1,
-  // Effects: DT x (1 + log10(Flux))^dtLogPow, NP x (1 + log10(Flux) / npDiv).
+  // Effects: DT x (1 + log10(Flux))^dtLogPow, NP x (1 + log10(Flux))^npPow.
   // Both grow with the logarithm of Flux: a power of Flux (the first version, which also boosted TP)
   // fed back into the DT that buys Flux Dimensions and ran away to dozens of Flux Boosts within minutes.
+  // Multiplying DT by each Flux Boost ran away the same way (through Tachyon Particle upgrades), so the
+  // later Boosts are paced by NP instead: more NP -> more Nexus Upgrade levels -> more DT.
   dtLogPow: 3,
-  npDiv: 20,
+  npPow: 1.5,
 };
 
 class FluxDimensionState {
@@ -186,7 +188,7 @@ export const FluxDimensions = {
 
   get npMultiplier() {
     if (!this.isUnlocked) return 1;
-    return 1 + this.flux.plus(1).log10() / FLUX_CONFIG.npDiv;
+    return Math.pow(1 + this.flux.plus(1).log10(), FLUX_CONFIG.npPow);
   },
 
   get anyAutobuyerOn() {
