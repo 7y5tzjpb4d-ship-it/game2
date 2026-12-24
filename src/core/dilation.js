@@ -155,7 +155,7 @@ export function tachyonGainMultiplier() {
     RealityUpgrade(4),
     RealityUpgrade(8),
     RealityUpgrade(15)
-  ).times(FluxDimensions.tpMultiplier).pow(pow);
+  ).pow(pow);
 }
 
 export function rewardTP() {

@@ -13,7 +13,7 @@ const TIER_UNLOCK_BOOSTS = 4;
 // Balance values (kept in one object so they are easy to tune)
 export const FLUX_CONFIG = {
   // Base cost of each tier (log10, in Dilated Time)
-  costBaseLog: [31, 32, 33.5, 35, 36.5, 38, 39.5, 41],
+  costBaseLog: [37, 38, 39.5, 41, 42.5, 44, 45.5, 47],
   // Cost increase per purchase (log10); it grows by costScalingLog with every purchase
   costIncreaseLog: [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2],
   costScalingLog: 0.15,
@@ -23,18 +23,12 @@ export const FLUX_CONFIG = {
   boostRequirements: [5, 5, 6, 7],
   boostReqAfter: 8,
   boostReqStep: 1,
-  // Effects: DT x Flux^dtExp (softcap above 10^dtCap), TP x Flux^tpExp (softcap above 10^tpCap),
-  // NP x (1 + log10(Flux) / npDiv)
-  dtExp: 0.2,
-  dtCap: 30,
-  tpExp: 0.05,
-  tpCap: 10,
+  // Effects: DT x (1 + log10(Flux))^dtLogPow, NP x (1 + log10(Flux) / npDiv).
+  // Both grow with the logarithm of Flux: a power of Flux (the first version, which also boosted TP)
+  // fed back into the DT that buys Flux Dimensions and ran away to dozens of Flux Boosts within minutes.
+  dtLogPow: 3,
   npDiv: 20,
 };
-
-function softcapLog(log, cap) {
-  return log > cap ? cap + Math.sqrt(cap * (log - cap)) : log;
-}
 
 class FluxDimensionState {
   constructor(tier) {
@@ -186,13 +180,9 @@ export const FluxDimensions = {
 
   get dtMultiplier() {
     if (!this.isUnlocked) return DC.D1;
-    return Decimal.pow10(softcapLog(this.flux.plus(1).log10() * FLUX_CONFIG.dtExp, FLUX_CONFIG.dtCap));
+    return Decimal.pow(1 + this.flux.plus(1).log10(), FLUX_CONFIG.dtLogPow);
   },
 
-  get tpMultiplier() {
-    if (!this.isUnlocked) return DC.D1;
-    return Decimal.pow10(softcapLog(this.flux.plus(1).log10() * FLUX_CONFIG.tpExp, FLUX_CONFIG.tpCap));
-  },
 
   get npMultiplier() {
     if (!this.isUnlocked) return 1;

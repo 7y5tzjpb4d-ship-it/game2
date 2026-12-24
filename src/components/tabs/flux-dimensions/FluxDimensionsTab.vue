@@ -16,7 +16,6 @@ export default {
       flux: new Decimal(0),
       fluxPerSecond: new Decimal(0),
       dtMultiplier: new Decimal(1),
-      tpMultiplier: new Decimal(1),
       npMultiplier: 1,
       boosts: 0,
       reqTier: 4,
@@ -51,7 +50,6 @@ export default {
       this.flux.copyFrom(FluxDimensions.flux);
       this.fluxPerSecond.copyFrom(FluxDimensions.fluxPerSecond.times(getGameSpeedupFactor()));
       this.dtMultiplier.copyFrom(FluxDimensions.dtMultiplier);
-      this.tpMultiplier.copyFrom(FluxDimensions.tpMultiplier);
       this.npMultiplier = FluxDimensions.npMultiplier;
       this.boosts = FluxDimensions.boosts;
       const req = FluxDimensions.boostRequirement;
@@ -99,8 +97,7 @@ export default {
         You have <span class="c-flux-accent">{{ format(flux, 2, 1) }}</span> Flux,
       </p>
       <p>
-        multiplying Dilated Time gain by <span class="c-flux-accent">{{ formatX(dtMultiplier, 2, 2) }}</span>,
-        Tachyon Particle gain by <span class="c-flux-accent">{{ formatX(tpMultiplier, 2, 2) }}</span>
+        multiplying Dilated Time gain by <span class="c-flux-accent">{{ formatX(dtMultiplier, 2, 2) }}</span>
       </p>
       <p>
         and Nexus Point gain by <span class="c-flux-accent">{{ formatX(npMultiplier, 2, 2) }}</span>.
