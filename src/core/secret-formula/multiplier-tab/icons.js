@@ -102,6 +102,12 @@ export const MultiplierTabIcons = {
         color: "var(--color-infinity)",
       };
     }
+    if (currency === "EP") {
+      return {
+        symbol: `<b>Δ</b><i class='fa-solid fa-arrow-right-arrow-left' />`,
+        color: "var(--color-eternity)",
+      };
+    }
     return {};
   },
   // IP and EP formula divisors
@@ -161,6 +167,12 @@ export const MultiplierTabIcons = {
   FLUX: {
     symbol: "Φ",
     color: "var(--color-dilation)",
+  },
+  FLUX_DIMENSION(tier) {
+    return { symbol: `<b>Φ${tier ?? ""}</b>`, color: "var(--color-dilation)" };
+  },
+  FLUX_PURCHASE(tier) {
+    return { symbol: `<i class="fas fa-arrow-up-right-dots" />${tier ?? ""}`, color: "var(--color-dilation)" };
   },
   NEXUS_UPGRADE: {
     symbol: `<i class="fas fa-arrow-up" />`,

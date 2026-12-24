@@ -2,6 +2,7 @@ import { AM } from "./antimatter";
 import { AD } from "./antimatter-dimensions";
 import { DT } from "./dilated-time";
 import { eternities } from "./eternities";
+import { FD } from "./flux-dimensions";
 import { EP } from "./eternity-points";
 import { galaxies } from "./galaxies";
 import { gamespeed } from "./gamespeed";
@@ -9,6 +10,7 @@ import { general } from "./general";
 import { infinities } from "./infinities";
 import { ID } from "./infinity-dimensions";
 import { IP } from "./infinity-points";
+import { NP } from "./nexus-points";
 import { replicanti } from "./replicanti";
 import { TP } from "./tachyon-particles";
 import { tickspeed, tickspeedUpgrades } from "./tickspeed";
@@ -24,6 +26,8 @@ export const multiplierTabValues = {
   EP,
   TP,
   DT,
+  FD,
+  NP,
   tickspeed,
   tickspeedUpgrades,
   galaxies,

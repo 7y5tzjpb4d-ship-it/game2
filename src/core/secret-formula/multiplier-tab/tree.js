@@ -83,6 +83,13 @@ export const multiplierTabTree = {
   DT_total: [
     getProps("DT")
   ],
+  FD_total: [
+    ["FD_purchase", "FD_boost"],
+    append8("FD_total")
+  ],
+  NP_total: [
+    ["NP_base", "NP_flux"]
+  ],
   tickspeed_total: [
     ["tickspeed_base", "tickspeed_upgrades", "tickspeed_galaxies", "tickspeed_pelleTickspeedPow"]
   ],
@@ -147,6 +154,11 @@ const targetedEffects = {
     TD: [1, 10],
   },
 };
+
+// Flux Dimensions broken down by tier
+for (let dim = 1; dim <= 8; dim++) {
+  multiplierTabTree[`FD_total_${dim}`] = [[`FD_purchase_${dim}`, `FD_boost_${dim}`]];
+}
 
 // Highest actively-producing dimensions need a special case
 for (const dim of dimTypes) {

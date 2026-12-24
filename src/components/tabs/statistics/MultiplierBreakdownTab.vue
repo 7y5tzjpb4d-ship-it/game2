@@ -14,6 +14,8 @@ const MULT_TAB_OPTIONS = [
   { id: 8, key: "TD", text: "Time Dimensions" },
   { id: 9, key: "eternities", text: "Eternities" },
   { id: 10, key: "DT", text: "Dilated Time" },
+  { id: 12, key: "FD", text: "Flux Dimensions" },
+  { id: 13, key: "NP", text: "Nexus Points" },
   { id: 11, key: "gamespeed", text: "Game Speed" },
 ];
 

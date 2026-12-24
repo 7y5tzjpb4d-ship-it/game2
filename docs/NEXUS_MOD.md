@@ -188,6 +188,7 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 - 各 FD と Flux Boost に自動購入あり（Flux Boost の自動はタブ内のトグル）。
 - **Flux・FD・Flux Boost は Nexus で保持**される（毎回の Nexus で DT が 0 に戻るため、保持しないと 2 分周回では育たない）。当初案（Nexus でリセット）からの変更点。
 - 倍率内訳（統計）の Dilated Time / Tachyon Particles に「Flux」項目を追加。
+- 倍率内訳に「Flux Dimensions」タブ（購入・Flux Boost の内訳、段ごとの表示あり）と「Nexus Points」タブ（基本 NP・Flux の内訳）を追加。
 - 調整値は `src/core/flux.js` の `FLUX_CONFIG` にまとめてある。
 
 ### 実績（16 行目を置き換え）
