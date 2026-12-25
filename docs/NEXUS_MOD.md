@@ -220,6 +220,7 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 
 ### 進行の目安（ユーザーの実際の遊び方を再現したシミュレーション）
 FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順を再現（`userplay2.js`）:
+
 - FD・Flux Boost の自動購入 ON、自動 Nexus OFF、自動 Eternity は「前回の 1e1000 倍」
 - DU「TP 獲得 ×3」が買われたら Dilation に入り、TP がもらえる状態になったらすぐ抜ける
 - 獲得 NP の伸びが 30 秒で 1% 未満になったら Nexus、買える NU を安い順に購入
