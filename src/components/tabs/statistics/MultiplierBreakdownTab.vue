@@ -41,7 +41,17 @@ export default {
       return GameDatabase.multiplierTabValues[this.currentKey].total.overlay;
     }
   },
+  mounted() {
+    this.$nextTick(() => this.scrollActiveIntoView());
+  },
   methods: {
+    // The subtab buttons scroll sideways when they don't fit (eg. on phones); keep the selected one visible
+    scrollActiveIntoView() {
+      const container = this.$refs.subtabs;
+      const active = container?.querySelector(".c-multiplier-subtab-btn--active");
+      if (!active) return;
+      container.scrollLeft = active.offsetLeft - (container.clientWidth - active.offsetWidth) / 2;
+    },
     update() {
       this.availableOptions = MULT_TAB_OPTIONS.map(opt => ({
         ...opt,
@@ -64,6 +74,7 @@ export default {
     clickSubtab(index) {
       this.currentID = this.availableOptions[index].id;
       player.options.multiplierTab.currTab = MULT_TAB_OPTIONS.find(opt => opt.key === this.currentKey).id;
+      this.$nextTick(() => this.scrollActiveIntoView());
     }
   }
 };
@@ -71,7 +82,10 @@ export default {
 
 <template>
   <div class="c-stats-tab">
-    <div class="l-multiplier-subtab-btn-container">
+    <div
+      ref="subtabs"
+      class="l-multiplier-subtab-btn-container"
+    >
       <button
         v-for="(option, index) in availableOptions"
         :key="option.key + option.isActive"
@@ -120,15 +134,31 @@ export default {
 .l-multiplier-subtab-btn-container {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  position: relative;
+  z-index: 1;
   width: 100rem;
-  height: calc(4rem - var(--var-border-radius, 0.2rem));
+  height: 4rem;
+  margin-bottom: calc(-1 * var(--var-border-width, 0.2rem));
+  /* Slide sideways when the buttons don't fit */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.l-multiplier-subtab-btn-container::-webkit-scrollbar {
+  display: none;
 }
 
 .c-multiplier-subtab-btn {
-  width: 100%;
+  flex: 0 0 auto;
+  min-width: 10rem;
   height: 4rem;
-  margin: 0 0.5rem -0.1rem;
+  margin: 0 0.3rem;
+  padding: 0 0.6rem;
+  scroll-snap-align: start;
   z-index: 1;
   text-align: center;
   font-family: Typewriter;

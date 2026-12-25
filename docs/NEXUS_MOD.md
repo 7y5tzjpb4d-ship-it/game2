@@ -3,6 +3,8 @@
 Antimatter Dimensions の Reality 以降を、新レイヤー **Nexus** に置き換えた MOD です。
 現在は **第0章**（Nexus の基本ループ）と **第1章**（Flux Dimensions）を実装しています。
 
+「章」は開発上の便宜的な呼び名で、ゲーム内には表示しません。
+
 - 公開先: https://7y5tzjpb4d-ship-it.github.io/game2/ （master へ push すると自動デプロイ）
 - 主なプレイ環境: iPhone（スマホ向けレイアウト調整あり）
 
@@ -137,6 +139,7 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 - **Statistics**：Nexus セクションを追加した。内容は回数、NP、最速 Nexus、今周回の時間、マイルストーン達成数、アップグレード Lv 合計。
 - **Past Prestige Runs**：一番上に「Last 10 Nexuses」を追加した（時間・NP・回数とその毎分レート）。記録は `player.records.recentNexuses`。
 - **Multiplier breakdown**：Nexus Upgrade の効果は本家の「Glyph Effects」の行に出る（NU を 1 つでも買うと表示）。
+- **Multiplier breakdown の切り替えボタン**：項目が増えて画面からはみ出すため、横にスライドできる形にした（選んだボタンは自動で見える位置にスクロール）。
 - **Tick 分割**：1 回の Tick が 33ms より長い場合（Update rate を上げた・バックグラウンドで間引かれた等）、内部で最大 31 回の 33ms 刻みに分けて計算する（画面更新は最後の 1 回だけ）。Nexus 1 周は数万回の Infinity/Eternity を自動で繰り返すため、分割しないと Tick 1000ms で 2 分周回の NP が 0 になっていた（`src/game.js` の `MAX_SUBTICK_MS`）。
 - **ヘッダー**：「(Next EP at … IP)」を非表示にした。
 - **スマホ向けレイアウト**

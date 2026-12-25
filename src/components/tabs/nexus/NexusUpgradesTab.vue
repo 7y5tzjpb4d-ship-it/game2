@@ -56,7 +56,7 @@ export default {
     </div>
     <template v-if="!fluxUnlocked">
       <div class="c-nexus-tab__section c-flux-core__title">
-        Next Chapter
+        New Dimensions
       </div>
       <button
         class="c-flux-core"
@@ -66,10 +66,10 @@ export default {
         <div class="c-flux-core__name">
           Flux Core
         </div>
-        <div>Unlock Chapter {{ formatInt(1) }}: <b>Flux Dimensions</b></div>
+        <div>Unlock <b>Flux Dimensions</b></div>
         <div class="c-flux-core__desc">
-          New Dimensions bought with Dilated Time. Their Flux boosts Dilated Time,
-          Tachyon Particles and Nexus Point gain.
+          New Dimensions bought with Dilated Time. Their Flux boosts Dilated Time
+          and Nexus Point gain.
         </div>
         <div class="c-flux-core__bar">
           <div
@@ -85,7 +85,7 @@ export default {
       v-else
       class="c-nexus-tab__info"
     >
-      Chapter {{ formatInt(1) }} unlocked: Flux Dimensions are in the Dimensions tab.
+      Flux Dimensions unlocked: they are in the Dimensions tab.
     </div>
   </div>
 </template>
