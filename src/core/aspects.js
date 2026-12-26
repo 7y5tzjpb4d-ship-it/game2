@@ -12,7 +12,7 @@ export const ASPECT_CONFIG = {
   fluxRequirement: DC.E90,
   // Bond production per second: (Energy1 * Energy2)^bondPow / bondDivisor
   bondPow: 0.25,
-  bondDivisor: 3e7,
+  bondDivisor: 3e8,
   // Each upgrade level multiplies its cost by this
   costMult: 3,
   maxWeight: 10,
