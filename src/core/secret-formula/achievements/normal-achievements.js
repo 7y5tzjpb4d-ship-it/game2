@@ -1239,8 +1239,8 @@ export const normalAchievements = [
     get description() {
       return `Have ${format(new Decimal(1e18))} Energy in an Aspect while another Aspect's weight is ${formatInt(0)}.`;
     },
-    checkRequirement: () => player.nexus.aspects.weights.some(w => w === 0) &&
-      [0, 1, 2].some(i => Aspects.energy(i).gte(new Decimal(1e18))),
+    checkRequirement: () => [0, 1, 2].some(zero => Aspects.weight(zero) === 0 &&
+      [0, 1, 2].some(i => i !== zero && Aspects.energy(i).gte(new Decimal(1e18)))),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
