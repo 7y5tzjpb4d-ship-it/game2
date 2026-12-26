@@ -16,6 +16,11 @@ function padPercents(percents) {
   return percents.padStart(7, "\xa0");
 }
 
+// Powers very close to 1 (such as the Bond Upgrades' ^1.0005 per level) need a fourth decimal place to show
+function formatSmallPow(pow) {
+  return formatPow(pow, 2, Math.abs(pow - 1) < 0.01 ? 4 : 3);
+}
+
 export default {
   name: "MultiplierBreakdownEntry",
   components: {
@@ -270,7 +275,7 @@ export default {
           values.push(formatFn(entry.data.mult.times(equivMult)));
         } else {
           if (Decimal.neq(entry.data.mult, 1)) values.push(formatFn(entry.data.mult));
-          if (entry.data.pow !== 1) values.push(formatPow(entry.data.pow, 2, 3));
+          if (entry.data.pow !== 1) values.push(formatSmallPow(entry.data.pow));
         }
         valueStr = values.length === 0 ? "" : `(${values.join(", ")})`;
       }
@@ -298,7 +303,7 @@ export default {
           if (Decimal.neq(entry.data.mult, 1)) {
             values.push(formatFn(entry.data.mult));
           }
-          if (entry.data.pow !== 1) values.push(formatPow(entry.data.pow, 2, 3));
+          if (entry.data.pow !== 1) values.push(formatSmallPow(entry.data.pow));
         }
         valueStr = values.length === 0 ? "" : `(${values.join(", ")})`;
       }

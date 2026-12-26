@@ -11,9 +11,14 @@
   function overflowOf(el) {
     const box = el.getBoundingClientRect();
     let over = 0;
+    // Elements that clip or scroll their contents sideways (such as the sliding subtab buttons of the multiplier
+    // breakdown): what is scrolled out of them is not sticking out, so only the element itself counts
+    const clippers = [];
     for (const child of el.querySelectorAll("*")) {
       // Hover tooltips are hidden until hovered, so they do not count
       if (/tooltip/i.test(child.className)) continue;
+      if (clippers.some(clipper => clipper.contains(child))) continue;
+      if (getComputedStyle(child).overflowX !== "visible") clippers.push(child);
       const r = child.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       over = Math.max(over, box.left - r.left, r.right - box.right);
