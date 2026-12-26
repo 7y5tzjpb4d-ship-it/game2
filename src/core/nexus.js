@@ -70,6 +70,8 @@ export const Nexus = {
   // autobuyer is on, the Nexus autobuyer is paused during the simulation and every simulated tick gives Nexus Points,
   // Nexuses and Aspect Energy at the average real-time rate of the recorded recent Nexuses.
   offline: null,
+  // Fraction of a Nexus carried over between offline gains, so that many short ones still add up
+  offlineNexusFraction: 0,
 
   // Nexus Points per real-time ms and real-time ms per Nexus over the recorded recent Nexuses, or null if none
   get recentRate() {
@@ -87,7 +89,7 @@ export const Nexus = {
     if (!auto.isUnlocked || !auto.isActive || !player.auto.autobuyersOn) return;
     const rate = this.recentRate;
     if (rate === null) return;
-    this.offline = { ...rate, nexusProgress: 0 };
+    this.offline = rate;
   },
 
   tickOfflineGain(realMs) {
@@ -95,10 +97,10 @@ export const Nexus = {
     const gained = this.offline.pointsPerMs.times(realMs);
     Currency.nexusPoints.add(gained);
     Aspects.addEnergy(gained);
-    this.offline.nexusProgress += realMs / this.offline.msPerNexus;
-    const nexuses = Math.floor(this.offline.nexusProgress);
+    this.offlineNexusFraction += realMs / this.offline.msPerNexus;
+    const nexuses = Math.floor(this.offlineNexusFraction);
     player.nexus.count += nexuses;
-    this.offline.nexusProgress -= nexuses;
+    this.offlineNexusFraction -= nexuses;
   },
 
   endOfflineGain() {

@@ -431,8 +431,16 @@ export function gameLoop(passDiff, options = {}) {
     const tickDiff = Math.clamp(Date.now() - player.lastUpdate, 1, 8.64e7);
     if (tickDiff > MAX_SUBTICK_MS && tickDiff <= 6e4) {
       const steps = Math.min(Math.ceil(tickDiff / MAX_SUBTICK_MS), MAX_SUBTICKS);
+      // Gaps too long to split into 33ms steps (a throttled background tab, a phone that keeps the page running now
+      // and then) give Nexus Points at the recent rate, like offline progress; longer ones use simulateTime below
+      const nexusAtRecentRate = tickDiff > MAX_SUBTICK_MS * MAX_SUBTICKS;
+      if (nexusAtRecentRate) Nexus.startOfflineGain();
       for (let i = 0; i < steps; i++) {
         gameLoop(tickDiff / steps, { isSubtick: true, skipUI: i < steps - 1 });
+      }
+      if (nexusAtRecentRate) {
+        Nexus.tickOfflineGain(tickDiff);
+        Nexus.endOfflineGain();
       }
       return;
     }
