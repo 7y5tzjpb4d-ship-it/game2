@@ -147,6 +147,8 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 - **Multiplier breakdown**：Nexus Upgrade の効果は本家の「Glyph Effects」の行に出る（NU を 1 つでも買うと表示）。
 - **Multiplier breakdown の切り替えボタン**：項目が増えて画面からはみ出すため、横にスライドできる形にした（選んだボタンは自動で見える位置にスクロール）。
 - **Tick 分割**：1 回の Tick が 33ms より長い場合（Update rate を上げた・バックグラウンドで間引かれた等）、内部で最大 31 回の 33ms 刻みに分けて計算する（画面更新は最後の 1 回だけ）。Nexus 1 周は数万回の Infinity/Eternity を自動で繰り返すため、分割しないと Tick 1000ms で 2 分周回の NP が 0 になっていた（`src/game.js` の `MAX_SUBTICK_MS`）。
+- **オフライン進行の Nexus**：オフライン中（アプリを閉じていた・端末がスリープしていた）は 1 tick が長く（1 時間を 1000 tick なら 3.6 秒）、自動 Nexus が 1 tick に 1 回しか動けないため、NP が起動中の 1/40〜1/200 まで落ちていた。自動 Nexus が ON（全体の自動化スイッチも ON）なら、オフライン計算中は自動 Nexus を止め、各 tick で「直近 10 回の Nexus の、実時間あたりの平均 NP」× その tick の時間だけ NP と Aspect の Energy を足し、Nexus 回数も平均の周回時間で割った分だけ増やす（`Nexus.startOfflineGain` など、`src/core/nexus.js`）。直近 10 回の記録は更新しない。NP 以外（Flux・DT・Bond 通貨など）は今までどおり tick で計算する。
+  - 実測（自動 Nexus 3e14、起動中 4.1e15/分のセーブ）: オフライン 1 時間 4.1e15/分・Nexus +503、10 分 4.3e15/分。修正前はそれぞれ 2.2e13/分・1.1e14/分。自動 Nexus が OFF なら NP は増えない（今までどおり）。
 - **ヘッダー**：「(Next EP at … IP)」を非表示にした。
 - **スマホ向けレイアウト**
   - ヘッダーで EP を IP の右に表示する。

@@ -64,6 +64,46 @@ export const Nexus = {
   applyStartingBonuses() {
     if (NexusMilestone.startEternities.isReached) Currency.eternities.bumpTo(1000);
   },
+
+  // Offline progress. A Nexus run needs a few hundred ticks of autobuyer prestiges, and offline ticks are long (an
+  // hour over 1000 ticks is 3.6 seconds each), so simulated runs would gain almost nothing. Instead, while the Nexus
+  // autobuyer is on, the Nexus autobuyer is paused during the simulation and every simulated tick gives Nexus Points,
+  // Nexuses and Aspect Energy at the average real-time rate of the recorded recent Nexuses.
+  offline: null,
+
+  // Nexus Points per real-time ms and real-time ms per Nexus over the recorded recent Nexuses, or null if none
+  get recentRate() {
+    const runs = player.records.recentNexuses.filter(r => r[1] > 0 && r[1] < Number.MAX_VALUE &&
+      new Decimal(r[2]).gt(0));
+    if (runs.length === 0) return null;
+    const time = runs.reduce((total, r) => total + r[1], 0);
+    const points = runs.reduce((total, r) => total.plus(r[2]), DC.D0);
+    return { pointsPerMs: points.div(time), msPerNexus: time / runs.length };
+  },
+
+  startOfflineGain() {
+    this.offline = null;
+    const auto = Autobuyer.nexus;
+    if (!auto.isUnlocked || !auto.isActive || !player.auto.autobuyersOn) return;
+    const rate = this.recentRate;
+    if (rate === null) return;
+    this.offline = { ...rate, nexusProgress: 0 };
+  },
+
+  tickOfflineGain(realMs) {
+    if (this.offline === null || realMs <= 0) return;
+    const gained = this.offline.pointsPerMs.times(realMs);
+    Currency.nexusPoints.add(gained);
+    Aspects.addEnergy(gained);
+    this.offline.nexusProgress += realMs / this.offline.msPerNexus;
+    const nexuses = Math.floor(this.offline.nexusProgress);
+    player.nexus.count += nexuses;
+    this.offline.nexusProgress -= nexuses;
+  },
+
+  endOfflineGain() {
+    this.offline = null;
+  },
 };
 
 class NexusMilestoneState {

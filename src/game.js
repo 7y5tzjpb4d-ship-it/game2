@@ -904,6 +904,7 @@ function recursiveTimeOut(fn, iterations, endFn) {
 // eslint-disable-next-line no-unused-vars
 function afterSimulation(seconds, playerBefore) {
   GameUI.notify.showBlackHoles = true;
+  Nexus.endOfflineGain();
 }
 
 export function simulateTime(seconds, real, fast) {
@@ -951,6 +952,7 @@ export function simulateTime(seconds, real, fast) {
   }
 
   EventHub.dispatch(GAME_EVENT.OFFLINE_CURRENCY_GAINED);
+  Nexus.startOfflineGain();
 
   let remainingRealSeconds = seconds;
   // During async code the number of ticks remaining can go down suddenly
@@ -966,6 +968,7 @@ export function simulateTime(seconds, real, fast) {
   let loopFn = i => {
     const diff = remainingRealSeconds / i;
     gameLoop(1000 * diff);
+    Nexus.tickOfflineGain(1000 * diff);
     remainingRealSeconds -= diff;
   };
 
@@ -979,6 +982,7 @@ export function simulateTime(seconds, real, fast) {
         i, 0.0001);
       remainingRealSeconds -= realTickTime;
       gameLoop(1000 * realTickTime, { blackHoleSpeedup });
+      Nexus.tickOfflineGain(1000 * realTickTime);
     };
   }
 
