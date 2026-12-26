@@ -1,0 +1,13 @@
+{
+  "name": "Antimatter Dimensions: Nexus Mod",
+  "short_name": "AD Nexus",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#111014",
+  "theme_color": "#111014",
+  "icons": [
+    { "src": "icon.png", "sizes": "200x200", "type": "image/png" }
+  ]
+}
