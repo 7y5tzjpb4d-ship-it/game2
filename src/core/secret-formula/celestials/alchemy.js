@@ -198,7 +198,7 @@ export const alchemyResources = {
     isBaseResource: false,
     effect: amount => {
       const rawValue = 0.3 + 1.3 * Math.sqrt(amount / 25000);
-      return Achievement(175).isUnlocked ? rawValue : Math.min(rawValue, 1);
+      return Math.min(rawValue, 1);
     },
     tier: 3,
     uiOrder: 2,
@@ -206,7 +206,7 @@ export const alchemyResources = {
     description: "increases the yield of Alchemy Reactions",
     formatEffect(value) {
       return `Alchemy Reaction efficiency ${formatPercents(0.3)} ➜ ${formatPercents(value, 2, 2)}
-        ${(!Achievement(175).isUnlocked && value >= 1) ? " (Capped)" : ""}`;
+        ${value >= 1 ? " (Capped)" : ""}`;
     },
     reagents: [
       {
@@ -234,7 +234,7 @@ export const alchemyResources = {
     unlockedAt: 15,
     description: "provides a power to all Dimensions that permanently grows over time",
     formatEffect: value => `All Dimensions ${formatPow(Ra.momentumValue, 4, 4)}, increasing by
-      ${format(0.005 * Achievement(175).effectOrDefault(1), 3, 3)}
+      ${format(0.005, 3, 3)}
       per real-time hour after the resource is unlocked, up to a maximum of ${formatPow(value, 4, 4)}`,
     reagents: [
       {

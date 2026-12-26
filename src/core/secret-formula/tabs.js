@@ -370,6 +370,15 @@ export const tabs = [
         id: 1,
         hidable: true,
       },
+      {
+        key: "aspects",
+        name: "Aspects",
+        symbol: "<i class='fas fa-link'></i>",
+        component: "AspectsTab",
+        condition: () => Aspects.isUnlocked,
+        id: 2,
+        hidable: true,
+      },
     ],
   },
   {

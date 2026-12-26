@@ -54,6 +54,12 @@ export const DT = {
     isActive: () => FluxDimensions.isUnlocked && getDilationGainPerSecond().neq(0),
     icon: MultiplierTabIcons.FLUX,
   },
+  bonds: {
+    name: "Bond Upgrade - Time Well",
+    multValue: () => BondUpgrade.timeWell.effectValue,
+    isActive: () => Aspects.isUnlocked && BondUpgrade.timeWell.level > 0,
+    icon: MultiplierTabIcons.BOND,
+  },
   glyph: {
     name: "Nexus Upgrades",
     multValue: () => {

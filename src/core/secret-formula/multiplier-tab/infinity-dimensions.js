@@ -232,6 +232,12 @@ export const ID = {
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
+  bonds: {
+    name: "Bond Upgrade - Kinetic Infinity",
+    powValue: () => BondUpgrade.kineticInfinity.effectValue,
+    isActive: () => Aspects.isUnlocked && BondUpgrade.kineticInfinity.level > 0,
+    icon: MultiplierTabIcons.BOND,
+  },
   alchemy: {
     name: "Glyph Alchemy",
     multValue: dim => Decimal.pow(AlchemyResource.dimensionality.effectOrDefault(1),

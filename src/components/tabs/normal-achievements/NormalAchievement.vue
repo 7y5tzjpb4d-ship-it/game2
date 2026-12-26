@@ -43,9 +43,9 @@ export default {
     config() {
       return this.achievement.config;
     },
-    // Mod achievements (rows 14-16) have no artwork yet: the original images carry the old Reality names
+    // Mod achievements (rows 14-17) have no artwork yet: the original images carry the old Reality names
     isNexusTile() {
-      return this.achievement.row >= 14 && this.achievement.row <= 16;
+      return this.achievement.row >= 14 && this.achievement.row <= 17;
     },
     styleObject() {
       if (this.isNexusTile) return { "background-image": "none" };

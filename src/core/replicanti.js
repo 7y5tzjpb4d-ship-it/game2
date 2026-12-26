@@ -152,6 +152,7 @@ export function totalReplicantiSpeedMult(overCap) {
     totalMult = totalMult.times(2);
   }
   totalMult = totalMult.times(getAdjustedGlyphEffect("replicationspeed"));
+  totalMult = totalMult.times(BondUpgrade.replicatedSpace.effectValue);
   if (GlyphAlteration.isAdded("replication")) {
     totalMult = totalMult.times(
       Math.clampMin(Decimal.log10(Replicanti.amount) * getSecondaryGlyphEffect("replicationdtgain"), 1));

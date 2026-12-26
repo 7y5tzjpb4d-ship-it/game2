@@ -70,6 +70,12 @@ export const EP = {
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
+  bonds: {
+    name: "Bond Upgrade - Eternal Echo",
+    powValue: () => BondUpgrade.eternalEcho.effectValue,
+    isActive: () => Aspects.isUnlocked && BondUpgrade.eternalEcho.level > 0,
+    icon: MultiplierTabIcons.BOND,
+  },
   realityUpgrade: {
     name: "Reality Upgrade - The Knowing Existence",
     multValue: () => RealityUpgrade(12).effectOrDefault(1),

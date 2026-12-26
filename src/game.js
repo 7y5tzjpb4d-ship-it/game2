@@ -151,6 +151,7 @@ export function gainedEternityPoints() {
   if (GlyphAlteration.isAdded("time")) {
     ep = ep.pow(getSecondaryGlyphEffect("timeEP"));
   }
+  ep = ep.pow(BondUpgrade.eternalEcho.effectValue);
 
   return ep.floor();
 }
@@ -395,7 +396,7 @@ export function realTimeMechanics(realDiff) {
   // This is in order to prevent players from using time inside of Ra's reality for amplification as well
   Ra.memoryTick(realDiff, !Enslaved.isStoringRealTime);
   if (AlchemyResource.momentum.isUnlocked) {
-    player.celestials.ra.momentumTime += realDiff * Achievement(175).effectOrDefault(1);
+    player.celestials.ra.momentumTime += realDiff;
   }
 
   DarkMatterDimensions.tick(realDiff);
@@ -593,6 +594,7 @@ export function gameLoop(passDiff, options = {}) {
     Currency.dilatedTime.add(getDilationGainPerSecond().times(diff / 1000));
   }
   FluxDimensions.tick(diff);
+  Aspects.tick(diff);
 
   updateTachyonGalaxies();
   Currency.timeTheorems.add(getTTPerSecond().times(diff / 1000));
@@ -870,6 +872,7 @@ export function getTTPerSecond() {
     Achievement(156),
   );
   if (GlyphAlteration.isAdded("dilation")) ttMult *= getSecondaryGlyphEffect("dilationTTgen");
+  ttMult *= BondUpgrade.theoremLattice.effectValue;
 
   // Glyph TT generation
   const glyphTT = Teresa.isRunning || Enslaved.isRunning || Pelle.isDoomed

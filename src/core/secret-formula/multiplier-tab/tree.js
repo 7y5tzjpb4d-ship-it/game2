@@ -6,17 +6,18 @@ import { multiplierTabValues } from "./values";
 const dynamicGenProps = ["TP", "DT", "infinities", "eternities", "gamespeed", "replicanti"];
 const propList = {
   AD: ["purchase", "dimboost", "sacrifice", "achievementMult", "achievement", "infinityUpgrade",
-    "breakInfinityUpgrade", "infinityPower", "infinityChallenge", "timeStudy", "eternityChallenge", "glyph", "v",
+    "breakInfinityUpgrade", "infinityPower", "infinityChallenge", "timeStudy", "eternityChallenge", "glyph", "bonds",
+    "v",
     "alchemy", "pelle", "iap", "effectNC", "nerfIC", "nerfV", "nerfCursed", "nerfPelle"],
   ID: ["purchase", "achievementMult", "achievement", "replicanti", "infinityChallenge", "timeStudy", "eternityUpgrade",
-    "eternityChallenge", "glyph", "alchemy", "imaginaryUpgrade", "pelle", "iap", "nerfV", "nerfCursed",
+    "eternityChallenge", "glyph", "bonds", "alchemy", "imaginaryUpgrade", "pelle", "iap", "nerfV", "nerfCursed",
     "nerfPelle"],
   TD: ["purchase", "achievementMult", "achievement", "timeStudy", "eternityUpgrade", "eternityChallenge",
-    "dilationUpgrade", "realityUpgrade", "glyph", "alchemy", "imaginaryUpgrade", "pelle", "iap",
+    "dilationUpgrade", "realityUpgrade", "glyph", "bonds", "alchemy", "imaginaryUpgrade", "pelle", "iap",
     "nerfV", "nerfCursed"],
   IP: ["base", "infinityUpgrade", "achievement", "timeStudy", "dilationUpgrade", "glyph", "alchemy",
     "pelle", "iap", "nerfTeresa", "nerfV"],
-  EP: ["base", "eternityUpgrade", "timeStudy", "glyph", "realityUpgrade", "pelle", "iap", "nerfTeresa",
+  EP: ["base", "eternityUpgrade", "timeStudy", "glyph", "bonds", "realityUpgrade", "pelle", "iap", "nerfTeresa",
     "nerfV"],
 };
 
@@ -84,7 +85,7 @@ export const multiplierTabTree = {
     getProps("DT")
   ],
   FD_total: [
-    ["FD_purchase", "FD_boost"],
+    ["FD_purchase", "FD_boost", "FD_bonds"],
     append8("FD_total")
   ],
   NP_total: [
@@ -157,7 +158,7 @@ const targetedEffects = {
 
 // Flux Dimensions broken down by tier
 for (let dim = 1; dim <= 8; dim++) {
-  multiplierTabTree[`FD_total_${dim}`] = [[`FD_purchase_${dim}`, `FD_boost_${dim}`]];
+  multiplierTabTree[`FD_total_${dim}`] = [[`FD_purchase_${dim}`, `FD_boost_${dim}`, `FD_bonds_${dim}`]];
 }
 
 // Highest actively-producing dimensions need a special case
@@ -183,7 +184,7 @@ for (const res of dimTypes) {
 const removedRegexes = ["AD_sacrifice", "AD_breakInfinityUpgrade", "AD_nerfIC", "AD_infinityUpgrade", "AD_v",
   "ID_replicanti", "ID_infinityChallenge", "ID_eternityUpgrades",
   "TD_achievement", "TD_eternityUpgrade", "TD_dilationUpgrade", "TD_realityUpgrade",
-  ".._achievementMult", ".._glyph", ".._alchemy", ".._imaginaryUpgrade", ".._iap",
+  ".._achievementMult", ".._glyph", ".._bonds", ".._alchemy", ".._imaginaryUpgrade", ".._iap",
   ".._nerfV", ".._nerfCursed", ".._nerfPelle", ".._pelle"
 ];
 const removedProps = Object.keys(multiplierTabTree)

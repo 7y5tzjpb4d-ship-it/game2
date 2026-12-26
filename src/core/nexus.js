@@ -44,6 +44,7 @@ export const Nexus = {
     const gained = this.gainedPoints;
     const realTime = player.records.thisReality.realTime;
     Currency.nexusPoints.add(gained);
+    Aspects.addEnergy(gained);
     player.nexus.count++;
     player.nexus.bestRealTime = Math.min(player.nexus.bestRealTime, realTime);
     player.records.recentNexuses.pop();

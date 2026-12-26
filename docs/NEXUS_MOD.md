@@ -1,7 +1,7 @@
 # Nexus MOD 全体構成メモ
 
 Antimatter Dimensions の Reality 以降を、新レイヤー **Nexus** に置き換えた MOD です。
-現在は **第0章**（Nexus の基本ループ）と **第1章**（Flux Dimensions）を実装しています。
+現在は **第0章**（Nexus の基本ループ）、**第1章**（Flux Dimensions）、**第2章**（Aspects と Bonds）を実装しています。
 
 「章」は開発上の便宜的な呼び名で、ゲーム内には表示しません。
 
@@ -163,9 +163,11 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 | `src/core/secret-formula/tabs.js` | Reality タブ → Nexus タブ |
 | `src/core/secret-formula/eternity/time-studies/dilation-time-studies.js` | Nexus スタディの条件 |
 | `src/core/secret-formula/achievements/normal-achievements.js` | 14・15 行目の Nexus 実績 |
-| `src/core/achievements/normal-achievement.js` | 17 行目以降の非表示・旧セーブの移行 |
+| `src/core/achievements/normal-achievement.js` | 18 行目以降の非表示・旧セーブの移行 |
 | `src/core/flux.js` | 第1章 Flux Dimensions（調整値 `FLUX_CONFIG`） |
 | `src/components/tabs/flux-dimensions/` | Flux Dimensions タブの画面 |
+| `src/core/aspects.js` | 第2章 Aspects と Bonds（調整値 `ASPECT_CONFIG`） |
+| `src/components/tabs/nexus/AspectsTab.vue` | Aspects 画面 |
 | `src/core/secret-formula/multiplier-tab/` | 倍率内訳の Nexus 項目 |
 | `src/core/glyphs/glyph-effects.js` | Nexus Upgrade をグリフ効果として足し込む箇所 |
 
@@ -244,12 +246,78 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 - 調整の経緯: 修正直後の値（NP ×(1+log10 Flux/20)）では Boost 4 の後に DT が 1e57 前後で頭打ちになり、29 時間でも Boost 5 に届かなかった。「Boost ごとに DT ×10」は TP ×3 のまとめ買いを通じて Boost 25 まで暴走したため不採用。NP 倍率を強めて NU が伸び続けるようにし、8 段目のコスト上昇を 1.2 → 1.1 に下げた。
 - 以前の「80 秒ごとに Nexus」のシミュレーションは実際の遊び方と合っていなかった（Boost 2 が実際より約 2 倍遅く出た）。
 
-## 9. 今後の予定・メモ
+## 9. 第2章: Aspects と Bonds
 
-- 第2章以降（実績 17〜18 行目の作り直しを含む）は未着手。
-- 第2章「Aspect と Bond」は仕様案の段階（Nexus タブに Aspects 画面。Nexus ごとに獲得 NP と同量の Aspect Energy を Matter／Time／Space に比率で配分、2 つの組み合わせの Bond が通貨を生み、繰り返し購入のアップグレードを買う）。
-  - 解禁条件（決定）: **Flux 1e90 到達 ＋ 5e17 NP で Aspect Core を購入**。
-  - 根拠（ユーザーの遊び方の再現シミュレーション、現行バランス）: Flux 1e90 は FD 解禁から約 49 時間、NU が Lv23 で止まった後（次は 1 つ 5.9e18 NP）に NP は毎時約 1.8e16 ずつ貯まり、5e17 に届くのが約 74 時間（約 3 日）。Flux は伸びが鈍く個人差で時期がぶれやすいので低めの条件にし、時期は伸びが一定の NP で決める。5e17 は次の NU（5.9e18）より安いので、NU の購入とは取り合いにならない。
-  - 未決定: 第2章全体にかける時間、Bond アップグレードの中身。
-  - 実績 167（Flux 1e100）は現行バランスだと 72 時間時点で Flux 1e94、伸びが毎時 0.1 前後なので届くのはかなり先になる見込み。
+### 解禁
+- **Flux 1e90 以上**のとき、NU 画面の下の「Aspect Core」を **5e17 NP** で購入（NP は消費）。Nexus タブに「Aspects」画面が出る。
+- 時期の目安: FD 解禁から約 74 時間（NU が Lv23 で止まった後、NP が毎時約 1.8e16 ずつ貯まって 5e17 に届く）。
+
+### 仕組み
+- **Aspect Energy**: Nexus のたびに、獲得 NP と同量の Energy が Matter／Time／Space に重みの比率で入る。NP は減らない。Energy は使っても減らず、Nexus でもリセットされない。
+- **重み**: 各 0〜10（初期 1:1:1）。割合 = 重み ÷ 合計。変更は次の Nexus から。プリセット 3 つ（保存・呼び出し）。
+- **Bond**: Momentum（Matter+Time）、Continuum（Time+Space）、Gravity（Space+Matter）。毎秒 (Energy₁ × Energy₂)^0.25 ÷ 3e7 の通貨を生む（ゲームスピードの影響あり、オフライン中も増える）。
+- **Bond アップグレード**（9 種、上限なし、コスト = 基本 × 3^Lv）
+
+| Bond | 名前 | 1 Lv ごとの効果 | 基本コスト |
+|---|---|---|---|
+| Momentum | Kinetic Antimatter | AD 倍率 ^+0.0005 | 100 |
+| Momentum | Kinetic Infinity | ID 倍率 ^+0.0005 | 150 |
+| Momentum | Kinetic Time | TD 倍率 ^+0.0005 | 300 |
+| Continuum | Replicated Space | Replicanti 速度 ×1.5 | 100 |
+| Continuum | Theorem Lattice | TT 生成 ×2 | 150 |
+| Continuum | Eternal Echo | EP 獲得 ^+0.0005 | 300 |
+| Gravity | Heavy Flux | FD ×10 | 100 |
+| Gravity | Time Well | DT 獲得 ×2 | 150 |
+| Gravity | Event Horizon | Flux の DT 効果の指数 +0.1 | 300 |
+
+- 効果は倍率内訳の AD・ID・TD・EP・Replicanti・DT・FD に「Bond Upgrade - 名前」として出る。統計画面に Aspects 欄（Energy・各 Bond の毎秒生産・合計 Lv）。
+- 自動購入: 実績 174 で解禁。Bond ごとに ON/OFF、安いものから買う。
+
+### 実績（17 行目を置き換え）
+
+| ID | 条件 |
+|---|---|
+| 171 | Aspect Core を購入 |
+| 172 | 3 つすべての Aspect で Energy 1e17 |
+| 173 | どれかの Bond アップグレードを Lv10 |
+| 174 | 9 種すべてを Lv1 以上（報酬: 自動購入） |
+| 175 | ある Aspect の重みが 0 のとき、別の Aspect で Energy 1e18 |
+| 176 | どれかの Bond 通貨を 1e9 |
+| 177 | 1 本の Bond の 3 つすべてを Lv15 |
+| 178 | Bond アップグレード合計 100 Lv |
+
+- 175 は仕様案の「1 つの Aspect が 0 のまま」から変更した。Energy は減らないので、一度でも 3 つに配分すると達成できなくなるため。
+- 元の 17 行目の実績（Reality 系）の報酬を参照していたコード（銀河の強化 ×1.01 など）は外した。新しい実績 178 を取った瞬間にエラーで止まる不具合があった。
+- 17 行目のビットが旧セーブに残っている場合は、Aspect Core 未購入なら読み込み時に消す。
+
+### 調整（仕様案からの変更）
+- 仕様案の値（累乗系 ^+0.002、生産 ÷1e6）だと、Core 購入から約 4 時間で合計 99 Lv（目標は約 1 週間）。累乗系の効果が巨大な数値に掛かるため、EP → NP が大きく増え、Energy → Bond 生産に跳ね返っていた（1 回の Nexus の NP が約 1000 倍）。
+- 4 案を 24 時間ずつ比較して、累乗系を ^+0.0005、生産を ÷3e7 にした。
+
+| 案 | 生産の割る数 | 累乗系 / Lv | コスト倍率 | 24 時間後の合計 Lv |
+|---|---|---|---|---|
+| 仕様案 | 1e6 | 0.002 | 3 | 約 4 時間で 99 |
+| V1 | 1e7 | 0.002 | 3 | 11 時間で 93（中止） |
+| V2 | 1e7 | 0.001 | 3 | 20 時間で 96（中止） |
+| V3 | 1e6 | 0.001 | 4 | 11 時間で 84（中止） |
+| **V4（採用）** | **3e7** | **0.0005** | **3** | **81** |
+
+### 進行の目安（ユーザーの遊び方の再現、Core 購入から）
+
+| Core 購入から | 出来事 |
+|---|---|
+| 0 分 | 実績 171 |
+| 13 分 | 実績 174（自動購入） |
+| 25 分 | 実績 167（Flux 1e100）、Boost 9 |
+| 3.5 時間 | 実績 172 |
+| 20.6 時間 | 実績 173（Lv10） |
+| 24 時間 | 合計 81 Lv、Boost 14、NU Lv25 前後 |
+
+- Flux Boost は Core 購入後に再び進む（9 → 14）。間隔は 16 分 → 1 時間 → 2 時間 → 3 時間 → 6 時間と倍々に伸びるので、際限なく続くことはない。
+- オフライン 1 時間（1000 tick）: Bond 通貨は理論値どおり増える。
+- 1 週間の検証は実行中（結果はこのあと追記）。
+
+## 10. 今後の予定・メモ
+
+- 第3章以降（実績 18 行目の作り直しを含む）は未着手。
 - 2周目の序盤短縮（開始 IP、TS 保持の前倒しなど）は案のみで保留中。

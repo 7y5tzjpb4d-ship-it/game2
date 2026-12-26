@@ -154,6 +154,7 @@ function applyNDPowers(mult, tier) {
   }
 
   multiplier = multiplier.pow(glyphPowMultiplier * glyphEffarigPowMultiplier * Ra.momentumValue);
+  multiplier = multiplier.pow(BondUpgrade.kineticAntimatter.effectValue);
 
   multiplier = multiplier
     .powEffectsOf(

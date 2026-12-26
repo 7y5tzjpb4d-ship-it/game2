@@ -1206,70 +1206,63 @@ export const normalAchievements = [
   },
   {
     id: 171,
-    name: "The god is delighted",
-    description: "Sacrifice every sacrificable Glyph type at least once.",
-    checkRequirement: () => Object.values(player.reality.glyphs.sac).every(s => s > 0),
-    checkEvent: GAME_EVENT.GLYPHS_CHANGED,
-    get reward() { return `Glyph sacrifice is ${formatX(2)} stronger.`; },
-    effect: 2,
+    name: "Aspect ratio",
+    description: "Buy the Aspect Core.",
+    checkRequirement: () => Aspects.isUnlocked,
+    checkEvent: [GAME_EVENT.ASPECT_CORE_BOUGHT, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 172,
-    name: "Hitchhiker's Guide to Reality",
-    get description() {
-      return `Reality for ${format(Decimal.NUMBER_MAX_VALUE, 1)} Reality Machines without having
-      any Charged Infinity Upgrades, having any equipped Glyphs, or buying any Triad Studies.`;
-    },
-    checkRequirement: () => MachineHandler.gainedRealityMachines.gte(Decimal.NUMBER_MAX_VALUE) &&
-      player.celestials.ra.charged.size === 0 && Glyphs.activeWithoutCompanion.length === 0 &&
-      player.requirementChecks.reality.noTriads,
-    checkEvent: GAME_EVENT.REALITY_RESET_BEFORE,
+    name: "Holy trinity",
+    get description() { return `Have ${format(new Decimal(1e17))} Energy in all three Aspects.`; },
+    checkRequirement: () => [0, 1, 2].every(i => Aspects.energy(i).gte(new Decimal(1e17))),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 173,
-    name: "Cet accomplissement n'existe pas III",
-    get description() { return `Reach ${formatPostBreak(DC.D9_99999E999, 5, 0)} Reality Machines.`; },
-    checkRequirement: () => player.reality.realityMachines.gte(DC.D9_99999E999),
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER
+    name: "Strong bonds",
+    get description() { return `Have any Bond Upgrade at level ${formatInt(10)}.`; },
+    checkRequirement: () => BondUpgrade.all.some(u => u.level >= 10),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 174,
-    name: "Don't you already have two of these?",
-    description: "Get a Singularity.",
-    checkRequirement: () => true,
-    checkEvent: GAME_EVENT.SINGULARITY_RESET_BEFORE
+    name: "A bit of everything",
+    description: "Have every Bond Upgrade at level 1 or higher.",
+    checkRequirement: () => BondUpgrade.all.every(u => u.level >= 1),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    reward: "Unlock an autobuyer for the upgrades of each Bond.",
   },
   {
     id: 175,
-    name: "The First Antihistorian",
-    get description() { return `Get ${formatInt(Ra.alchemyResourceCap)} of all Alchemy Resources.`; },
-    checkRequirement: () => AlchemyResources.all.every(x => x.amount >= Ra.alchemyResourceCap),
-    checkEvent: GAME_EVENT.REALITY_RESET_AFTER,
-    get reward() {
-      return `Synergism can go above ${formatPercents(1)} and Momentum increases ${formatX(10)} faster.`;
+    name: "Lopsided",
+    get description() {
+      return `Have ${format(new Decimal(1e18))} Energy in an Aspect while another Aspect's weight is ${formatInt(0)}.`;
     },
-    effect: 10,
+    checkRequirement: () => player.nexus.aspects.weights.some(w => w === 0) &&
+      [0, 1, 2].some(i => Aspects.energy(i).gte(new Decimal(1e18))),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 176,
-    name: "Mom counted to 3",
-    description: "Annihilate your Dark Matter Dimensions.",
+    name: "Bond, currency Bond",
+    get description() { return `Have ${format(DC.E9)} of any Bond currency.`; },
+    checkRequirement: () => Bond.all.some(b => b.currency.gte(DC.E9)),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 177,
-    name: "This mile took a celestial",
-    description: "Complete all Singularity Milestones at least once.",
-    checkRequirement: () => SingularityMilestones.all.every(x => x.completions > 0),
-    checkEvent: GAME_EVENT.SINGULARITY_RESET_AFTER,
+    name: "Unbreakable",
+    get description() { return `Have all three upgrades of one Bond at level ${formatInt(15)} or higher.`; },
+    checkRequirement: () => Bond.all.some(b => b.upgrades.every(u => u.level >= 15)),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 178,
-    name: "Destroyer of Worlds",
-    get description() { return `Get ${formatInt(100000)} Antimatter Galaxies.`; },
-    checkRequirement: () => player.galaxies >= 100000,
-    checkEvent: GAME_EVENT.GALAXY_RESET_AFTER,
-    get reward() { return `All Galaxies are ${formatPercents(0.01)} stronger.`; },
-    effect: 1.01
+    name: "Tightly knit",
+    get description() { return `Have ${formatInt(100)} Bond Upgrade levels in total.`; },
+    checkRequirement: () => Aspects.totalUpgradeLevels >= 100,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 181,

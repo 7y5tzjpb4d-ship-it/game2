@@ -39,6 +39,12 @@ export const replicanti = {
       (!Pelle.isDoomed || Pelle.specialGlyphEffect.replication > 1),
     icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
+  bonds: {
+    name: "Bond Upgrade - Replicated Space",
+    multValue: () => BondUpgrade.replicatedSpace.effectValue,
+    isActive: () => Aspects.isUnlocked && BondUpgrade.replicatedSpace.level > 0,
+    icon: MultiplierTabIcons.BOND,
+  },
   amplifierRep: {
     name: "Reality Upgrade - Replicative Amplifier",
     multValue: () => RealityUpgrade(2).effectOrDefault(1),

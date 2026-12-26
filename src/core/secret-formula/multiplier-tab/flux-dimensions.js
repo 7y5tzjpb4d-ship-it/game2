@@ -38,4 +38,11 @@ export const FD = {
       (!dim || dim <= FluxDimensions.unlockedTiers),
     icon: MultiplierTabIcons.FLUX,
   },
+  bonds: {
+    name: "Bond Upgrade - Heavy Flux",
+    multValue: dim => Decimal.pow(BondUpgrade.heavyFlux.effectValue, dim ? 1 : producingFD().length),
+    isActive: dim => Aspects.isUnlocked && BondUpgrade.heavyFlux.level > 0 &&
+      (!dim || dim <= FluxDimensions.unlockedTiers),
+    icon: MultiplierTabIcons.BOND,
+  },
 };

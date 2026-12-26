@@ -63,6 +63,12 @@ export default {
         speedMilestones: 0,
         upgradeLevels: 0,
       },
+      aspects: {
+        isUnlocked: false,
+        energy: [new Decimal(0), new Decimal(0), new Decimal(0)],
+        rates: [new Decimal(0), new Decimal(0), new Decimal(0)],
+        upgradeLevels: 0,
+      },
       matterScale: [],
       lastMatterTime: 0,
       paperclips: 0,
@@ -171,6 +177,15 @@ export default {
         nexus.milestones = NexusMilestone.all.countWhere(m => m.isReached);
         nexus.speedMilestones = NexusSpeedMilestone.all.countWhere(m => m.isReached);
         nexus.upgradeLevels = NexusUpgrade.all.map(u => u.level).sum();
+        const aspects = this.aspects;
+        aspects.isUnlocked = Aspects.isUnlocked;
+        if (aspects.isUnlocked) {
+          for (let i = 0; i < 3; i++) {
+            aspects.energy[i].copyFrom(Aspects.energy(i));
+            aspects.rates[i].copyFrom(Bond(i).productionPerSecond.times(getGameSpeedupForDisplay()));
+          }
+          aspects.upgradeLevels = Aspects.totalUpgradeLevels;
+        }
         // Like Reality, real time is also shown once the Nexus is unlocked
         infinity.thisReal.setFrom(records.thisInfinity.realTime);
         eternity.thisReal.setFrom(records.thisEternity.realTime);
@@ -389,6 +404,24 @@ export default {
       <div>You have bought {{ quantifyInt("Nexus Upgrade level", nexus.upgradeLevels) }}.</div>
       <br>
     </div>
+    <div
+      v-if="nexus.isUnlocked && aspects.isUnlocked"
+      class="c-stats-tab-subheader c-stats-tab-general"
+    >
+      <div class="c-stats-tab-title c-stats-tab-aspects">
+        Aspects
+      </div>
+      <div>
+        Aspect Energy: {{ format(aspects.energy[0], 2, 2) }} Matter, {{ format(aspects.energy[1], 2, 2) }} Time,
+        {{ format(aspects.energy[2], 2, 2) }} Space.
+      </div>
+      <div>
+        Bonds produce {{ format(aspects.rates[0], 2, 2) }} Momentum, {{ format(aspects.rates[1], 2, 2) }} Continuum
+        and {{ format(aspects.rates[2], 2, 2) }} Gravity per second.
+      </div>
+      <div>You have bought {{ quantifyInt("Bond Upgrade level", aspects.upgradeLevels) }}.</div>
+      <br>
+    </div>
   </div>
 </template>
 
@@ -416,6 +449,10 @@ export default {
 
 .c-stats-tab-eternity {
   color: var(--color-eternity);
+}
+
+.c-stats-tab-aspects {
+  color: var(--color-aspect);
 }
 
 .c-stats-tab-reality {

@@ -2,8 +2,8 @@ import { DC } from "./constants";
 
 // Chapter 1 of the Nexus mod: Flux Dimensions.
 // Unlocked by buying the Flux Core with Nexus Points. Flux Dimensions are bought with Dilated Time;
-// the 1st one produces Flux and each higher one produces the one below it. Flux multiplies Dilated Time,
-// Tachyon Particle and Nexus Point gain. Flux, Flux Dimensions and Flux Boosts are kept on Nexus
+// the 1st one produces Flux and each higher one produces the one below it. Flux multiplies Dilated Time
+// and Nexus Point gain. Flux, Flux Dimensions and Flux Boosts are kept on Nexus
 // (only a Flux Boost resets them), so they keep growing across the short automated Nexus runs.
 
 const FLUX_CORE_COST = DC.E8;
@@ -68,7 +68,8 @@ class FluxDimensionState {
   }
 
   get multiplier() {
-    return Decimal.pow(FLUX_CONFIG.multPerPurchase, this.bought).times(FluxDimensions.boostMultiplier);
+    return Decimal.pow(FLUX_CONFIG.multPerPurchase, this.bought).times(FluxDimensions.boostMultiplier)
+      .times(BondUpgrade.heavyFlux.effectValue);
   }
 
   get productionPerSecond() {
@@ -182,7 +183,11 @@ export const FluxDimensions = {
 
   get dtMultiplier() {
     if (!this.isUnlocked) return DC.D1;
-    return Decimal.pow(1 + this.flux.plus(1).log10(), FLUX_CONFIG.dtLogPow);
+    return Decimal.pow(1 + this.flux.plus(1).log10(), this.dtExponent);
+  },
+
+  get dtExponent() {
+    return FLUX_CONFIG.dtLogPow + BondUpgrade.eventHorizon.effectValue;
   },
 
 

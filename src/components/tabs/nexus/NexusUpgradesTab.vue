@@ -9,8 +9,11 @@ export default {
   data() {
     return {
       points: new Decimal(0),
+      flux: new Decimal(0),
       fluxUnlocked: false,
       canBuyFluxCore: false,
+      aspectsUnlocked: false,
+      canBuyAspectCore: false,
     };
   },
   computed: {
@@ -19,15 +22,30 @@ export default {
     fluxCoreProgress() {
       return Math.clampMax(this.points.toNumber() / this.fluxCoreCost.toNumber(), 1);
     },
+    aspectCoreCost: () => Aspects.coreCost,
+    aspectFluxRequirement: () => Aspects.fluxRequirement,
+    // Flux progress is shown on a log scale, since Flux grows over many orders of magnitude
+    aspectFluxProgress() {
+      return Math.clamp(this.flux.plus(1).log10() / this.aspectFluxRequirement.log10(), 0, 1);
+    },
+    aspectPointProgress() {
+      return Math.clamp(this.points.toNumber() / this.aspectCoreCost.toNumber(), 0, 1);
+    },
   },
   methods: {
     update() {
       this.points.copyFrom(Currency.nexusPoints.value);
+      this.flux.copyFrom(FluxDimensions.flux);
       this.fluxUnlocked = FluxDimensions.isUnlocked;
       this.canBuyFluxCore = FluxDimensions.canBuyCore;
+      this.aspectsUnlocked = Aspects.isUnlocked;
+      this.canBuyAspectCore = Aspects.canBuyCore;
     },
     buyFluxCore() {
       FluxDimensions.buyCore();
+    },
+    buyAspectCore() {
+      Aspects.buyCore();
     }
   }
 };
@@ -55,25 +73,25 @@ export default {
       />
     </div>
     <template v-if="!fluxUnlocked">
-      <div class="c-nexus-tab__section c-flux-core__title">
+      <div class="c-nexus-tab__section c-core__title">
         New Dimensions
       </div>
       <button
-        class="c-flux-core"
-        :class="{ 'c-flux-core--available': canBuyFluxCore }"
+        class="c-core"
+        :class="{ 'c-core--available': canBuyFluxCore }"
         @click="buyFluxCore"
       >
-        <div class="c-flux-core__name">
+        <div class="c-core__name">
           Flux Core
         </div>
         <div>Unlock <b>Flux Dimensions</b></div>
-        <div class="c-flux-core__desc">
+        <div class="c-core__desc">
           New Dimensions bought with Dilated Time. Their Flux boosts Dilated Time
           and Nexus Point gain.
         </div>
-        <div class="c-flux-core__bar">
+        <div class="c-core__bar">
           <div
-            class="c-flux-core__bar-fill"
+            class="c-core__bar-fill"
             :style="{ width: `${fluxCoreProgress * 100}%` }"
           />
         </div>
@@ -81,22 +99,68 @@ export default {
         <div>Cost: {{ format(fluxCoreCost, 2) }} Nexus Points</div>
       </button>
     </template>
-    <div
-      v-else
-      class="c-nexus-tab__info"
-    >
-      Flux Dimensions unlocked: they are in the Dimensions tab.
-    </div>
+    <template v-else>
+      <div class="c-nexus-tab__info">
+        Flux Dimensions unlocked: they are in the Dimensions tab.
+      </div>
+      <template v-if="!aspectsUnlocked">
+        <div class="c-nexus-tab__section c-core__title c-core--aspect">
+          Aspects
+        </div>
+        <button
+          class="c-core c-core--aspect"
+          :class="{ 'c-core--available': canBuyAspectCore }"
+          @click="buyAspectCore"
+        >
+          <div class="c-core__name">
+            Aspect Core
+          </div>
+          <div>Unlock <b>Aspects</b> and <b>Bonds</b></div>
+          <div class="c-core__desc">
+            Every Nexus also gives Aspect Energy equal to the Nexus Points gained. Pairs of Aspects form Bonds,
+            which produce currencies for new upgrades.
+          </div>
+          <div class="c-core__req">
+            Requires {{ format(aspectFluxRequirement) }} Flux
+          </div>
+          <div class="c-core__bar">
+            <div
+              class="c-core__bar-fill"
+              :style="{ width: `${aspectFluxProgress * 100}%` }"
+            />
+          </div>
+          <div>{{ format(flux, 2) }} / {{ format(aspectFluxRequirement) }} Flux</div>
+          <div class="c-core__req">
+            Cost: {{ format(aspectCoreCost, 2) }} Nexus Points
+          </div>
+          <div class="c-core__bar">
+            <div
+              class="c-core__bar-fill"
+              :style="{ width: `${aspectPointProgress * 100}%` }"
+            />
+          </div>
+          <div>
+            {{ formatPercents(aspectPointProgress, 2) }} ({{ format(points, 2) }} / {{ format(aspectCoreCost, 2) }})
+          </div>
+        </button>
+      </template>
+      <div
+        v-else
+        class="c-nexus-tab__info"
+      >
+        Aspects unlocked: they are in the Aspects tab of the Nexus tab.
+      </div>
+    </template>
   </div>
 </template>
 
 <style scoped>
-.c-flux-core__title {
+.c-nexus-tab__section.c-core__title {
   margin-top: 1.5rem;
-  color: var(--color-dilation);
+  color: var(--core-color);
 }
 
-.c-flux-core {
+.c-core {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -108,40 +172,54 @@ export default {
   font-size: 1.1rem;
   color: var(--color-text);
   background-color: var(--color-base);
-  border: 0.2rem solid var(--color-dilation);
+  border: 0.2rem solid var(--core-color);
   border-radius: var(--var-border-radius, 0.5rem);
-  box-shadow: 0 0 1rem var(--color-dilation) inset;
+  box-shadow: 0 0 1rem var(--core-color) inset;
   padding: 1rem;
   cursor: default;
 }
 
-.c-flux-core--available {
+.c-core__title,
+.c-core {
+  --core-color: var(--color-dilation);
+}
+
+.c-core--aspect {
+  --core-color: var(--color-aspect);
+}
+
+.c-core--available {
   cursor: pointer;
-  box-shadow: 0 0 1rem var(--color-dilation) inset, 0 0 1rem var(--color-dilation);
+  box-shadow: 0 0 1rem var(--core-color) inset, 0 0 1rem var(--core-color);
 }
 
-.c-flux-core__name {
+.c-core__name {
   font-size: 1.5rem;
-  color: var(--color-dilation);
+  color: var(--core-color);
 }
 
-.c-flux-core__desc {
+.c-core__desc {
   font-size: 1rem;
   opacity: 0.85;
 }
 
-.c-flux-core__bar {
+.c-core__req {
+  margin-top: 0.4rem;
+  font-weight: bold;
+}
+
+.c-core__bar {
   width: 80%;
   height: 1.2rem;
-  border: 0.1rem solid var(--color-dilation);
+  border: 0.1rem solid var(--core-color);
   border-radius: 0.3rem;
   overflow: hidden;
   margin-top: 0.4rem;
 }
 
-.c-flux-core__bar-fill {
+.c-core__bar-fill {
   height: 100%;
-  background: var(--color-dilation);
+  background: var(--core-color);
 }
 
 .l-nexus-tab {

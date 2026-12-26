@@ -313,6 +313,12 @@ export const AD = {
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought) && !EternityChallenge(11).isRunning,
     icon: MultiplierTabIcons.NEXUS_UPGRADE,
   },
+  bonds: {
+    name: "Bond Upgrade - Kinetic Antimatter",
+    powValue: () => BondUpgrade.kineticAntimatter.effectValue,
+    isActive: () => Aspects.isUnlocked && BondUpgrade.kineticAntimatter.level > 0,
+    icon: MultiplierTabIcons.BOND,
+  },
   v: {
     name: "5 V-Achievement Milestone - AD Power based on Space Theorems",
     powValue: () => VUnlocks.adPow.effectOrDefault(1),

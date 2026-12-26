@@ -445,6 +445,19 @@ window.player = {
         auto: false,
       })),
     },
+    // Aspects and Bonds (kept on Nexus)
+    aspects: {
+      unlocked: false,
+      // Energy of Matter, Time and Space
+      energy: [DC.D0, DC.D0, DC.D0],
+      weights: [1, 1, 1],
+      presets: [[1, 1, 1], [1, 1, 1], [1, 1, 1]],
+      // Currency of the Momentum, Continuum and Gravity Bonds
+      bonds: [DC.D0, DC.D0, DC.D0],
+      // Bond Upgrade levels by id
+      upgrades: Array.repeat(0, 9),
+      auto: [false, false, false],
+    },
   },
   reality: {
     realityMachines: DC.D0,

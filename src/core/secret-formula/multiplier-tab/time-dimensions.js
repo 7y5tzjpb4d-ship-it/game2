@@ -222,6 +222,12 @@ export const TD = {
     isActive: () => (PlayerProgress.realityUnlocked() || NexusUpgrade.anyBought),
     icon: MultiplierTabIcons.NEXUS_UPGRADE
   },
+  bonds: {
+    name: "Bond Upgrade - Kinetic Time",
+    powValue: () => BondUpgrade.kineticTime.effectValue,
+    isActive: () => Aspects.isUnlocked && BondUpgrade.kineticTime.level > 0,
+    icon: MultiplierTabIcons.BOND,
+  },
   alchemy: {
     name: "Glyph Alchemy",
     multValue: dim => Decimal.pow(AlchemyResource.dimensionality.effectOrDefault(1),

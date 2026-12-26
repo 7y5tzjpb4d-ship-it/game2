@@ -174,6 +174,10 @@ export const MultiplierTabIcons = {
   FLUX_PURCHASE(tier) {
     return { symbol: `<i class="fas fa-arrow-up-right-dots" />${tier ?? ""}`, color: "var(--color-dilation)" };
   },
+  BOND: {
+    symbol: `<i class="fas fa-link" />`,
+    color: "var(--color-aspect)",
+  },
   NEXUS_UPGRADE: {
     symbol: `<i class="fas fa-arrow-up" />`,
     color: "var(--color-reality)",
