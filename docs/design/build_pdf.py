@@ -9,7 +9,7 @@ import markdown
 
 folder = pathlib.Path(__file__).parent / sys.argv[1]
 title, subtitle, details = sys.argv[2:5]
-body = markdown.markdown((folder / "design.md").read_text(encoding="utf-8"), extensions=["tables", "sane_lists"])
+body = markdown.markdown((folder / "design.md").read_text(encoding="utf-8"), extensions=["tables", "sane_lists", "fenced_code"])
 body = body.replace("<h1>", '<h1 class="first">', 1).replace("<p><img", '<p class="fig"><img class="shot"')
 html = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
 body {{ font-family: 'Noto Sans CJK JP', sans-serif; font-size: 10pt; line-height: 1.6; color: #222; }}
@@ -21,6 +21,8 @@ tr {{ page-break-inside: avoid; }}
 th, td {{ border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; }}
 th {{ background: #fbe9e7; }}
 code {{ font-family: 'Noto Sans Mono CJK JP', monospace; background: #f3f3f3; padding: 0 3px; font-size: 9pt; }}
+pre {{ background: #f6f6f6; padding: 8px; white-space: pre; page-break-inside: avoid; }}
+pre code {{ background: none; padding: 0; }}
 .fig {{ text-align: center; page-break-inside: avoid; }}
 img.shot {{ border: 1px solid #999; max-width: 80%; max-height: 220mm; }}
 .cover {{ text-align: center; padding-top: 70mm; }}
