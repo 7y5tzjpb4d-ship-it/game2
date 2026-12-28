@@ -343,9 +343,9 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 - 第3章（Deep Studies）は仕様案のみで未実装: `docs/design/deep-studies/design.pdf`（数値は仮。実装時にシミュレーションで調整し、設計書を実装後の版に更新する）。第4章以降（実績 19 行目以降を含む）は未着手。
 - 第4章以降でやりたいこと（ユーザーの要望、2026-12-28）: Time Studies の「どれか 1 つしか選べない」分岐を、段階的に全部買えるようにする。
   - 最初は Active / Passive / Idle の分岐（121〜123 とその下の 131〜143）を全部買えるようにする。
-  - 次に Antimatter / Infinity / Time の分岐（71〜73 とその下の 81〜103）。
-  - 最後に 200 番台（221〜234 の左右の組）も全部買えるようにする。
+  - 次に 200 番台（221〜234 の左右の組）も全部買えるようにする。
+  - Antimatter / Infinity / Time の分岐（71〜73）は対象外。Nexus Milestone「keepDilationUpgrades」で買い切りの DU が全部購入済みになり、その中の DU「timeStudySplit」で 3 つとも買えるため（ユーザー指摘）。
   - どの章のどこで解禁するか、順番の入れ替えは、その章の仕様を作るときに決める。
-  - 本家にも同じ仕組みがある（V の Space Theorem で分岐の制限を超えて買える `requiresST`、TS201 などで選べる道が増える `allowedDimPathCount`）。これを Space Theorem なしの形で使う想定。
+  - 本家にも同じ仕組みがある（V の Space Theorem で分岐の制限を超えて買える `requiresST`）。これを Space Theorem なしの形で使う想定。
 - 第3章で入れる購入上限の緩和のうち、ID の購入上限は、第3章で要らなければ第4章以降に回す（`docs/design/deep-studies/design.pdf` の 5 章）。
 - 2周目の序盤短縮（開始 IP、TS 保持の前倒しなど）は案のみで保留中。
