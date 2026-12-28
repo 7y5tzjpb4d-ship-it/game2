@@ -24,7 +24,7 @@
 
 ## 1.4 基本の流れ
 1. Bond Upgrade 合計 100 Lv で、NP 5e21 を払って **Depth Core** を買う（1 回きり）。
-2. Eternity タブに **Deep Studies** のサブタブが出る。
+2. Time Studies のツリーの一番下（Dilation のスタディの下）に、続けて **Deep Studies** が出る。
 3. スタディを **TT** で買う。同時に持てる数は **Depth** の枠で決まる。
 4. Depth は **NP** で買って増やす（永続）。
 5. 振り直し（次の Nexus で全部外して TT を戻す）とプリセットで、遊び方に合わせて構成を変える。
@@ -50,7 +50,7 @@
 
 - 時期の目安は、実績 178 の 1〜2 日後（Aspect Core の購入から約 8〜9 日）。
 - 購入画面は第2章の Aspect Core と同じ形（条件の進み具合のバー 2 本）にする。
-- 購入後は欄が「Deep Studies unlocked: they are in the Deep Studies tab of the Eternity tab.」の 1 行になる。
+- 購入後は欄が「Deep Studies unlocked: they are at the bottom of the Time Studies tree.」の 1 行になる。
 
 # 3. TT と Depth
 
@@ -77,8 +77,8 @@
 - Depth は戻らない。
 
 ## 3.4 プリセット
-- 3 枠。今の構成を保存しておき、ボタン 1 つで、TT と Depth の許す範囲でまとめて買い直す。
-- 名前は付けられる（元の Time Studies のプリセットと同じ）。
+- 専用の枠は作らず、元の Time Studies のプリセット（6 枠）に含める。保存すると Deep Studies も一緒に記録され、読み込むと TT と Depth の許す範囲で一緒に買い直す。
+- 文字列での書き出し・読み込みにも含める（Deep Studies は「D」で始まる ID にする。例：DM1、DAbyss）。
 
 # 4. スタディ
 
@@ -233,16 +233,19 @@ Tesseract のような別の購入物は作らない。本家の上限の回数�
 
 # 8. 画面
 
-## 8.1 Deep Studies タブ
-- Eternity タブの Time Studies の隣にサブタブとして置く。元のツリーの下に足すと、スマホでは縦に長くなりすぎるため。
-- 上から順に:
+## 8.1 Time Studies のツリーの下
+- 新しいタブは作らず、Time Studies のツリーの一番下（Dilation と Time Dimension 5〜8 のスタディの下）に続けて置く（ユーザーの希望）。
+- 元のツリーと同じく、上の段とのつながりを線で描く。
+- スマホでは、ツリーが今より 4 段ぶん縦に長くなる。画面幅に合わせる縮小（phone-fit）は横幅で決まるので、文字の大きさは変わらない。
+- 並びは上から順に:
 
-1. TT の所持量、Depth（使用中 / 上限）、Depth の購入ボタン（次の費用）
+1. 見出しと、Depth（使用中 / 上限）、Depth の購入ボタン（次の費用）
 2. ツリー（4 段、3 列）。持っているもの・買えるもの・買えないものを色分けする。スタディには名前、効果、今の倍率（M1・T2 のように値が変わるもの）、費用（TT と Depth）を出す
-3. 振り直しボタン（ON／OFF）
-4. プリセット 3 枠（保存・読み込み・名前）
+3. 振り直しボタン（ON／OFF。元の Time Studies の振り直しとは別で、次の Nexus で働く）
 
-![Deep Studies タブのイメージ（iPhone 幅、実装前の図）](mock_tab.png)
+- TT の所持量は、タブ上部の元の表示を使う。プリセットは元の Time Studies のプリセットを使う（3.4）。
+
+![ツリーの下に続けた形のイメージ（iPhone 幅、実装前の図）](mock_tab.png)
 
 ## 8.2 統計タブ
 Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
@@ -267,7 +270,6 @@ Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
 | spentTT | Decimal（0） | スタディに使った TT（振り直しで戻す量） |
 | depthBought | 数値（0） | Depth を買った回数 |
 | respec | false | 次の Nexus で振り直すか |
-| presets | 3 枠 × { name, studies } | プリセット |
 | pathsTried | 配列（空） | 持ったことのある 3 段目（実績 185 用） |
 
 - 上限より先の購入回数は、本家と同じ場所（ID の `purchases`、`player.IPMultPurchases`、`player.dilation.rebuyables[2]`）に足していく。新しいセーブデータは要らない。
@@ -311,13 +313,13 @@ Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
 5. オフライン 1 時間でも進むか確かめる（EP の自動獲得を含む）。
 6. iPhone の画面サイズで表示を確かめる。
 
-# 12. 決めてほしいこと
+# 12. 決まったこと
 
 | 項目 | 案 |
 |---|---|
-| 章の長さ | 第2章と同じ約 1 週間 |
-| 置き場所 | Eternity タブの別サブタブ（元の Time Studies のツリーの下に足す形もできる） |
-| 効果と構成 | 4.2 の表のとおり |
+| 章の長さ | 決定：第2章と同じ約 1 週間 |
+| 置き場所 | 決定：元の Time Studies のツリーの下に続けて置く |
+| 効果と構成 | 決定：4.2 の表を出発点にし、実装時のテストで判断して変える |
 | EP の自動獲得 | 実績 184（Depth 8）の報酬、毎秒 1%（4.5） |
 | 「IP の購入上限」が指すもの | 決定：ID の購入上限（5.2）と IP ×2（5.3）の両方 |
 | ID の購入上限の時期 | 決定：実装時に調整し、第3章で要らなければ第4章以降に回す |
@@ -340,8 +342,10 @@ Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
 | src/core/aspects.js | Energy・Bond の生産・Bond Upgrade のコスト |
 | src/core/secret-formula/achievements/normal-achievements.js | 実績 181〜188 |
 | src/core/secret-formula/multiplier-tab/*.js | 倍率内訳の項目 |
-| src/components/tabs/deep-studies/DeepStudiesTab.vue（新規） | Deep Studies タブ |
+| src/components/tabs/time-studies/time-study-tree-layout.js | ツリーに Deep Studies の段を足す |
+| src/components/tabs/time-studies/DeepTimeStudy.vue（新規） | Deep Studies のボタン |
+| src/components/tabs/time-studies/TimeStudiesTab.vue | Depth の表示と購入、振り直しボタン |
+| src/core/time-studies/ 以下 | プリセットと文字列の書き出し・読み込みに Deep Studies を含める |
 | src/components/tabs/nexus/NexusUpgradesTab.vue | Depth Core |
 | src/components/tabs/statistics/StatisticsTab.vue | 統計の Deep Studies 欄 |
-| src/core/secret-formula/tabs.js | サブタブの追加 |
 | public/stylesheets/styles.css | 色の変数 |
