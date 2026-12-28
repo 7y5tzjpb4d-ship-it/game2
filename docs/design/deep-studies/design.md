@@ -169,27 +169,30 @@
 
 この時点で IP は e9,800,000 あり、上限の先にも使える量がある。
 
-## 5.1 Tesseract（Infinity Dimensions の購入上限）
-本家の Tesseract と同じ仕組み。Infinity Dimensions タブに「Buy a Tesseract」ボタンを出し、IP を払って買うと、ID1〜7 の購入上限が増える。
+## 5.1 共通の考え方
+Tesseract のような別の購入物は作らない。本家の上限の回数を超えても**そのまま買い続けられる**ようにし、その代わり、上限より先は費用の伸びを重くする。費用は仮の値で、後で調整する前提。
 
+- 解禁は Depth Core の購入。それまでは本家どおりの上限で止まる。
+- 自動購入（ID の Autobuyer、IP ×2 の自動購入、Buy Max）も、上限より先まで買う。
+- 上限より先の費用は、1 回ごとの費用の倍率を `overCapCostPow`（仮に 2）乗したものにする。指数で見ると、1 回ごとの伸びが本家の 2 倍になる。
+
+## 5.2 Infinity Dimensions の購入上限
 | 項目 | 内容 |
 |---|---|
-| 解禁 | Depth Core の購入 |
-| 費用（IP） | 10^(5e6 × 2, 4, 6, 12, 48, 288, …)。e1e7、e2e7、e3e7、e6e7、e2.4e8… |
-| 増える上限 | 本家と同じ。増える回数の合計が 1 個目で 50 万回、以降 1 個ごとに倍（100 万、200 万、…） |
-| 費用は払う？ | 払わない（本家と同じく、IP が条件額に届けば買える。IP は減らない） |
-| Nexus で | 消えない（永続） |
+| 本家の上限 | ID1〜7 は 200 万回（ID8 は上限なし） |
+| 緩和後 | 上限なし。200 万回より先は費用の伸びが重くなる |
+| 費用の伸び | 200 万回目までは今のまま（ID1 は 1 回ごとに約 ×1e2.88）。その先は 1 回ごとに約 ×1e5.76（2 乗） |
+| 見込み | 第2章の終わりの IP（e9.8e6）なら、ID1 は上限（e5.76e6）の先へ約 70 万回買える |
 
-- 費用は本家（10^(1e7 × …)）の半分の指数にした。第2章の終わりで 1 個目（e1e7）にほぼ届く量。
-- 本家のコードの Tesseract をそのまま使い、買える条件（本家は Enslaved をクリア）を Depth Core に、費用の表を上の値に置き換える。
+## 5.3 IP ×2 の上限
+| 項目 | 内容 |
+|---|---|
+| 本家の上限 | 費用が e6,000,000 に届くと買えなくなる（330 万回） |
+| 緩和後 | 上限なし。e6e6 より先は費用の伸びが重くなる |
+| 費用の伸び | e3e6 から e6e6 までは今のまま（1 回ごとに ×1e10）。その先は 1 回ごとに ×1e20（2 乗） |
+| 見込み | IP e9.8e6 なら、上限の先へ約 19 万回買えて、IP が ×2^190000（約 e57,000）になる |
 
-## 5.2 IP ×2 の上限
-本家では費用が e6,000,000 になると買えなくなる。Tesseract 1 個ごとに、この上限を 1e2,000,000 ずつ上げる（e8e6、e1e7、…）。
-
-- e3e6 から先の費用の伸び（1 回ごとに ×1e10）はそのまま。上限が 1 段上がるごとに 20 万回買えて、IP が ×2^200000（約 e60,000）になる。
-- 「IP の購入上限」が ID の上限（5.1）のことだけだった場合は、この項目は外す（12 章で確認）。
-
-## 5.3 Tachyon Galaxy の閾値（DU）
+## 5.4 Tachyon Galaxy の閾値（DU）
 本家では 38 回買うと、閾値のうち DU で下がる部分が 0 になり、残りの「0.35」の部分だけが残る（今の倍率は約 ×1.306）。39 回目から先を買えるようにして、この 0.35 の部分を下げる。
 
 | 項目 | 内容 |
@@ -207,7 +210,7 @@
 - スタディ・Depth・プリセット・振り直しの設定は Nexus でリセットされない。
 - 振り直しを ON にしていたときだけ、Nexus のときにスタディが外れて TT が戻る。
 - TT は今までどおり Nexus で消えない（Nexus Milestone「keepTimeStudies」）。
-- Tesseract、39 回目から先の DU の購入回数は Nexus で消えない。IP ×2 の購入回数と、38 回目までの DU は今までどおりの扱い。
+- 上限より先の購入回数も、上限までの回数と同じ扱い（Nexus での扱いは今までどおり）。
 
 # 7. 実績（18 行目）
 元のゲームの 18 行目（Pelle 用、今は非表示）を置き換える。19 行目以降は引き続き非表示。
@@ -265,8 +268,7 @@ Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
 | presets | 3 枠 × { name, studies } | プリセット |
 | pathsTried | 配列（空） | 持ったことのある 3 段目（実績 185 用） |
 
-- Tesseract の数は、本家の `player.celestials.enslaved.tesseracts` をそのまま使う。
-- 39 回目から先の DU は、本家と同じ `player.dilation.rebuyables[2]` に回数を足していく。
+- 上限より先の購入回数は、本家と同じ場所（ID の `purchases`、`player.IPMultPurchases`、`player.dilation.rebuyables[2]`）に足していく。新しいセーブデータは要らない。
 
 # 10. 調整用の値（予定）
 `src/core/deep-studies.js` の `DEEP_CONFIG` にまとめる。
@@ -282,8 +284,7 @@ Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
 | tierDepth | 1・1・2・3 | 段ごとの Depth |
 | 各効果の値 | 4.2 の表のとおり | |
 | passiveEPPercent | 0.01 | EP の自動獲得の割合（毎秒） |
-| tesseractCostExponent | 5e6 | Tesseract の費用の指数の係数（本家は 1e7） |
-| ipMultCapPerTesseract | 2e6 | Tesseract 1 個で上がる IP ×2 の費用上限の指数 |
+| overCapCostPow | 2 | ID と IP ×2 で、上限より先の 1 回ごとの費用の倍率を何乗するか |
 | tgThresholdStep | 0.98 | 39 回目から先の 1 回ごとの倍率 |
 | tgThresholdFloor | 0.25 | 39 回目から先の下限 |
 
@@ -316,8 +317,8 @@ Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
 | 置き場所 | Eternity タブの別サブタブ（元の Time Studies のツリーの下に足す形もできる） |
 | 効果と構成 | 4.2 の表のとおり |
 | EP の自動獲得 | 実績 184（Depth 8）の報酬、毎秒 1%（4.5） |
-| 「IP の購入上限」が指すもの | ID の購入上限（5.1）と IP ×2（5.2）の両方と解釈した。ID だけなら 5.2 を外す |
-| Tesseract の費用 | 本家の半分の指数（e1e7 から） |
+| 「IP の購入上限」が指すもの | ID の購入上限（5.2）と IP ×2（5.3）の両方と解釈した。ID だけなら 5.3 を外す |
+| 上限より先の費用 | 1 回ごとの倍率を 2 乗（後で調整） |
 | Tachyon Galaxy の閾値 | 39 回目から下限 0.25 まで、リセットなし |
 
 # 13. 関係するファイル（予定）
@@ -328,10 +329,9 @@ Aspects 欄の下に「Deep Studies」欄を追加する（解禁後のみ）:
 | src/core/player.js | セーブデータの初期値 |
 | src/core/nexus.js | 獲得 NP、NU のコスト、振り直しの実行 |
 | src/game.js | EP の自動獲得（applyAutoprestige） |
-| src/core/celestials/enslaved.js | Tesseract の条件と費用 |
+| src/core/dimensions/infinity-dimension.js | ID の購入上限と、その先の費用 |
 | src/core/infinity-upgrades.js、src/core/secret-formula/infinity/infinity-upgrades.js | IP ×2 の上限 |
 | src/core/secret-formula/eternity/dilation-upgrades.js、src/core/dilation.js | Tachyon Galaxy の閾値 |
-| src/components/tabs/infinity-dimensions/ 以下 | Tesseract のボタン |
 | src/core/dilation.js | TP と DT の効果 |
 | src/core/flux.js | FD の効果 |
 | src/core/aspects.js | Energy・Bond の生産・Bond Upgrade のコスト |
