@@ -119,8 +119,9 @@ export default {
     isRendered(row) {
       return this.renderedRowIndices.includes(row);
     },
-    isObscured(row) {
-      return this.isDoomed ? false : row === 17;
+    // The original game garbles the last row until Pelle; in this mod that row holds normal achievements
+    isObscured() {
+      return false;
     },
     timeDisplay,
     timeDisplayNoDecimals,
