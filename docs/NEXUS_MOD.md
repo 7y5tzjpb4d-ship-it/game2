@@ -180,7 +180,7 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 | `src/core/aspects.js` | 第2章 Aspects と Bonds（調整値 `ASPECT_CONFIG`） |
 | `src/components/tabs/nexus/AspectsTab.vue` | Aspects 画面 |
 | `src/core/deep-studies.js` | 第3章 Deep Studies（調整値 `DEEP_CONFIG`、EP の自動獲得、購入上限の緩和の切り替え） |
-| `src/components/tabs/time-studies/DeepStudiesSection.vue`・`DeepStudyButton.vue` | Time Studies のツリーの下の Deep Studies 欄 |
+| `src/components/tabs/time-studies/DeepStudiesTab.vue`・`DeepStudiesSection.vue`・`DeepStudyButton.vue` | Eternity タブの「Deep Studies」サブタブ |
 | `src/core/secret-formula/multiplier-tab/` | 倍率内訳の Nexus 項目 |
 | `src/core/glyphs/glyph-effects.js` | Nexus Upgrade をグリフ効果として足し込む箇所 |
 
@@ -345,10 +345,10 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 詳細設計書: `docs/design/deep-studies/design.pdf`
 
 ### 解禁
-- **Bond アップグレード合計 100 Lv 以上**のとき、NU 画面の下の「Depth Core」を **5e21 NP** で購入（NP は消費）。Time Studies のツリーの一番下に「Deep Studies」が出る。
+- **Bond アップグレード合計 100 Lv 以上**のとき、NU 画面の下の「Depth Core」を **5e21 NP** で購入（NP は消費）。Eternity タブに「Deep Studies」サブタブ（Time Dilation の右）が出る。
 
 ### 仕組み
-- **Deep Studies**: TT で買う 10 個のスタディ。Time Studies のツリーの続き（Nexus スタディの下）に 4 段で並ぶ。
+- **Deep Studies**: TT で買う 10 個のスタディ。専用のサブタブに 4 段で並ぶ（最初は Time Studies のツリーの下に置いたが、ユーザーの要望で別タブにした）。
   - 1 段目（1e40 TT・Depth 1）と 2 段目（1e42 TT・Depth 1）。2 段目は同じ列の 1 段目が要る。
   - 3 段目（1e45 TT・Depth 2）は同じ列の 2 段目が要り、3 つのうち 1 つしか持てない。
   - Abyss（1e50 TT・Depth 3）は 3 段目のどれかが要る。

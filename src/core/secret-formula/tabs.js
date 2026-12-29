@@ -341,6 +341,15 @@ export const tabs = [
         condition: () => PlayerProgress.dilationUnlocked() || PlayerProgress.realityUnlocked(),
         id: 3,
         hidable: true,
+      },
+      {
+        key: "deep",
+        name: "Deep Studies",
+        symbol: "<i class='fas fa-layer-group'></i>",
+        component: "DeepStudiesTab",
+        condition: () => DeepStudies.isUnlocked,
+        id: 4,
+        hidable: true,
       }
     ],
   },

@@ -1,7 +1,6 @@
 <script>
 import { STUDY_TREE_LAYOUT_TYPE, TimeStudyTreeLayout } from "./time-study-tree-layout";
 
-import DeepStudiesSection from "./DeepStudiesSection";
 import DilationTimeStudy from "./DilationTimeStudy";
 import ECTimeStudy from "./ECTimeStudy";
 import EnslavedTimeStudy from "./EnslavedTimeStudy";
@@ -23,8 +22,7 @@ export default {
     TriadTimeStudy,
     SecretTimeStudy,
     TimeStudyConnection,
-    HiddenTimeStudyConnection,
-    DeepStudiesSection
+    HiddenTimeStudyConnection
   },
   data() {
     return {
@@ -35,7 +33,6 @@ export default {
       renderedConnectionCount: 0,
       isEnslaved: false,
       delayTimer: 0,
-      deepUnlocked: false,
     };
   },
   computed: {
@@ -59,12 +56,6 @@ export default {
         width: `${this.layout.width}rem`,
         height: `${this.layout.height}rem`
       };
-    },
-    // Deep Studies continue right under the tree, and take over the space kept free at the bottom
-    treeContainerStyle() {
-      return this.deepUnlocked
-        ? { ...this.treeStyleObject, "margin-bottom": "3rem" }
-        : this.treeStyleObject;
     },
     respecClassObject() {
       return {
@@ -106,7 +97,6 @@ export default {
       this.layoutType = STUDY_TREE_LAYOUT_TYPE.current;
       this.vLevel = Ra.pets.v.level;
       this.isEnslaved = Enslaved.isRunning || Date.now() - this.delayTimer < 1000;
-      this.deepUnlocked = DeepStudies.isUnlocked;
     },
     studyComponent(study) {
       switch (study.type) {
@@ -153,7 +143,7 @@ export default {
     </div>
     <div
       class="l-time-study-tree l-time-studies-tab__tree"
-      :style="treeContainerStyle"
+      :style="treeStyleObject"
     >
       <component
         :is="studyComponent(setup.study)"
@@ -183,10 +173,6 @@ export default {
         />
       </svg>
     </div>
-    <DeepStudiesSection
-      v-if="deepUnlocked"
-      :tree-width="layout.width"
-    />
   </div>
 </template>
 

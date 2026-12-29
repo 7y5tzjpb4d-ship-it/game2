@@ -24,7 +24,7 @@
 
 ## 1.4 基本の流れ
 1. Bond Upgrade 合計 100 Lv で、NP 5e21 を払って **Depth Core** を買う（1 回きり）。
-2. Time Studies のツリーの一番下（Nexus のスタディの下）に、続けて **Deep Studies** が出る。
+2. Eternity タブに **Deep Studies** のサブタブが出る。
 3. スタディを **TT** で買う。同時に持てる数は **Depth** の枠で決まる。
 4. Depth は **NP** で買って増やす（永続、最大 11）。
 5. 振り直し（次の Nexus で全部外して TT を戻す）とプリセットで、遊び方に合わせて構成を変える。
@@ -219,11 +219,11 @@
 
 # 8. 画面
 
-## 8.1 Time Studies のツリーの下
-- 新しいタブは作らず、Time Studies のツリーの一番下（Nexus のスタディの下）に続けて置いた。
-- 上から順に、見出し「Deep Studies」、Depth（使用中 / 上限）と説明、Depth の購入ボタン（次の費用）、ツリー（4 段 3 列、上の段とのつながりを線で描く）、振り直しボタン。
+## 8.1 Deep Studies タブ
+- Eternity タブのサブタブ「Deep Studies」（Time Dilation の右、Depth Core を買うと出る）。最初は Time Studies のツリーの一番下に続けて置いたが、ユーザーの要望で別タブにした。
+- 上から順に、TT の所持量、見出し「Deep Studies」、Depth（使用中 / 上限）と説明、Depth の購入ボタン（次の費用）、ツリー（4 段 3 列、上の段とのつながりを線で描く）、振り直しボタン。
 - スタディには名前、効果、今の倍率（M1・T2）、費用（TT と Depth）を出す。持っているもの・買えるもの・買えないもので色を変える。
-- TT の所持量はタブ下部の元の表示を使う。プリセットは元の Time Studies のプリセットを使う（3.4）。
+- タブ下部の TT の購入欄（プリセットのボタンを含む）を、Time Studies タブと同じく出す。プリセットは元の Time Studies のプリセットを使う（3.4）。
 
 ![Deep Studies（iPhone 13 の画面、Depth 11・T の道と Abyss を持っている状態）](shot_tree.png)
 
@@ -345,7 +345,7 @@ Aspects 欄の下に「Deep Studies」欄（解禁後のみ）: Depth（使用�
 | 項目 | 内容 |
 |---|---|
 | 章の長さ | Depth Core の購入から約 1 週間 |
-| 置き場所 | 元の Time Studies のツリーの下に続けて置く |
+| 置き場所 | Eternity タブの「Deep Studies」サブタブ（当初はツリーの下に続けて置いていた） |
 | 効果と構成 | 4.2 の表（仕様案から M3・S3・Abyss と費用を変えた） |
 | EP の自動獲得 | 実績 184（Depth 8）の報酬、毎秒 1% |
 | IP ×2・Tachyon Galaxy の閾値 | 第3章で緩和（5.2・5.3） |
@@ -369,9 +369,10 @@ Aspects 欄の下に「Deep Studies」欄（解禁後のみ）: Depth（使用�
 | src/core/time-studies/time-study-tree.js | 文字列の読み込み・書き出しで `deep:` を扱う |
 | src/core/secret-formula/achievements/normal-achievements.js | 実績 181〜188 |
 | src/core/secret-formula/multiplier-tab/*.js | 倍率内訳の項目 |
-| src/components/tabs/time-studies/DeepStudiesSection.vue（新規） | ツリーの下の Deep Studies 欄 |
+| src/components/tabs/time-studies/DeepStudiesTab.vue・DeepStudiesSection.vue（新規） | Deep Studies のサブタブ |
 | src/components/tabs/time-studies/DeepStudyButton.vue（新規） | スタディのボタン |
-| src/components/tabs/time-studies/TimeStudiesTab.vue、tt-shop/TimeStudySaveLoadButton.vue、src/components/modals/StudyStringModal.vue | 欄の表示、プリセットと文字列 |
+| src/core/secret-formula/tabs.js、src/components/GameUiComponentFixed.vue | Deep Studies のサブタブ、そのタブでも TT の購入欄を出す |
+| src/components/tabs/time-studies/TimeStudiesTab.vue、tt-shop/TimeStudySaveLoadButton.vue、src/components/modals/StudyStringModal.vue | 書き出し、プリセットと文字列 |
 | src/components/tabs/nexus/NexusUpgradesTab.vue | Depth Core |
 | src/components/tabs/nexus/AspectsTab.vue | Bond Upgrade のコストの注記 |
 | src/components/tabs/statistics/StatisticsTab.vue | 統計の Deep Studies 欄 |

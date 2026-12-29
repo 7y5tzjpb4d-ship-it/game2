@@ -216,7 +216,7 @@ export default {
           v-else
           class="c-nexus-tab__info"
         >
-          Deep Studies unlocked: they are at the bottom of the Time Studies tree.
+          Deep Studies unlocked: they have their own tab in the Eternity tab.
         </div>
       </template>
     </template>

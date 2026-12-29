@@ -22,6 +22,7 @@ import LaitelaTab from "./celestial-laitela/LaitelaTab";
 import MultiplierBreakdownTab from "./statistics/MultiplierBreakdownTab";
 import NexusMilestonesTab from "./nexus/NexusMilestonesTab";
 import AspectsTab from "./nexus/AspectsTab";
+import DeepStudiesTab from "./time-studies/DeepStudiesTab";
 import NexusUpgradesTab from "./nexus/NexusUpgradesTab";
 import NormalAchievementsTab from "./normal-achievements/NormalAchievementsTab";
 import NormalChallengesTab from "./normal-challenges/NormalChallengesTab";
@@ -82,6 +83,7 @@ const TabComponents = {
   EternityMilestonesTab,
   NexusUpgradesTab,
   AspectsTab,
+  DeepStudiesTab,
   NexusMilestonesTab,
   TimeDilationTab,
   GlyphsTab,
