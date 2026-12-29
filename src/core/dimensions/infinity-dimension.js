@@ -216,9 +216,21 @@ class InfinityDimensionState extends DimensionState {
     if (Enslaved.isRunning) {
       return 1;
     }
-    return InfinityDimensions.capIncrease + (this.tier === 8
-      ? Number.MAX_VALUE
-      : InfinityDimensions.HARDCAP_PURCHASES);
+    // From the Depth Core on, purchases go on past the original cap at a steeper cost (see costMultiplierAt)
+    if (this.tier === 8 || DeepStudies.idCapLifted) return Number.MAX_VALUE;
+    return InfinityDimensions.capIncrease + InfinityDimensions.HARDCAP_PURCHASES;
+  }
+
+  // Purchases from which the steeper cost past the original cap applies (Infinity for the 8th dimension)
+  get overCapStart() {
+    return this.tier === 8 ? Number.MAX_VALUE : InfinityDimensions.capIncrease + InfinityDimensions.HARDCAP_PURCHASES;
+  }
+
+  // Cost multiplier of the purchase made with the given number of purchases already done
+  costMultiplierAt(purchases) {
+    return purchases >= this.overCapStart
+      ? Math.pow(this.costMultiplier, DEEP_CONFIG.overCapCostPow)
+      : this.costMultiplier;
   }
 
   get isCapped() {
@@ -265,7 +277,7 @@ class InfinityDimensionState extends DimensionState {
     }
 
     Currency.infinityPoints.purchase(this.cost);
-    this.cost = Decimal.round(this.cost.times(this.costMultiplier));
+    this.cost = Decimal.round(this.cost.times(this.costMultiplierAt(this.purchases)));
     // Because each ID purchase gives 10 IDs
     this.amount = this.amount.plus(10);
     this.baseAmount += 10;
@@ -287,30 +299,40 @@ class InfinityDimensionState extends DimensionState {
       return false;
     }
 
-    let purchasesUntilHardcap = this.purchaseCap - this.purchases;
-    if (EternityChallenge(8).isRunning) {
-      purchasesUntilHardcap = Math.clampMax(purchasesUntilHardcap, player.eterc8ids);
+    // Purchases before the original cap and past it have different cost multipliers, so buy them separately
+    let bought = false;
+    for (let phase = 0; phase < 2; phase++) {
+      const beforeCap = this.purchases < this.overCapStart;
+      let purchasesUntilHardcap = Math.min(this.purchaseCap, beforeCap ? this.overCapStart : Number.MAX_VALUE) -
+        this.purchases;
+      if (EternityChallenge(8).isRunning) {
+        purchasesUntilHardcap = Math.clampMax(purchasesUntilHardcap, player.eterc8ids);
+      }
+      if (purchasesUntilHardcap <= 0) break;
+
+      const costScaling = new LinearCostScaling(
+        Currency.infinityPoints.value,
+        this.cost,
+        this.costMultiplierAt(this.purchases),
+        purchasesUntilHardcap
+      );
+
+      if (costScaling.purchases <= 0) break;
+
+      Currency.infinityPoints.purchase(costScaling.totalCost);
+      this.cost = this.cost.times(costScaling.totalCostMultiplier);
+      // Because each ID purchase gives 10 IDs
+      this.amount = this.amount.plus(10 * costScaling.purchases);
+      this.baseAmount += 10 * costScaling.purchases;
+      bought = true;
+
+      if (EternityChallenge(8).isRunning) {
+        player.eterc8ids -= costScaling.purchases;
+      }
+      // Only go on to the steeper part if this one was bought up to its end
+      if (!beforeCap || this.purchases < this.overCapStart) break;
     }
-
-    const costScaling = new LinearCostScaling(
-      Currency.infinityPoints.value,
-      this.cost,
-      this.costMultiplier,
-      purchasesUntilHardcap
-    );
-
-    if (costScaling.purchases <= 0) return false;
-
-    Currency.infinityPoints.purchase(costScaling.totalCost);
-    this.cost = this.cost.times(costScaling.totalCostMultiplier);
-    // Because each ID purchase gives 10 IDs
-    this.amount = this.amount.plus(10 * costScaling.purchases);
-    this.baseAmount += 10 * costScaling.purchases;
-
-    if (EternityChallenge(8).isRunning) {
-      player.eterc8ids -= costScaling.purchases;
-    }
-    return true;
+    return bought;
   }
 }
 

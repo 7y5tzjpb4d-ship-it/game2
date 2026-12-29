@@ -15,6 +15,11 @@ export const ASPECT_CONFIG = {
   bondDivisor: 3e8,
   // Each upgrade level multiplies its cost by this
   costMult: 3,
+  // From this level on, each level multiplies the cost by costMultPastSoftcap instead. Each level is worth more as
+  // the numbers it multiplies grow, so without this the NP → Energy → Bond → NP loop eventually speeds itself up
+  // (it did right after a jump in levels around Lv27, in the Deep Studies tests)
+  costSoftcapLevel: 25,
+  costMultPastSoftcap: 10,
   maxWeight: 10,
   presetCount: 3,
   // Upgrade strengths per level. The powers are small because they act on huge numbers: a power on Dimension
@@ -113,7 +118,10 @@ class BondUpgradeState {
   }
 
   get cost() {
-    return Decimal.pow(ASPECT_CONFIG.costMult, this.level).times(this.config.baseCost);
+    const level = this.level;
+    const past = Math.max(level - C.costSoftcapLevel, 0);
+    return Decimal.pow(C.costMult, level - past).times(Decimal.pow(C.costMultPastSoftcap, past))
+      .times(this.config.baseCost).div(DeepStudies.bondCostDivisor);
   }
 
   get isAffordable() {
@@ -158,7 +166,7 @@ class BondState {
     if (!Aspects.isUnlocked) return DC.D0;
     const [a, b] = this.config.aspects.map(i => Aspects.energy(i));
     if (a.eq(0) || b.eq(0)) return DC.D0;
-    return a.times(b).pow(ASPECT_CONFIG.bondPow).div(ASPECT_CONFIG.bondDivisor);
+    return a.times(b).pow(ASPECT_CONFIG.bondPow).div(ASPECT_CONFIG.bondDivisor).times(DeepStudies.bondMultiplier);
   }
 
   get upgrades() {
@@ -246,8 +254,9 @@ export const Aspects = {
   },
 
   // Called with the Nexus Points gained on every Nexus
-  addEnergy(amount) {
+  addEnergy(gained) {
     if (!this.isUnlocked || this.totalWeight === 0) return;
+    const amount = gained.times(DeepStudies.energyMultiplier);
     for (let i = 0; i < 3; i++) {
       const share = this.share(i);
       if (share > 0) player.nexus.aspects.energy[i] = this.energy(i).plus(amount.times(share));

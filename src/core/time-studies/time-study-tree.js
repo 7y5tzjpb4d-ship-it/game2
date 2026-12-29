@@ -55,10 +55,13 @@ export class TimeStudyTree {
   // Note that this only checks pure formatting, not whether or not a study/EC actually exists, but verifying correct
   // formatting separately from verifying existence allows us to produce more useful in-game error messages for
   // import strings which are formatted correctly but aren't entirely valid
-  static isValidImportString(input) {
-    if (input.trim() === "") {
+  static isValidImportString(rawInput) {
+    // The Deep Study part of a string (Nexus mod) is handled by DeepStudies, not here
+    const input = DeepStudies.splitString(rawInput).studies;
+    if (input.trim() === "" && rawInput.trim() === "") {
       return false;
     }
+    if (input.trim() === "") return true;
     let test = input.replaceAll(/ +/gu, "");
     TimeStudyTree.sets.forEach((_, x) => test = test.replaceAll(new RegExp(`${x},?`, "gu"), ""));
     return /^,?((\d{2,3}(-\d{2,3})?)\b,?)*(\|\d{1,2}!?)?$/iu.test(test);
@@ -113,7 +116,7 @@ export class TimeStudyTree {
   }
 
   static truncateInput(input) {
-    let internal = input.toLowerCase();
+    let internal = DeepStudies.splitString(input).studies.toLowerCase();
     // Convert every name into the ids it is a shorthand for
     this.sets.forEach((ids, name) => (internal = internal.replace(name, ids.join())));
     return internal
@@ -125,8 +128,10 @@ export class TimeStudyTree {
   }
 
   static formatStudyList(input) {
-    const internal = input.toLowerCase().replaceAll(" ", "");
-    return internal.replaceAll(",", ", ").replace("|", " | ");
+    const split = DeepStudies.splitString(input);
+    const internal = split.studies.toLowerCase().replaceAll(" ", "");
+    const formatted = internal.replaceAll(",", ", ").replace("|", " | ");
+    return split.deep.length === 0 ? formatted : `${formatted} ${DeepStudies.STRING_MARKER} ${split.deep.join(", ")}`;
   }
 
   // This reads off all the studies in the import string and splits them into invalid and valid study IDs. We hold on

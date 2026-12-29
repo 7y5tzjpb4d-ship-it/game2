@@ -60,6 +60,12 @@ export const TP = {
     isActive: () => PlayerProgress.realityUnlocked() && !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("reality"),
   },
+  deep: {
+    name: "Deep Studies",
+    multValue: () => DeepStudies.tpMultiplier,
+    isActive: () => DeepStudies.tpMultiplier > 1,
+    icon: MultiplierTabIcons.DEEP_STUDY,
+  },
   dilationGlyphSacrifice: {
     name: "Dilation Glyph Sacrifice",
     multValue: () => GlyphSacrifice.dilation.effectValue,

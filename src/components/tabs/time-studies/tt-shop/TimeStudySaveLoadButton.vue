@@ -51,7 +51,8 @@ export default {
     },
     save() {
       this.hideContextMenu();
-      this.preset.studies = GameCache.currentStudyTree.value.exportString;
+      this.preset.studies = DeepStudies.joinString(GameCache.currentStudyTree.value.exportString,
+        DeepStudies.currentIds);
       const presetName = this.name ? `Study preset "${this.name}"` : "Study preset";
       GameUI.notify.eternity(`${presetName} saved in slot ${this.saveslot}`);
     },
@@ -64,6 +65,7 @@ export default {
         combinedTree.attemptBuyArray(TimeStudyTree.currentStudies, false);
         combinedTree.attemptBuyArray(combinedTree.parseStudyImport(this.preset.studies), true);
         TimeStudyTree.commitToGameState(combinedTree.purchasedStudies, false, combinedTree.startEC);
+        DeepStudies.buyList(DeepStudies.splitString(this.preset.studies).deep);
 
         const presetName = this.name ? `Study preset "${this.name}"` : "Study preset";
         GameUI.notify.eternity(`${presetName} loaded from slot ${this.saveslot}`);
@@ -76,7 +78,11 @@ export default {
         player.respec = true;
         const newTree = new TimeStudyTree();
         newTree.attemptBuyArray(newTree.parseStudyImport(this.preset.studies));
-        animateAndEternity(() => TimeStudyTree.commitToGameState(newTree.purchasedStudies, false, newTree.startEC));
+        const deep = DeepStudies.splitString(this.preset.studies).deep;
+        animateAndEternity(() => {
+          TimeStudyTree.commitToGameState(newTree.purchasedStudies, false, newTree.startEC);
+          DeepStudies.buyList(deep);
+        });
       }
     },
     deletePreset() {

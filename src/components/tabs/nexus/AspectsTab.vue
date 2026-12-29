@@ -24,6 +24,9 @@ export default {
     aspectClasses: () => ASPECT_CLASSES,
     bonds: () => Bond.all,
     maxWeight: () => ASPECT_CONFIG.maxWeight,
+    costMult: () => ASPECT_CONFIG.costMult,
+    costMultPastSoftcap: () => ASPECT_CONFIG.costMultPastSoftcap,
+    costSoftcapLevel: () => ASPECT_CONFIG.costSoftcapLevel,
     // Line widths of the triangle follow each Bond's production
     lineWidths() {
       const max = this.rates.map(r => r.toNumber()).max();
@@ -237,7 +240,8 @@ export default {
       </button>
     </div>
     <div class="c-aspects__note">
-      Each level multiplies an upgrade's cost by {{ formatInt(3) }}.
+      Each level multiplies an upgrade's cost by {{ formatInt(costMult) }}
+      ({{ formatInt(costMultPastSoftcap) }} from level {{ formatInt(costSoftcapLevel) }} on).
       <span v-if="!autobuyerUnlocked">Achievement {{ formatInt(174) }} unlocks an autobuyer for each Bond.</span>
     </div>
     <button

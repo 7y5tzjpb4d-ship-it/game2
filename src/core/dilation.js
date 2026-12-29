@@ -60,6 +60,16 @@ const DIL_UPG_NAMES = [
   "dtGainPelle", "galaxyMultiplier", "tickspeedPower", "galaxyThresholdPelle", "flatDilationMult"
 ];
 
+// Past its 38th purchase the Tachyon Galaxy threshold upgrade uses its own cost series (Nexus mod)
+function rebuyableCostSeries(id, upgrade, upgAmount) {
+  if (id === 2 && upgAmount >= 38) {
+    return { seriesBase: DC.E80.times(100), seriesIncrement: DEEP_CONFIG.tgOverCapIncrement,
+      seriesBought: upgAmount - 38 };
+  }
+  return { seriesBase: upgrade.config.initialCost, seriesIncrement: upgrade.config.increment,
+    seriesBought: upgAmount };
+}
+
 export function buyDilationUpgrade(id, bulk = 1) {
   if (GameEnd.creditsEverClosed) return false;
   // Upgrades 1-3 are rebuyable, and can be automatically bought in bulk with a perk shop upgrade
@@ -73,14 +83,17 @@ export function buyDilationUpgrade(id, bulk = 1) {
     const upgAmount = player.dilation.rebuyables[id];
     if (Currency.dilatedTime.lt(upgrade.cost) || upgAmount >= upgrade.config.purchaseCap) return false;
 
+    const { seriesBase, seriesIncrement, seriesBought } = rebuyableCostSeries(id, upgrade, upgAmount);
     let buying = Decimal.affordGeometricSeries(Currency.dilatedTime.value,
-      upgrade.config.initialCost, upgrade.config.increment, upgAmount).toNumber();
+      seriesBase, seriesIncrement, seriesBought).toNumber();
     buying = Math.clampMax(buying, bulk);
     buying = Math.clampMax(buying, upgrade.config.purchaseCap - upgAmount);
-    const cost = Decimal.sumGeometricSeries(buying, upgrade.config.initialCost, upgrade.config.increment, upgAmount);
+    // The Tachyon Galaxy threshold upgrade resets only up to its 38th purchase (later ones come from the Nexus mod)
+    if (id === 2 && upgAmount < 38) buying = Math.clampMax(buying, 38 - upgAmount);
+    const cost = Decimal.sumGeometricSeries(buying, seriesBase, seriesIncrement, seriesBought);
     Currency.dilatedTime.subtract(cost);
     player.dilation.rebuyables[id] += buying;
-    if (id === 2) {
+    if (id === 2 && upgAmount < 38) {
       if (!Perk.bypassTGReset.isBought || Pelle.isDoomed) Currency.dilatedTime.reset();
       player.dilation.nextThreshold = DC.E3;
       player.dilation.baseTachyonGalaxies = 0;
@@ -104,10 +117,11 @@ export function buyDilationUpgrade(id, bulk = 1) {
   return true;
 }
 
-export function getTachyonGalaxyMult(thresholdUpgrade) {
+export function getTachyonGalaxyMult(thresholdUpgrade, baseFactor = DeepStudies.tgBaseFactor()) {
   // This specifically needs to be an undefined check because sometimes thresholdUpgrade is zero
   const upgrade = thresholdUpgrade === undefined ? DilationUpgrade.galaxyThreshold.effectValue : thresholdUpgrade;
-  const thresholdMult = 3.65 * upgrade + 0.35;
+  // The 0.35 part is lowered by purchases past the 38th in the Nexus mod
+  const thresholdMult = 3.65 * upgrade + 0.35 * baseFactor;
   const glyphEffect = getAdjustedGlyphEffect("dilationgalaxyThreshold");
   const glyphReduction = glyphEffect === 0 ? 1 : glyphEffect;
   const power = DilationUpgrade.galaxyThresholdPelle.canBeApplied
@@ -137,6 +151,7 @@ export function getDilationGainPerSecond() {
   dtRate = dtRate.times(getAdjustedGlyphEffect("dilationDT"));
   dtRate = dtRate.times(FluxDimensions.dtMultiplier);
   dtRate = dtRate.times(BondUpgrade.timeWell.effectValue);
+  dtRate = dtRate.times(DeepStudies.dtMultiplier);
   dtRate = dtRate.times(ShopPurchase.dilatedTimePurchases.currentMult);
   dtRate = dtRate.times(
     Math.clampMin(Decimal.log10(Replicanti.amount) * getAdjustedGlyphEffect("replicationdtgain"), 1));
@@ -156,7 +171,7 @@ export function tachyonGainMultiplier() {
     RealityUpgrade(4),
     RealityUpgrade(8),
     RealityUpgrade(15)
-  ).pow(pow);
+  ).times(DeepStudies.tpMultiplier).pow(pow);
 }
 
 export function rewardTP() {

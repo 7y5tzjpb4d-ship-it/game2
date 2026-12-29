@@ -178,6 +178,10 @@ export const MultiplierTabIcons = {
     symbol: `<i class="fas fa-link" />`,
     color: "var(--color-aspect)",
   },
+  DEEP_STUDY: {
+    symbol: `<i class="fas fa-layer-group" />`,
+    color: "var(--color-deep)",
+  },
   NEXUS_UPGRADE: {
     symbol: `<i class="fas fa-arrow-up" />`,
     color: "var(--color-reality)",

@@ -14,6 +14,10 @@ export default {
       canBuyFluxCore: false,
       aspectsUnlocked: false,
       canBuyAspectCore: false,
+      bondLevels: 0,
+      deepUnlocked: false,
+      canBuyDepthCore: false,
+      costDivisor: 1,
     };
   },
   computed: {
@@ -31,6 +35,14 @@ export default {
     aspectPointProgress() {
       return Math.clamp(this.points.toNumber() / this.aspectCoreCost.toNumber(), 0, 1);
     },
+    depthCoreCost: () => DeepStudies.coreCost,
+    depthBondRequirement: () => DeepStudies.bondLevelRequirement,
+    depthBondProgress() {
+      return Math.clamp(this.bondLevels / this.depthBondRequirement, 0, 1);
+    },
+    depthPointProgress() {
+      return Math.clamp(this.points.toNumber() / this.depthCoreCost.toNumber(), 0, 1);
+    },
   },
   methods: {
     update() {
@@ -40,12 +52,19 @@ export default {
       this.canBuyFluxCore = FluxDimensions.canBuyCore;
       this.aspectsUnlocked = Aspects.isUnlocked;
       this.canBuyAspectCore = Aspects.canBuyCore;
+      this.bondLevels = Aspects.totalUpgradeLevels;
+      this.deepUnlocked = DeepStudies.isUnlocked;
+      this.canBuyDepthCore = DeepStudies.canBuyCore;
+      this.costDivisor = DeepStudies.nexusUpgradeCostDivisor;
     },
     buyFluxCore() {
       FluxDimensions.buyCore();
     },
     buyAspectCore() {
       Aspects.buyCore();
+    },
+    buyDepthCore() {
+      DeepStudies.buyCore();
     }
   }
 };
@@ -64,6 +83,9 @@ export default {
     <div class="c-nexus-tab__info">
       Each purchase multiplies the cost by {{ formatInt(3) }},
       and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
+      <template v-if="costDivisor > 1">
+        All costs are divided by {{ formatInt(costDivisor) }} (Deep Study "Nexus Discount").
+      </template>
     </div>
     <div class="l-nexus-tab__grid">
       <NexusUpgradeButton
@@ -144,12 +166,59 @@ export default {
           </div>
         </button>
       </template>
-      <div
-        v-else
-        class="c-nexus-tab__info"
-      >
-        Aspects unlocked: they are in the Aspects tab of the Nexus tab.
-      </div>
+      <template v-else>
+        <div class="c-nexus-tab__info">
+          Aspects unlocked: they are in the Aspects tab of the Nexus tab.
+        </div>
+        <template v-if="!deepUnlocked">
+          <div class="c-nexus-tab__section c-core__title c-core--deep">
+            Deep Studies
+          </div>
+          <button
+            class="c-core c-core--deep"
+            :class="{ 'c-core--available': canBuyDepthCore }"
+            @click="buyDepthCore"
+          >
+            <div class="c-core__name">
+              Depth Core
+            </div>
+            <div>Unlock <b>Deep Studies</b></div>
+            <div class="c-core__desc">
+              New studies under the Time Study tree, bought with Time Theorems. How many you can hold is set by
+              Depth, bought with Nexus Points. Also lifts the purchase caps of Infinity Dimensions, the Infinity Point
+              multiplier and the Tachyon Galaxy threshold upgrade, at a steeper cost.
+            </div>
+            <div class="c-core__req">
+              Requires {{ formatInt(depthBondRequirement) }} Bond Upgrade levels in total
+            </div>
+            <div class="c-core__bar">
+              <div
+                class="c-core__bar-fill"
+                :style="{ width: `${depthBondProgress * 100}%` }"
+              />
+            </div>
+            <div>{{ formatInt(bondLevels) }} / {{ formatInt(depthBondRequirement) }} levels</div>
+            <div class="c-core__req">
+              Cost: {{ format(depthCoreCost, 2) }} Nexus Points
+            </div>
+            <div class="c-core__bar">
+              <div
+                class="c-core__bar-fill"
+                :style="{ width: `${depthPointProgress * 100}%` }"
+              />
+            </div>
+            <div>
+              {{ formatPercents(depthPointProgress, 2) }} ({{ format(points, 2) }} / {{ format(depthCoreCost, 2) }})
+            </div>
+          </button>
+        </template>
+        <div
+          v-else
+          class="c-nexus-tab__info"
+        >
+          Deep Studies unlocked: they are at the bottom of the Time Studies tree.
+        </div>
+      </template>
     </template>
   </div>
 </template>
@@ -186,6 +255,10 @@ export default {
 
 .c-core--aspect {
   --core-color: var(--color-aspect);
+}
+
+.c-core--deep {
+  --core-color: var(--color-deep);
 }
 
 .c-core--available {

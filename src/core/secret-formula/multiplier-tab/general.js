@@ -15,7 +15,6 @@ export const general = {
         ? Achievement(131).effects.infinitiesGain.effectOrDefault(1) : 1;
       // Only its Dilated Time effect is listed per resource (TP is in its own tab, buy10 isn't tracked)
       if (ach === 141) return Achievement(141).canBeApplied ? Achievement(141).effects.dtGain.effectOrDefault(1) : 1;
-      if (ach === 183) return 1;
       if (!dim) return Achievement(ach).canBeApplied ? Achievement(ach).effectOrDefault(1) : 1;
 
       if (dim?.length === 2) {
@@ -34,8 +33,6 @@ export const general = {
       return (MultiplierTabHelper.achievementDimCheck(ach, dim) && Achievement(ach).canBeApplied)
         ? Achievement(ach).effectOrDefault(1) : 1;
     },
-    // 183 is the only time a power effect is in an Achievement, so we special-case it here and return a x1 multiplier
-    powValue: ach => (ach === 183 ? Achievement(183).effectOrDefault(1) : 1),
     isActive: ach => Achievement(ach).canBeApplied,
     icon: ach => {
       const base = MultiplierTabIcons.ACHIEVEMENT;

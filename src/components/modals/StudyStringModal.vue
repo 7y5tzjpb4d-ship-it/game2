@@ -130,13 +130,17 @@ export default {
       return TimeStudyTree.truncateInput(this.input);
     },
     hasInput() {
-      return this.truncatedInput !== "";
+      return this.input.trim() !== "";
+    },
+    // Deep Study ids in the string (Nexus mod), shown in their own line
+    deepStudies() {
+      return DeepStudies.splitString(this.input).deep;
     },
     inputIsValid() {
       return this.inputIsValidTree || this.inputIsSecret;
     },
     inputIsValidTree() {
-      return TimeStudyTree.isValidImportString(this.truncatedInput);
+      return TimeStudyTree.isValidImportString(this.input);
     },
     inputIsSecret() {
       // The button to open the modal and the actual modal itself display two different strings;
@@ -177,7 +181,11 @@ export default {
         if (this.respecAndLoad && Player.canEternity) {
           player.respec = true;
           const tree = new TimeStudyTree(this.truncatedInput);
-          animateAndEternity(() => TimeStudyTree.commitToGameState(tree.purchasedStudies, false, tree.startEC));
+          const deep = DeepStudies.splitString(this.input).deep;
+          animateAndEternity(() => {
+            TimeStudyTree.commitToGameState(tree.purchasedStudies, false, tree.startEC);
+            DeepStudies.buyList(deep);
+          });
           return;
         }
         this.importTree();
@@ -196,6 +204,7 @@ export default {
       // We need to use a combined tree for committing to the game state, or else it won't buy studies in the imported
       // tree are only reachable if the current tree is already bought
       TimeStudyTree.commitToGameState(this.combinedTreeObject.purchasedStudies, false, this.combinedTree.startEC);
+      DeepStudies.buyList(DeepStudies.splitString(this.input).deep);
     },
     savePreset() {
       if (this.inputIsValid) {
@@ -259,6 +268,12 @@ export default {
             :tree="importedTree"
             :into-empty="true"
           />
+          <div
+            v-if="deepStudies.length"
+            class="l-modal-import-tree__tree-info-line"
+          >
+            Deep Studies: {{ deepStudies.join(", ") }}
+          </div>
           <StudyTreeInfo
             v-if="deleting && importedTree.hasInfo"
             header-text="Study Preset contains:"

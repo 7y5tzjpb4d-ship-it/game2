@@ -23,6 +23,7 @@ export default {
       nextDimCapIncrease: 0,
       tesseractCost: new Decimal(0),
       totalDimCap: 0,
+      capsLifted: false,
       canBuyTesseract: false,
       enslavedCompleted: false,
       boughtTesseracts: 0,
@@ -59,6 +60,7 @@ export default {
       this.nextDimCapIncrease = Tesseracts.nextTesseractIncrease;
       this.tesseractCost.copyFrom(Tesseracts.nextCost);
       this.totalDimCap = InfinityDimensions.totalDimCap;
+      this.capsLifted = DeepStudies.idCapLifted;
       this.canBuyTesseract = Tesseracts.canBuyTesseract;
       this.enslavedCompleted = Enslaved.isCompleted;
       this.boughtTesseracts = Tesseracts.bought;
@@ -137,6 +139,10 @@ export default {
     </div>
     <div v-if="isEnslavedRunning">
       All Infinity Dimensions are limited to a single purchase.
+    </div>
+    <div v-else-if="capsLifted">
+      Past {{ format(totalDimCap, 2) }} purchases, the cost of an Infinity Dimension increases by its cost multiplier
+      squared each purchase (Depth Core).
     </div>
     <div v-else>
       All Infinity Dimensions except for the 8th are limited to a maximum of {{ format(totalDimCap, 2) }}

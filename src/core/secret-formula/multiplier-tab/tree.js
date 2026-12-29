@@ -85,11 +85,11 @@ export const multiplierTabTree = {
     getProps("DT")
   ],
   FD_total: [
-    ["FD_purchase", "FD_boost", "FD_bonds"],
+    ["FD_purchase", "FD_boost", "FD_bonds", "FD_deep"],
     append8("FD_total")
   ],
   NP_total: [
-    ["NP_base", "NP_flux"]
+    ["NP_base", "NP_flux", "NP_deep"]
   ],
   tickspeed_total: [
     ["tickspeed_base", "tickspeed_upgrades", "tickspeed_galaxies", "tickspeed_pelleTickspeedPow"]
@@ -129,7 +129,7 @@ const singleRes = ["IP", "EP", "DT", "infinities", "replicanti"];
 const targetedEffects = {
   achievement: {
     checkFn: MultiplierTabHelper.achievementDimCheck,
-    AD: [23, 28, 31, 34, 43, 48, 56, 64, 65, 68, 71, 72, 73, 74, 76, 84, 91, 92, 183],
+    AD: [23, 28, 31, 34, 43, 48, 56, 64, 65, 68, 71, 72, 73, 74, 76, 84, 91, 92],
     TD: [105, 128],
     IP: [85, 93, 116, 125],
     DT: [132, 137, 141],
@@ -158,7 +158,9 @@ const targetedEffects = {
 
 // Flux Dimensions broken down by tier
 for (let dim = 1; dim <= 8; dim++) {
-  multiplierTabTree[`FD_total_${dim}`] = [[`FD_purchase_${dim}`, `FD_boost_${dim}`, `FD_bonds_${dim}`]];
+  multiplierTabTree[`FD_total_${dim}`] = [
+    [`FD_purchase_${dim}`, `FD_boost_${dim}`, `FD_bonds_${dim}`, `FD_deep_${dim}`]
+  ];
 }
 
 // Highest actively-producing dimensions need a special case

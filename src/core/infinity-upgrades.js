@@ -132,13 +132,27 @@ export function disChargeAll() {
 // which point it follows a steeper one (step *1e10) up to e6M before finally hardcapping. At the hardcap, there's
 // an extra bump that increases the multipler itself from e993k to e1M. All these numbers are specified in
 // GameDatabase.infinity.upgrades.ipMult
+// In the Nexus mod the Depth Core lifts the hardcap: past it, every purchase multiplies the cost by the square
+// (DEEP_CONFIG.overCapCostPow) of the step before it.
 class InfinityIPMultUpgrade extends GameMechanicState {
   get cost() {
+    if (this.purchaseCount >= this.purchasesAtCap) {
+      return this.config.costCap.times(Decimal.pow(this.costIncrease, this.purchaseCount - this.purchasesAtCap));
+    }
     if (this.purchaseCount >= this.purchasesAtIncrease) {
       return this.config.costIncreaseThreshold
         .times(Decimal.pow(this.costIncrease, this.purchaseCount - this.purchasesAtIncrease));
     }
     return Decimal.pow(this.costIncrease, this.purchaseCount + 1);
+  }
+
+  // Purchases after which the cost reaches the original hardcap
+  get purchasesAtCap() {
+    return this.purchasesAtIncrease + (this.config.costCap.log10() - this.config.costIncreaseThreshold.log10()) / 10;
+  }
+
+  get isPastCap() {
+    return DeepStudies.ipMultCapLifted && this.purchaseCount >= this.purchasesAtCap;
   }
 
   get purchaseCount() {
@@ -154,10 +168,12 @@ class InfinityIPMultUpgrade extends GameMechanicState {
   }
 
   get costIncrease() {
+    if (this.isPastCap) return Math.pow(1e10, DEEP_CONFIG.overCapCostPow);
     return this.hasIncreasedCost ? 1e10 : 10;
   }
 
   get isCapped() {
+    if (DeepStudies.ipMultCapLifted) return false;
     return this.cost.gte(this.config.costCap);
   }
 
@@ -197,9 +213,17 @@ class InfinityIPMultUpgrade extends GameMechanicState {
     // Do not replace it with `if else` - it's specifically designed to process two sides of threshold separately
     // (for example, we have 1e4000000 IP and no mult - first it will go to (but not including) 1e3000000 and then
     // it will go in this part)
-    if (this.hasIncreasedCost) {
+    if (this.hasIncreasedCost && !this.isPastCap) {
       const availableIP = Currency.infinityPoints.value.clampMax(this.config.costCap);
-      const purchases = Decimal.affordGeometricSeries(availableIP, this.cost, this.costIncrease, 0).toNumber();
+      const purchases = Math.min(
+        Decimal.affordGeometricSeries(availableIP, this.cost, this.costIncrease, 0).toNumber(),
+        DeepStudies.ipMultCapLifted ? this.purchasesAtCap - this.purchaseCount : Number.MAX_VALUE);
+      if (purchases <= 0) return;
+      this.purchase(purchases);
+    }
+    if (this.isPastCap) {
+      const purchases = Decimal.affordGeometricSeries(Currency.infinityPoints.value, this.cost, this.costIncrease, 0)
+        .toNumber();
       if (purchases <= 0) return;
       this.purchase(purchases);
     }

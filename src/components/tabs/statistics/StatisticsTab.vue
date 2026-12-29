@@ -69,6 +69,14 @@ export default {
         rates: [new Decimal(0), new Decimal(0), new Decimal(0)],
         upgradeLevels: 0,
       },
+      deep: {
+        isUnlocked: false,
+        studies: 0,
+        usedDepth: 0,
+        maxDepth: 0,
+        spentTT: new Decimal(0),
+        pathsTried: 0,
+      },
       matterScale: [],
       lastMatterTime: 0,
       paperclips: 0,
@@ -185,6 +193,15 @@ export default {
             aspects.rates[i].copyFrom(Bond(i).productionPerSecond.times(getGameSpeedupForDisplay()));
           }
           aspects.upgradeLevels = Aspects.totalUpgradeLevels;
+        }
+        const deep = this.deep;
+        deep.isUnlocked = DeepStudies.isUnlocked;
+        if (deep.isUnlocked) {
+          deep.studies = DeepStudies.boughtStudies.length;
+          deep.usedDepth = DeepStudies.usedDepth;
+          deep.maxDepth = DeepStudies.maxDepth;
+          deep.spentTT.copyFrom(player.nexus.deep.spentTT);
+          deep.pathsTried = player.nexus.deep.pathsTried.length;
         }
         // Like Reality, real time is also shown once the Nexus is unlocked
         infinity.thisReal.setFrom(records.thisInfinity.realTime);
@@ -422,6 +439,21 @@ export default {
       <div>You have bought {{ quantifyInt("Bond Upgrade level", aspects.upgradeLevels) }}.</div>
       <br>
     </div>
+    <div
+      v-if="nexus.isUnlocked && deep.isUnlocked"
+      class="c-stats-tab-subheader c-stats-tab-general"
+    >
+      <div class="c-stats-tab-title c-stats-tab-deep">
+        Deep Studies
+      </div>
+      <div>
+        You hold {{ quantifyInt("Deep Study", deep.studies) }}, using {{ formatInt(deep.usedDepth) }}
+        of {{ formatInt(deep.maxDepth) }} Depth.
+      </div>
+      <div>You have spent {{ format(deep.spentTT, 2) }} Time Theorems on Deep Studies.</div>
+      <div>You have tried {{ formatInt(deep.pathsTried) }} of {{ formatInt(3) }} third-row paths.</div>
+      <br>
+    </div>
   </div>
 </template>
 
@@ -453,6 +485,10 @@ export default {
 
 .c-stats-tab-aspects {
   color: var(--color-aspect);
+}
+
+.c-stats-tab-deep {
+  color: var(--color-deep);
 }
 
 .c-stats-tab-reality {

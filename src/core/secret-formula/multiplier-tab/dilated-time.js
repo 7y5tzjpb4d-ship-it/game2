@@ -54,6 +54,12 @@ export const DT = {
     isActive: () => FluxDimensions.isUnlocked && getDilationGainPerSecond().neq(0),
     icon: MultiplierTabIcons.FLUX,
   },
+  deep: {
+    name: "Deep Study - Tachyon Path",
+    multValue: () => DeepStudies.dtMultiplier,
+    isActive: () => DeepStudies.dtMultiplier > 1 && getDilationGainPerSecond().neq(0),
+    icon: MultiplierTabIcons.DEEP_STUDY,
+  },
   bonds: {
     name: "Bond Upgrade - Time Well",
     multValue: () => BondUpgrade.timeWell.effectValue,

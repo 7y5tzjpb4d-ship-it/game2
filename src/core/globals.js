@@ -77,6 +77,7 @@ export * from "./reality";
 export * from "./nexus";
 export * from "./flux";
 export * from "./aspects";
+export * from "./deep-studies";
 export * from "./replicanti";
 export * from "./time-theorems";
 export * from "./reality-upgrades";

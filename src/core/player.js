@@ -458,6 +458,19 @@ window.player = {
       upgrades: Array.repeat(0, 9),
       auto: [false, false, false],
     },
+    // Deep Studies (kept on Nexus)
+    deep: {
+      unlocked: false,
+      // Ids of the held Deep Studies
+      studies: [],
+      // Time Theorems spent on the held studies, refunded by a respec
+      spentTT: DC.D0,
+      depthBought: 0,
+      // Refund all Deep Studies on the next Nexus
+      respec: false,
+      // Third-row studies ever held (achievement 185)
+      pathsTried: [],
+    },
   },
   reality: {
     realityMachines: DC.D0,

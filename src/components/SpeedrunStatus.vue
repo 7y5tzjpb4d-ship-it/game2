@@ -61,7 +61,8 @@ export default {
       this.startDate = speedrun.startDate;
       this.saveName = speedrun.name;
       this.isCollapsed = speedrun.hideInfo;
-      this.isComplete = Achievement(188).isUnlocked;
+      // The original game's completion (Achievement 188) is a Deep Studies achievement in the Nexus mod
+      this.isComplete = false;
 
       this.timePlayedStr = Time.realTimePlayed.toStringShort();
       this.offlineProgress = player.options.offlineProgress;

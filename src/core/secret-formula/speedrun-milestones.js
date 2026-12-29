@@ -196,7 +196,8 @@ export const speedrunMilestones = [
     key: "completeFullGame",
     name: "Game Completed!",
     description: "Complete the entire game",
-    checkRequirement: () => Achievement(188).isUnlocked,
+    // The original game's completion (Achievement 188) is a Deep Studies achievement in the Nexus mod
+    checkRequirement: () => false,
     checkEvent: GAME_EVENT.ACHIEVEMENT_UNLOCKED,
   },
 ];

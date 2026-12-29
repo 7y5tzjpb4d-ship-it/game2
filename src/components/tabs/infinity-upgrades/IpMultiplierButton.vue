@@ -14,7 +14,8 @@ export default {
     return {
       isAutobuyerActive: false,
       isAutoUnlocked: false,
-      isCapped: false
+      isCapped: false,
+      isPastCap: false,
     };
   },
   computed: {
@@ -32,6 +33,7 @@ export default {
       this.isAutoUnlocked = Autobuyer.ipMult.isUnlocked;
       this.isAutobuyerActive = Autobuyer.ipMult.isActive;
       this.isCapped = this.upgrade.isCapped;
+      this.isPastCap = this.upgrade.isPastCap;
     },
     buyMaxIPMult() {
       InfinityUpgrade.ipMult.buyMax();
@@ -49,6 +51,10 @@ export default {
       <template v-if="isCapped">
         <br>
         <span>(Capped at {{ quantify("Infinity Point", upgrade.config.costCap) }})</span>
+      </template>
+      <template v-else-if="isPastCap">
+        <br>
+        <span>(Past the old cap: cost ×{{ format(1e20) }} per purchase)</span>
       </template>
     </InfinityUpgradeButton>
     <PrimaryButton

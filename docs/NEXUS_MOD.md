@@ -179,6 +179,8 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 | `src/components/tabs/flux-dimensions/` | Flux Dimensions タブの画面 |
 | `src/core/aspects.js` | 第2章 Aspects と Bonds（調整値 `ASPECT_CONFIG`） |
 | `src/components/tabs/nexus/AspectsTab.vue` | Aspects 画面 |
+| `src/core/deep-studies.js` | 第3章 Deep Studies（調整値 `DEEP_CONFIG`、EP の自動獲得、購入上限の緩和の切り替え） |
+| `src/components/tabs/time-studies/DeepStudiesSection.vue`・`DeepStudyButton.vue` | Time Studies のツリーの下の Deep Studies 欄 |
 | `src/core/secret-formula/multiplier-tab/` | 倍率内訳の Nexus 項目 |
 | `src/core/glyphs/glyph-effects.js` | Nexus Upgrade をグリフ効果として足し込む箇所 |
 
@@ -269,7 +271,7 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 - **Aspect Energy**: Nexus のたびに、獲得 NP と同量の Energy が Matter／Time／Space に重みの比率で入る。NP は減らない。Energy は使っても減らず、Nexus でもリセットされない。
 - **重み**: 各 0〜10（初期 1:1:1）。割合 = 重み ÷ 合計。変更は次の Nexus から。プリセット 3 つ（保存・呼び出し）。
 - **Bond**: Momentum（Matter+Time）、Continuum（Time+Space）、Gravity（Space+Matter）。毎秒 (Energy₁ × Energy₂)^0.25 ÷ 3e8 の通貨を生む（ゲームスピードの影響あり、オフライン中も増える）。
-- **Bond アップグレード**（9 種、上限なし、コスト = 基本 × 3^Lv）
+- **Bond アップグレード**（9 種、上限なし、コスト = 基本 × 3^Lv。第3章の調整で Lv25 から先は 1 Lv ごとに ×10）
 
 | Bond | 名前 | 1 Lv ごとの効果 | 基本コスト |
 |---|---|---|---|
@@ -338,14 +340,109 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 - オフライン 1 時間（1000 tick）: Bond 通貨は理論値どおり増える。
 - 最初に公開した版（fd074c1）は生産 ÷3e7 だった。その版で Core を買ったセーブは、今の版では Bond 通貨の増え方が 10 分の 1 になる（買ったレベルはそのまま）。
 
-## 10. 今後の予定・メモ
+## 10. 第3章: Deep Studies
 
-- 第3章（Deep Studies）は仕様案のみで未実装: `docs/design/deep-studies/design.pdf`（数値は仮。実装時にシミュレーションで調整し、設計書を実装後の版に更新する）。第4章以降（実績 19 行目以降を含む）は未着手。
+詳細設計書: `docs/design/deep-studies/design.pdf`
+
+### 解禁
+- **Bond アップグレード合計 100 Lv 以上**のとき、NU 画面の下の「Depth Core」を **5e21 NP** で購入（NP は消費）。Time Studies のツリーの一番下に「Deep Studies」が出る。
+
+### 仕組み
+- **Deep Studies**: TT で買う 10 個のスタディ。Time Studies のツリーの続き（Nexus スタディの下）に 4 段で並ぶ。
+  - 1 段目（1e40 TT・Depth 1）と 2 段目（1e42 TT・Depth 1）。2 段目は同じ列の 1 段目が要る。
+  - 3 段目（1e45 TT・Depth 2）は同じ列の 2 段目が要り、3 つのうち 1 つしか持てない。
+  - Abyss（1e50 TT・Depth 3）は 3 段目のどれかが要る。
+- **Depth**: 同時に持てるスタディの枠。最初は 3、実績 182 で +1。NP で 7 回まで買える（最大 11 で、全部のスタディを持てる）。振り直しても戻らない。
+
+| 何回目 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Depth | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| 費用（NP） | 2e21 | 2e23 | 2e26 | 2e30 | 2e33 | 1e35 | 1e36 |
+
+- **振り直し**: 「Respec Deep Studies on next Nexus」を ON にすると、次の Nexus で全部外れて、使った TT が全額戻る。Depth はそのまま。
+- **プリセット**: Time Studies のプリセット（6 枠）に Deep Studies も一緒に保存される。文字列では `11,21|0 deep:M1,T1` のように `deep:` の後ろに書く（読み込み・書き出し・編集画面も対応）。
+
+| ID | 名前 | 効果 |
+|---|---|---|
+| M1 | Matter Depth | 獲得 NP ×(log10 TT)^0.5 |
+| T1 | Time Depth | 獲得 TP ×3 |
+| S1 | Space Depth | Bond の生産 ×3 |
+| M2 | Nexus Discount | NU のコスト ÷10 |
+| T2 | Dilated Flux | FD の倍率 ×DT^0.1 |
+| S2 | Resonant Energy | Nexus で得る Energy ×3 |
+| M3 | Nexus Path | 獲得 NP ×5 |
+| T3 | Tachyon Path | 獲得 TP ×10、獲得 DT ×100 |
+| S3 | Aspect Path | Bond の生産 ×300 |
+| Abyss | Abyss | Bond アップグレードのコスト ÷1000 |
+
+- 効果は倍率内訳に「Deep Study」として出る（NP・TP・DT・FD）。統計画面に Deep Studies 欄（Depth・持っているスタディ）。
+
+### EP の自動獲得（実績 184 の報酬）
+- 毎秒、今 Eternity したときに得られる EP の 1% を得る（TS181 の EP 版）。ゲームスピードが掛かり、オフライン中・Dilation 中・EC 中も動く。Eternity タブと上部の EP 表示に「(+x EP/s)」を出す。
+- 自動獲得した EP は「今の Nexus での最大 EP」（`records.thisReality.maxEP`）を上げない。上げると、自動 Eternity の「前回の 1e1000 倍」（X_HIGHEST）の基準が毎秒上がって、自動 Eternity が二度と動かなくなるため。
+
+### 購入上限の緩和（Depth Core の購入で解禁）
+- **IP ×2**: e6,000,000 の上限の先も買える。上限の先は 1 回ごとに費用 ×1e20（本家の ×1e10 の 2 乗）。
+- **DU「Tachyon Galaxy の閾値を下げる」**: 39 回目から先も買える。閾値の残りの 0.35 の部分が 1 回ごとに ×0.99、下限 0.25（72 回目で届く）。費用は 39 回目 1e82 から 1 回ごとに ×1e5。39 回目から先は DT と Tachyon Galaxy をリセットしない。
+- **ID の購入上限**: 第4章以降に回した（コードは入っていて、`DEEP_CONFIG.liftIDCap` を true にすると有効）。シミュレーションで、これだけで 20 分以内に暴走したため。
+
+### 第2章の Bond アップグレードへの変更
+- **Lv25 から先は、1 Lv ごとのコストの伸びが ×3 → ×10**（`ASPECT_CONFIG.costSoftcapLevel`・`costMultPastSoftcap`）。Aspects 画面の注記にも出る。
+- 理由: Bond アップグレードは、効果が掛かる数（AD の倍率、EP、Flux など）が大きくなるほど 1 Lv の価値が上がる。そのため Lv が増えると NP → Energy → Bond → NP の跳ね返りが強くなり、Lv27 ほどで Lv が一気に増えると（Abyss の購入）、1 回の Nexus の NP が 1 時間に約 10 倍ずつ伸び続ける暴走になった（緩和前は 12 時間に約 10 倍）。
+- 第2章の範囲（合計 100 Lv、1 つ平均 11 Lv）には影響しない。
+
+### 実績（18 行目を置き換え）
+
+| ID | 名前 | 条件 | 報酬 |
+|---|---|---|---|
+| 181 | Deeper and deeper | Depth Core を買う | |
+| 182 | Three-dimensional thinking | Deep Studies を 3 つ同時に持つ | Depth +1 |
+| 183 | Second layer | 2 段目を 3 つとも持つ | |
+| 184 | Eight fathoms | Depth 8 | EP の自動獲得 |
+| 185 | Pathfinder | 3 段目の 3 つを、それぞれ一度は持ったことがある | |
+| 186 | Into the Abyss | Abyss を買う | |
+| 187 | Theorem hoarder | TT 1e50 | |
+| 188 | Overflowing Nexus | NP 1e25 | |
+
+- 元の 18 行目（Pelle 用）の報酬を参照していたコードは外した。19 行目以降は引き続き非表示。
+
+### 調整（仕様案からの変更）
+- 仕様案の値では約 20 分で全部のスタディが揃い、1 時間ほどで NP が e999 になった（暴走）。Depth の費用を表にして急にし、3・4 段目の TT を 1e45・1e50 にした。
+- ID の購入上限の緩和は、それだけで 20 分ほどで暴走したので第4章以降に回した。Tachyon Galaxy の閾値は ×0.98・費用 ×100 では加速が大きく、×0.99・費用 ×1e5 にした。
+- Abyss は仕様案の「1 Lv ごとの伸び ×3 → ×2.5」だと、買った後に 1 回の Nexus の NP が 1 時間に約 10 倍ずつ伸びる暴走になった。÷1000 にしても同じだったので、Bond アップグレードの Lv25 から先のコストの伸びを ×10 にした（上の節）。これで Abyss の後も 6〜7 時間に約 10 倍に落ち着く。
+- 3 本の道の差を詰めるため、M3 を NP ×3 → ×5、S3 を Bond ×10 → ×300 にした（Lv25 から先は生産 ×x が log10(x) Lv 分にしかならないため大きい値）。
+
+### 進行の目安（ユーザーの遊び方の再現、採用値、Depth Core の購入から）
+
+| Core 購入から | 出来事 |
+|---|---|
+| 0 分 | 実績 181・182（M1・T1・S1・T2 をすぐ買える） |
+| 42 分 | Depth 5（M2） |
+| 4.9 時間 | Depth 6（S2）、実績 183 |
+| 14.3 時間 | 実績 188（NP 1e25） |
+| 17.9 時間 | 実績 187（TT 1e50） |
+| 23.0 時間 | Depth 7 |
+| 95.4 時間（4.0 日） | Depth 8、3 段目、実績 184（EP の自動獲得） |
+
+| 道 | Depth 9 | Depth 10 | Depth 11・Abyss |
+|---|---|---|---|
+| T | 5.2 日 | 6.4 日 | 7.2 日 |
+| M | 5.0 日 | 6.1 日 | 6.8 日 |
+| S | 4.9 日 | 6.2 日 | 7.1 日 |
+
+- T の道の 7 日目: NP 2.9e34、NU 42〜43、Bond アップグレード合計 237、DU「TG の閾値」53 回、Tachyon Galaxy 2,097、Flux Boost 29。
+- 常に Dilation に入ったままだと、Eternity も Nexus も起きずに進まない（暴走はしない）。
+- 動作確認: 各効果の倍率、ツリーの決まり、Depth の最大、振り直し、プリセット、文字列の読み込み、セーブの読み直し、オフライン 1 時間、EP の自動獲得（ゲームスピード込みで毎秒 1%、自動 Eternity が止まらない）、IP ×2 と DU の上限の先、Bond アップグレードのコスト（Lv25 から ×10）、iPhone の画面。
+
+## 11. 今後の予定・メモ
+
+- 第4章以降（実績 19 行目以降を含む）は未着手。
 - 第4章以降でやりたいこと（ユーザーの要望、2026-12-28）: Time Studies の「どれか 1 つしか選べない」分岐を、段階的に全部買えるようにする。
   - 最初は Active / Passive / Idle の分岐（121〜123 とその下の 131〜143）を全部買えるようにする。
   - 次に 200 番台（221〜234 の左右の組）も全部買えるようにする。
   - Antimatter / Infinity / Time の分岐（71〜73）は対象外。Nexus Milestone「keepDilationUpgrades」で買い切りの DU が全部購入済みになり、その中の DU「timeStudySplit」で 3 つとも買えるため（ユーザー指摘）。
   - どの章のどこで解禁するか、順番の入れ替えは、その章の仕様を作るときに決める。
   - 本家にも同じ仕組みがある（V の Space Theorem で分岐の制限を超えて買える `requiresST`）。これを Space Theorem なしの形で使う想定。
-- 第3章で入れる購入上限の緩和のうち、ID の購入上限は、第3章で要らなければ第4章以降に回す（`docs/design/deep-studies/design.pdf` の 5 章）。
+- ID の購入上限の緩和は第4章以降に回した（第3章のシミュレーションで、これだけで Core 購入から約 20 分で暴走したため）。コードは入っていて、`DEEP_CONFIG.liftIDCap` を true にすると有効になる。第4章で入れるなら、上限の先の費用をもっと重くするか、解禁を後ろにする。
+- 第4章の調整では、Bond アップグレードの Lv が増えたときの跳ね返り（第3章の節の「第2章の Bond アップグレードへの変更」）に気をつける。第3章の終わり（Abyss の後）で 1 つ平均 Lv30 ほど。
 - 2周目の序盤短縮（開始 IP、TS 保持の前倒しなど）は案のみで保留中。

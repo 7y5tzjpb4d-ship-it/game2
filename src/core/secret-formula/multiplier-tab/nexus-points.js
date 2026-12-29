@@ -32,4 +32,10 @@ export const NP = {
     isActive: () => Nexus.isAvailable && FluxDimensions.isUnlocked,
     icon: MultiplierTabIcons.FLUX,
   },
+  deep: {
+    name: "Deep Studies",
+    multValue: () => DeepStudies.npMultiplier,
+    isActive: () => Nexus.isAvailable && DeepStudies.npMultiplier.gt(1),
+    icon: MultiplierTabIcons.DEEP_STUDY,
+  },
 };

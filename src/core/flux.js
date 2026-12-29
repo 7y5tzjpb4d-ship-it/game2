@@ -69,7 +69,7 @@ class FluxDimensionState {
 
   get multiplier() {
     return Decimal.pow(FLUX_CONFIG.multPerPurchase, this.bought).times(FluxDimensions.boostMultiplier)
-      .times(BondUpgrade.heavyFlux.effectValue);
+      .times(BondUpgrade.heavyFlux.effectValue).times(DeepStudies.fluxDimensionMultiplier);
   }
 
   get productionPerSecond() {

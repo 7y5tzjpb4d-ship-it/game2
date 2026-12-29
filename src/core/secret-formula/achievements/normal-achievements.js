@@ -1266,70 +1266,63 @@ export const normalAchievements = [
   },
   {
     id: 181,
-    displayId: 666,
-    name: "Antimatter Dimensions Eternal",
-    description: "Doom your Reality.",
-    checkRequirement: () => Pelle.isDoomed,
-    checkEvent: GAME_EVENT.REALITY_RESET_AFTER,
+    name: "Deeper and deeper",
+    description: "Buy the Depth Core.",
+    checkRequirement: () => DeepStudies.isUnlocked,
+    checkEvent: [GAME_EVENT.DEPTH_CORE_BOUGHT, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 182,
-    name: "One more time",
-    description: "Permanently gain back all Antimatter Dimension autobuyers.",
-    checkRequirement: () => PelleUpgrade.antimatterDimAutobuyers1.canBeApplied &&
-      PelleUpgrade.antimatterDimAutobuyers2.canBeApplied,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER
+    name: "Three-dimensional thinking",
+    get description() { return `Hold ${formatInt(3)} Deep Studies at once.`; },
+    checkRequirement: () => DeepStudies.boughtStudies.length >= 3,
+    checkEvent: [GAME_EVENT.DEEP_STUDY_BOUGHT, GAME_EVENT.GAME_TICK_AFTER],
+    get reward() { return `Depth +${formatInt(1)}.`; },
   },
   {
     id: 183,
-    name: "Déjà vOoM",
-    description: "Complete Infinity Challenge 5 while Doomed.",
-    checkRequirement: () => Pelle.isDoomed && InfinityChallenge(5).isCompleted,
-    checkEvent: GAME_EVENT.INFINITY_CHALLENGE_COMPLETED,
-    // Weirdly specific reward? Yes, its V's ST bonus because we forgot to disable it
-    // when balancing Pelle and only realised too late.
-    get reward() { return `All Antimatter Dimensions are raised to ${formatPow(1.0812403840463596, 0, 3)}`; },
-    effect: 1.0812403840463596
+    name: "Second layer",
+    description: "Hold all three Deep Studies of the second row.",
+    checkRequirement: () => ["M2", "T2", "S2"].every(id => DeepStudy(id).isBought),
+    checkEvent: [GAME_EVENT.DEEP_STUDY_BOUGHT, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 184,
-    name: "You're out!",
-    description: "Encounter the third Pelle Strike.",
-    checkRequirement: () => PelleStrikes.eternity.hasStrike,
-    checkEvent: GAME_EVENT.PELLE_STRIKE_UNLOCKED
+    name: "Eight fathoms",
+    get description() { return `Have ${formatInt(8)} Depth.`; },
+    checkRequirement: () => DeepStudies.isUnlocked && DeepStudies.maxDepth >= 8,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    get reward() {
+      return `Gain ${formatPercents(DEEP_CONFIG.passiveEPPercent)} of the Eternity Points you would gain on Eternity
+        every second.`;
+    },
   },
   {
     id: 185,
-    name: "Four score and seven years ago",
-    description: "Encounter the fourth Pelle Strike.",
-    checkRequirement: () => PelleStrikes.ECs.hasStrike,
-    checkEvent: GAME_EVENT.PELLE_STRIKE_UNLOCKED
+    name: "Pathfinder",
+    description: "Have held each Deep Study of the third row at least once.",
+    checkRequirement: () => ["M3", "T3", "S3"].every(id => player.nexus.deep.pathsTried.includes(id)),
+    checkEvent: [GAME_EVENT.DEEP_STUDY_BOUGHT, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 186,
-    displayId: 181,
-    name: "An unhealthy obsession",
-    description: `Purchase Time Study 181 while Doomed.`,
+    name: "Into the Abyss",
+    description: "Buy the Abyss.",
+    checkRequirement: () => DeepStudy.Abyss.isBought,
+    checkEvent: [GAME_EVENT.DEEP_STUDY_BOUGHT, GAME_EVENT.GAME_TICK_AFTER],
   },
   {
     id: 187,
-    name: "The One with Dilated Time",
-    description: "Unlock Dilation while Doomed.",
-    checkRequirement: () => PelleStrikes.dilation.hasStrike,
-    checkEvent: GAME_EVENT.PELLE_STRIKE_UNLOCKED,
-    // We forgot to disable a singularity milestone while balancing Pelle; now it's disabled
-    // and this upgrade has the same effect as it used to.
-    get reward() {
-      return `Increase the multiplier per repeatable Dilated Time
-      multiplier upgrade by ${formatX(1.35, 0, 2)}.`;
-    },
-    effect: 1.35
+    name: "Theorem hoarder",
+    get description() { return `Have ${format(new Decimal("1e50"))} Time Theorems.`; },
+    checkRequirement: () => DeepStudies.isUnlocked && Currency.timeTheorems.gte(new Decimal("1e50")),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
   {
     id: 188,
-    name: "The End",
-    description: "Beat the game.",
-    checkRequirement: () => GameEnd.endState > END_STATE_MARKERS.GAME_END && !GameEnd.removeAdditionalEnd,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER
+    name: "Overflowing Nexus",
+    get description() { return `Have ${format(DC.E25)} Nexus Points.`; },
+    checkRequirement: () => DeepStudies.isUnlocked && Currency.nexusPoints.gte(DC.E25),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
   },
 ];
