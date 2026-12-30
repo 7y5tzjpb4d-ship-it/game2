@@ -263,18 +263,21 @@ function scaledCostSum(base, growth, levels) {
   return total;
 }
 
-// From this level on, each level multiplies the cost by a bit more than the last one did
-// (x10^1.05 at level 51, x10^1.5 at level 60, x100 at level 70, ...). Without it the upgrades
-// pay for themselves: past about level 55 one more level of each raises the NP gain by more than x10.
+// From this level on, the cost's exponent grows by a fixed ratio per level instead of by a fixed amount
+// (x10^1.8 at level 51, x10^2.6 at level 60, x10^3.9 at level 70). Each level of every upgrade raises the
+// EP exponent by about 2.5%, so the NP gain from one more level grows with the level too: a cost that only
+// grows by a fixed factor per level (x10, or even a factor that itself grows by a fixed amount) is caught up
+// with sooner or later, and then NP runs away (seen in the sims at NP 1e48 and again past 1e61).
 const NEXUS_UPGRADE_STEEP_LEVEL = 50;
-const NEXUS_UPGRADE_STEEP_DIVISOR = 20;
+const NEXUS_UPGRADE_EXPONENT_RATIO = 1.04;
 
 function nexusUpgradeCost(base, growth) {
   const cost = scaledCost(base, growth);
+  const steepStart = Math.log10(cost(NEXUS_UPGRADE_STEEP_LEVEL));
   return level => {
     const over = level - NEXUS_UPGRADE_STEEP_LEVEL;
     if (over <= 0) return cost(level);
-    const exponent = Math.log10(cost(level)) + over * (over + 1) / (2 * NEXUS_UPGRADE_STEEP_DIVISOR);
+    const exponent = steepStart * NEXUS_UPGRADE_EXPONENT_RATIO ** over;
     return exponent >= 308 ? Number.MAX_VALUE : 10 ** exponent;
   };
 }
