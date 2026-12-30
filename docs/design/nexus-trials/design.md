@@ -4,11 +4,12 @@
 - 第4章「Nexus Trials」の**仕様案**です。まだ実装していません。
 - 数値はすべて仮の値です。実装するときに、第2・3章と同じくユーザーの遊び方を再現したシミュレーションで 1 週間分流して調整します。調整した結果は、実装後の版の設計書に反映します。
 - 「章」は開発上の呼び名で、ゲーム内には出しません。
-- 最後の「11. 決めてほしいこと」に、実装の前に決めてほしい点をまとめています。
+- 6 つの Trial の中身、解禁の順番、目標の考え方は、ユーザーと相談して決めた（2026-12-30）。最後の「12. 決めてほしいこと」に、残りの決めてほしい点をまとめています。
 
 ## 1.2 位置づけ
 - Deep Studies（第3章）の次に解禁される要素です。
-- 第3章までの要素（Flux、Bond、Deep Studies、NU、Tachyon Galaxy など）は、どれも「持っているほど強い」ものでした。第4章では、そのどれか 1 つを**止めた状態で Nexus を 1 周する「Trial（試練）」**を 6 種類作ります。達成すると、止めた要素に関係する報酬がもらえます。
+- これまでの要素（第3章の Deep Studies のほか、元のゲームの Time Studies・EC・AD・Tachyon Galaxy・Dimension Boost）は、どれも「持っているほど強い」ものでした。第4章では、そのどれかを**止めた状態で Nexus を 1 周する「Trial（試練）」**を 6 種類作ります。達成すると、止めた要素に関係する報酬がもらえます。
+- 縛りは、本家の Celestial（Ra の Dimension Boost の制限、Lai'tela の「達成するたびに難しくなる」）と NG+++ の Quantum Challenge（QC1 の Dimension の停止、QC2 の Galaxy 無効）を参考にした。EC と同じになる縛り（TD 無効＝EC1、AD 5〜8＝EC3、ID 無効＝EC2）は使わない。
 - 達成回数の合計で、ユーザーの要望だった **Time Studies の分岐の全購入**（Active / Passive / Idle、そのあと 200 番台）と **ID の購入上限の緩和**が順に解禁されます。
 - 目標の長さは、Trial Core の購入から約 1 週間で、全部の Trial を 3 回ずつ（合計 18 回）達成することです。
 
@@ -49,22 +50,39 @@
 | 目標 | 周回中の「Nexus で得られる NP」がこの値以上になると達成 |
 
 ## 1.6 制限の重さ（試算）
-1.3 のセーブから、制限を付けて Nexus を 1 周したときの数字です。ゲーム内で効果を止めて実際に動かして測りました（自動 Nexus なし、30 分）。周回の中では、得られる NP は 3 分から 30 分で 1.5 倍ほどにしかならず、ほぼ頭打ちになります。
+1.3 のセーブから、制限を付けて Nexus を 1 周したときの数字です。ゲーム内で効果を止めて実際に動かして測りました（自動 Nexus なし、30 分）。周回の中では、得られる NP は 3 分で 30 分のときの約 7 割に届き、その後はほぼ頭打ちになります。
+
+**採用したもの**
 
 | 止めたもの | EP（30 分） | 得られる NP（30 分） | 普段との差 |
 |---|---|---|---|
 | なし（普段） | e46531 | 1.2e37 | — |
 | Deep Studies の効果 | e46525 | 1.3e36 | 1 桁 |
-| Bond Upgrade の効果 | e42559 | 1.2e34 | 3 桁 |
-| Flux の効果 | e45183 | 6.8e31 | 5 桁 |
+| TS 121〜143 の効果 | e43703 | 8.8e34 | 2 桁 |
+| EC の報酬 | e40038 | 1.6e32 | 5 桁 |
+| AD は 1 つ目だけ（2〜8 は 0） | e39226 | 3.9e31 | 5.5 桁 |
 | Tachyon Galaxy | e32200 | 2.1e26 | 11 桁 |
-| NU のレベルを半分 | e20198 | 2.1e17 | 20 桁 |
-| NU の効果を全部 | e14813 | 1.9e13 | 24 桁 |
-| 常に Dilation の中 | e864 | 0 | NP が出ない |
+| Dimension Boost を 90% / 70% / 50% で頭打ち | e40284 / e32559 / e19967 | 2.4e32 / 3.9e26 / 1.4e17 | 4.7 / 10.5 / 20 桁 |
 
-- 「常に Dilation の中」は NP が出ないので Trial にしない。NU の全停止は重すぎるので、Trial では「レベルを半分」にする。
+**検討して外したもの**
+
+| 止めたもの | 得られる NP（30 分） | 外した理由 |
+|---|---|---|
+| Bond Upgrade の効果 | 1.2e34（3 桁） | 効き方のイメージが湧きにくい（ユーザーの判断） |
+| Bond と Flux の効果 | 2.7e29（7.6 桁） | 同上。EC の報酬なしを採用 |
+| Flux の効果 | 6.8e31（5 桁） | 6 つに入らなかった |
+| Replicanti / Replicanti Galaxy | 5.0e35 / 3.5e30 | Galaxy 系が 2 つになる |
+| TS 200 番台 | 1.5e28（9 桁） | 6 つに入らなかった |
+| DU の繰り返し購入 3 つ | 6.5e25（11 桁） | 6 つに入らなかった |
+| TD から得るチックスピード | 2.2e19（18 桁） | EC1（TD 無効）とほぼ同じ |
+| NU のレベル半分 / 全部 | 2.1e17 / 1.9e13 | 重すぎる |
+| Eternity Upgrade | 1.8e36（0.8 桁） | 軽すぎる |
+| Antimatter Galaxy を 0 / 半分、Dimension Boost を 0、TS 全部、常に Dilation | 0 | NP が出ない |
+| ID、TD 5〜8、Sacrifice、買ったチックスピード、IP ×2、10 個買いのボーナス | 普段とほぼ同じ | 今は効いていない |
+| AD を 4〜8 / 3〜8 だけ止める | 4.0e31（2〜8 と同じ） | 段階を付けても差が出ない |
+
 - Deep Studies の効果はほとんど NP の倍率なので、EP では差が出ない。そのため目標は EP ではなく**得られる NP**で決める。
-- 普段の 1 回の Nexus の NP は、第3章の終わりには 6〜7 時間で約 10 倍に伸びています。制限付きの周回も、ほかの要素が伸びるのに合わせて伸びるので、届かない目標も日がたつと届くようになります。
+- 第3章の終わりの普段の 1 回の Nexus の NP は、**1 日に約 3 桁**伸びている（180 時間 7.4e35 → 188 時間 7.1e36）。制限付きの周回も同じ速さで伸びると仮定して目標を置いた（未確認。実装後のシミュレーションで確かめる一番大事な点）。
 
 # 2. 解禁
 
@@ -84,6 +102,7 @@
 - Trials タブで Trial の「Start」を押す。確認の画面を出す（オプションで省略できる）。
 - 押すと Nexus が 1 回起きる（得られる NP は普段どおり入る）。そのあとの周回が、その Trial の制限付きになる。
 - 同時に入れる Trial は 1 つ。3 回達成した Trial は始められない。
+- 目標に届く力がついていれば、得られる NP は 3 分ほどで目標近くまで上がるので、数分で達成できる。届かないときも数分で分かるので、やめればよい（3.4）。
 
 ## 3.2 周回中
 - 制限が掛かる（4.2）。画面上部の「You are currently in ...」の行に Trial の名前と目標を出す。
@@ -107,42 +126,50 @@
 
 ## 4.1 一覧
 
-| # | 名前 | 制限 | 目標（1 / 2 / 3 回目、得られる NP） |
-|---|---|---|---|
-| 1 | Shallow Waters | Deep Studies の効果がすべて無効 | 1e37 / 1e40 / 1e43 |
-| 2 | Broken Bonds | Bond Upgrade の効果がすべて Lv0 の値 | 1e35 / 1e38 / 1e41 |
-| 3 | Still Flux | Flux の効果（DT の倍率、NP の倍率）が ×1 | 1e33 / 1e36 / 1e39 |
-| 4 | Dampened Eternity | 得られる EP が ^0.9 | 1e30 / 1e33 / 1e36 |
-| 5 | Galaxy Collapse | Tachyon Galaxy が 0 個として扱われる | 1e27 / 1e30 / 1e33 |
-| 6 | Bare Nexus | NU のレベルが半分（切り捨て）として扱われる | 1e18 / 1e21 / 1e24 |
+| # | 名前 | 制限 | 解禁 | 目標（1 / 2 / 3 回目、得られる NP） |
+|---|---|---|---|---|
+| 1 | Shallow Waters | Deep Studies の効果がすべて無効 | 最初から | 1e39 / 1e45 / 1e51 |
+| 2 | Narrow Path | Time Study 121〜143（Active / Passive / Idle）の効果がすべて無効 | 最初から | 1e39 / 1e45 / 1e51 |
+| 3 | Forgotten Challenges | Eternity Challenge の報酬がすべて無効 | 合計 2 回 | 1e38 / 1e44 / 1e50 |
+| 4 | Lone Dimension | 1 つ目以外の AD は生産しない | 合計 4 回 | 1e40 / 1e46 / 1e52 |
+| 5 | Galaxy Collapse | Tachyon Galaxy が 0 個として扱われる | 合計 6 回 | 1e38 / 1e44 / 1e50 |
+| 6 | Fading Boosts | Dimension Boost の回数を 90% / 70% / 50% として数える（回数ごとに強くなる） | 合計 8 回 | 1e41（3 回とも同じ） |
 
-- 目標は 1.6 の試算から、1 回目は解禁してすぐ〜1 日、3 回目は 1 週間の終わりごろに届く想定で置いた仮の値。Trial ごとに重さが違いすぎるので、Trial ごとに別の目標にした。
-- Dampened Eternity だけは試算していない（EP の計算式の中なので、外から止めて測れない）。計算上は EP の桁が 1 割減り、NP は少なくとも 4 桁ほど下がる見込み。実装後に測って決める。
-- 番号順は軽い順（の見込み）。
+- 番号順は軽い順。軽いものから合計 2・4・6・8 回で 1 つずつ解禁する。
+- 1〜5 は縛りが同じで、目標が回数ごとに 100 万倍（約 2 日分）上がる。6 は目標が同じで、縛りが強くなる（Lai'tela の形）。
+- 解禁の日（0 日目）の値は、1.6 の値を 1 日分（約 3 桁）伸ばした推定。
+
+| # | 0 日目の値（推定） | 届く目安（1 / 2 / 3 回目） |
+|---|---|---|
+| 1 | 1.3e39 | 0 / 2 / 4 日目 |
+| 2 | 8.8e37 | 0.4 / 2.4 / 4.4 日目 |
+| 3 | 1.6e35 | 1 / 3 / 5 日目 |
+| 4 | 3.9e34 | 2 / 4 / 6 日目 |
+| 5 | 2.1e29 | 3 / 5 / 7 日目 |
+| 6 | 90%: 2.4e35、70%: 3.9e29、50%: 1.4e20 | 3 / 4 / 7 日目 |
 
 ## 4.2 制限の詳細
 - **Shallow Waters**：Deep Studies の効果（M1〜Abyss）をすべて「持っていない」扱いにする。持っているスタディ・Depth・TT はそのまま。
-- **Broken Bonds**：9 つの Bond Upgrade の効果を Lv0 の値にする。Bond の生産と Upgrade の購入は続く。
-- **Still Flux**：Flux の DT 効果と NP 効果を ×1 にする。Flux Dimension の生産・Flux Boost は続く。
-- **Dampened Eternity**：Eternity で得る EP を ^0.9 にする（EP の自動獲得も同じ値を元にするので一緒に下がる）。
-- **Galaxy Collapse**：Tachyon Galaxy を 0 個として計算する。DU の購入や TG の閾値はそのまま。
-- **Bare Nexus**：NU の 5 つの効果を、レベルを半分（切り捨て）にした値で計算する。NU の購入はできる。
+- **Narrow Path**：Time Study 121〜143 を、持っていても効果がないものとして扱う。TT は戻らない。持っているかどうかの判定（下の段のスタディを買う条件など）は変えない。
+- **Forgotten Challenges**：12 個の EC の報酬を、達成回数 0 の値で計算する。達成回数そのものは残る。
+- **Lone Dimension**：2〜8 番目の AD の生産を 0 にする（購入はできる）。QC1（3〜8 番目）より 1 つ厳しい。EC3（5〜8 番目）とは別。
+- **Galaxy Collapse**：Tachyon Galaxy を 0 個として計算する。DU の購入や TG の閾値はそのまま。QC2 の Galaxy 無効を Tachyon Galaxy にしたもの（Antimatter Galaxy を止めると NP が出ないため）。
+- **Fading Boosts**：Dimension Boost の効果を、回数 × 0.9（2 回目は × 0.7、3 回目は × 0.5）で計算する。Boost の購入はできる。Ra の「Boost は 4 回だけ」をゆるめた形。
 
 ## 4.3 報酬（達成回数 c = 0〜3 で決まる）
 
 | # | Trial | 報酬 | c=1 / 2 / 3 |
 |---|---|---|---|
 | 1 | Shallow Waters | Depth を増やし、最後に 3 段目を 2 つ持てる | Depth +1 / Depth +2 / 3 段目を 2 つまで |
-| 2 | Broken Bonds | Bond の生産 ×10^c | ×10 / ×100 / ×1000 |
-| 3 | Still Flux | Flux の DT 効果の指数 +0.1×c | +0.1 / +0.2 / +0.3 |
-| 4 | Dampened Eternity | EP の自動獲得 1% → (1+c)% | 2% / 3% / 4% |
+| 2 | Narrow Path | TT の生成 ×10^c | ×10 / ×100 / ×1000 |
+| 3 | Forgotten Challenges | EC の報酬を、達成回数が 5+c 回あるものとして計算する | 6 回 / 7 回 / 8 回分 |
+| 4 | Lone Dimension | AD の倍率 ^(1+0.005c) | ^1.005 / ^1.01 / ^1.015 |
 | 5 | Galaxy Collapse | Tachyon Galaxy の数 ×(1+0.02c) | ×1.02 / ×1.04 / ×1.06 |
-| 6 | Bare Nexus | NU のコスト ÷10^c | ÷10 / ÷100 / ÷1000 |
+| 6 | Fading Boosts | Dimension Boost の回数 ×(1+0.01c) として計算 | ×1.01 / ×1.02 / ×1.03 |
 
 - **Shallow Waters**：3 段目を 2 つ持つには Depth が 2 多く要る（11 → 13）ので、先に Depth +2 が付く。2 つ目の 3 段目の Depth と TT は普段どおり払う。
-- **Still Flux**：第2章の Bond Upgrade「Event Horizon」（1 Lv で +0.1）と同じ指数に足す。
-- **Galaxy Collapse**：1.6 のとおり Tachyon Galaxy は NP に強く効く（11 桁）ので、倍率は小さめにした。暴走しないかを一番気をつけて見る。
-- **Bare Nexus**：第3章の M2（÷10）と掛け算。
+- **Forgotten Challenges**：EC の報酬の式に 5 より大きい回数を入れたときに、おかしな値にならないか（上限や段階の決め打ちがないか）を、実装のときに 12 個すべて確かめる。おかしくなる EC は、その EC だけ別の報酬にする。
+- **Lone Dimension・Galaxy Collapse・Fading Boosts**：1.6 のとおり、元の要素の効き方がとても大きいので、報酬は小さめにした。暴走しないかを一番気をつけて見る。
 - 報酬はどれも、達成した時点から効く（Nexus を待たない）。
 
 # 5. 達成回数の合計で解禁されるもの
@@ -192,12 +219,13 @@
 - Nexus タブの新しいサブタブ「Trials」（Aspects の右、Trial Core を買うと出る）。
 - 上から順に:
   - 達成回数の合計（例: 7 / 18）と、5 の解禁の一覧（済みのものに印、次の 1 つは条件を強調）。
-  - 6 つの Trial の欄（スマホでは縦 1 列、広い画面では 2〜3 列）。それぞれに名前、制限、達成回数（○○●）、次の目標、今の報酬と次の報酬、「Start」または「Exit」ボタン。
+  - 6 つの Trial の欄（スマホでは縦 1 列、広い画面では 2〜3 列）。それぞれに名前、制限、達成回数（○○●）、次の目標、**この Trial で得られた NP の最高値**、今の報酬と次の報酬、「Start」または「Exit」ボタン。まだ解禁されていない Trial は、解禁の条件（合計 ○ 回）だけを出す。
+  - 最高値は、目標までどれくらいかを見て「届きそうなときだけ入る」ためのもの。
   - Trial 中の欄は枠の色を変え、目標までの進み具合のバー（得られる NP の桁で測る）を出す。
 - 3 回達成した Trial は「Completed」と出し、ボタンを出さない。
 
 ## 8.2 ほかの画面
-- **画面上部**：Trial 中は「You are in the Trial "Broken Bonds" (goal: 1e38 NP)」のように出す。
+- **画面上部**：Trial 中は「You are in the Trial "Lone Dimension" (goal: 1e40 NP)」のように出す。
 - **Nexus ボタン**：Trial 中は「Exit the Trial and Nexus」と出す。
 - **NU タブ**：Depth Core の下に Trial Core の欄。
 - **統計タブ**：Nexus の欄に「Trial completions: 7 / 18」。
@@ -215,6 +243,7 @@
 | unlocked | false | Trial Core を買ったか |
 | current | 0 | 入っている Trial の番号（0 は入っていない） |
 | completions | [0,0,0,0,0,0] | Trial ごとの達成回数 |
+| best | [0,0,0,0,0,0]（Decimal） | Trial ごとの、得られる NP の最高値 |
 | startRealTime | 0 | 今の Trial を始めたときの実時間（実績 198 用） |
 | confirm | true | 始めるときの確認を出すか |
 
@@ -228,13 +257,13 @@
 | coreCost | 1e40 | Trial Core の費用（NP） |
 | goals | 4.1 の表 | Trial ごと・回数ごとの目標（得られる NP） |
 | maxCompletions | 3 | 1 つの Trial の達成回数の上限 |
-| bondReward | 10 | Broken Bonds の報酬（回数ごとに掛ける） |
-| fluxExponentReward | 0.1 | Still Flux の報酬 |
-| passiveEPReward | 0.01 | Dampened Eternity の報酬 |
+| unlockAt | 0 / 0 / 2 / 4 / 6 / 8 | Trial ごとの解禁に要る合計回数 |
+| ttReward | 10 | Narrow Path の報酬（回数ごとに掛ける） |
+| ecExtraCompletions | 1 | Forgotten Challenges の報酬（回数ごとに足す EC の回数） |
+| adPowerReward | 0.005 | Lone Dimension の報酬 |
 | galaxyReward | 0.02 | Galaxy Collapse の報酬 |
-| nuCostReward | 10 | Bare Nexus の報酬 |
-| epPower | 0.9 | Dampened Eternity の制限 |
-| nuLevelFactor | 0.5 | Bare Nexus の制限 |
+| boostReward | 0.01 | Fading Boosts の報酬 |
+| boostFactors | 0.9 / 0.7 / 0.5 | Fading Boosts の制限（回数ごと） |
 | branchMilestones | 3 / 9 / 15 | TS の分岐の解禁に要る合計 |
 | idCapMilestone | 18 | ID の購入上限の緩和に要る合計 |
 
@@ -242,30 +271,34 @@
 
 ## 11.1 目標
 - Trial Core の購入から約 1 週間で 18 回。
-- 1 回目の達成（実績 191）は、解禁してすぐ（1 時間以内）。合計 3 回（Active / Passive / Idle の解禁）は 1 日以内。
+- 1 回目の達成（実績 191）は、解禁してすぐ（1 時間以内）。合計 3 回（Active / Passive / Idle の解禁）は 1 日ほど。
+- 4.1 の「届く目安」に近い進み方になること（1 日に 1〜4 回の達成）。
 - 18 回の解禁（ID の緩和）で暴走しないこと。
 
 ## 11.2 気をつけること
 - **Trial 中は普段の NP が止まる**。Trial に長く入るほど、その間の普段の伸びを失う。Trial に入るのは寝る前など、目を離す時間に向いた作り（達成すると自動で普段に戻るため）。
-- **報酬の跳ね返り**：Bond の生産・Tachyon Galaxy・Depth（3 段目 2 つ）は、第3章で暴走の原因になった Bond Upgrade の Lv の跳ね返りに関係する。Bond Upgrade の Lv25 から先のコスト ×10 のまま足りるかを見る。
+- **報酬の跳ね返り**：AD の倍率・Tachyon Galaxy・Dimension Boost・EC の報酬は元の要素の中で特に効き方が大きく、Depth（3 段目 2 つ）は NP に直接効く。第3章で暴走の原因になった Bond Upgrade の Lv の跳ね返りも含めて、報酬を取った前後で NP の伸びを比べる。
 - **TS の分岐**：121〜123 は EP の倍率なので、NP にも効く。221〜234 の左側（TD・Replicanti・Galaxy 系）の効果の大きさは未確認。解禁の前後で NP の伸びを比べる。
 - **ID の緩和**：第3章では 20 分で暴走した。第4章の最後でも暴走するなら、超えた分の費用を重くする。
 
 ## 11.3 検証の手順（第2・3章と同じ）
 1. 第3章の最終シミュレーションのセーブ（1.3）から、普段の遊び方（放置、DU「TP ×3」で Dilation の出入り、NP が頭打ちで Nexus して NU を買う、自動 Eternity は前回の 1e1000 倍）で 1 週間分流す。
-2. Trial の入り方は「11. 決めてほしいこと」の 1 の答えに合わせる。仮に「1 日 1 回、8 時間（寝ている間）、目標に一番近い Trial に入る」とする。
+2. Trial の入り方は「12. 決めてほしいこと」の 1 の答えに合わせる。仮に「解禁済みの Trial の最高値が目標に届きそうなら入り、数分で届かなければやめる」を 1 時間ごとに試すとする。
 3. 各 Trial の効果を、止めた状態と止めない状態の比で確認する（制限・報酬とも）。
 4. Trial の開始・達成・やめる・オフライン中の達成・セーブの読み直し・自動 Nexus が止まること。
 5. TS の分岐：解禁前は今までどおり買えない、解禁後は TT だけで買える、プリセットと文字列の読み込み。
 6. iPhone 13 の画面サイズで、Trials タブと各画面の表示。
 
 # 12. 決めてほしいこと
-1. **Trial に入る遊び方**：寝る前に 1 つ入れておく、という想定でよいか。ほかに「放置中ずっと入っている」「気が向いたとき」などがあれば、シミュレーションをそれに合わせる。
+決まったこと（2026-12-30）: 6 つの Trial の中身（4.1）、Trial ごとの解禁（合計 2・4・6・8 回）、目標の考え方（回数ごとに約 2 日分）、1 つの Trial は 3 回まで。
+
+残り:
+1. **Trial に入る遊び方**：「届きそうなら入って数分で達成、届かなければやめる」という想定でよいか。寝る前に入れておく遊び方なども考えられる。シミュレーションをこれに合わせる。
 2. **達成したときの扱い**：案は「その場で制限が外れ、周回はそのまま続く（リセットなし）」。別案は「達成したら自動で Nexus して終わる」。
 3. **200 番台の全購入を第4章に入れるか**：案は合計 9 回と 15 回で 2 段階に入れる。第5章に回す選択もある。
 4. **ID の購入上限の緩和**：案は合計 18 回（第4章の最後）。暴走しやすいので、第5章に回す選択もある。
 5. **長さ**：約 1 週間でよいか。
-6. **Trial の数と中身**：6 種類（Deep Studies、Bond、Flux、EP、Tachyon Galaxy、NU）でよいか。入れたい・外したいものがあれば。
+6. **Paired Trials**（NG+++ の Paired Challenges から）：6 つをそれぞれ 1 回以上達成すると、2 つを同時に掛けた組み合わせの Trial が出る案。入れるなら 18 回とは別枠の追加の目標にする。
 
 # 13. 関係するファイル（予定）
 
@@ -276,11 +309,12 @@
 | src/core/nexus.js | Trial 中の Nexus、自動 Nexus を止める、オフラインの平均の処理を止める |
 | src/game.js | tick の中で達成の判定 |
 | src/core/deep-studies.js | Shallow Waters の制限と報酬（Depth、3 段目 2 つ） |
-| src/core/aspects.js | Broken Bonds の制限と報酬 |
-| src/core/flux.js | Still Flux の制限と報酬 |
-| src/core/eternity.js（EP の計算） | Dampened Eternity の制限、EP の自動獲得の報酬 |
+| src/core/time-studies/normal-time-study.js | Narrow Path の制限 |
+| src/core/eternity-challenge.js | Forgotten Challenges の制限と報酬 |
+| src/core/dimensions/antimatter-dimension.js | Lone Dimension の制限と報酬 |
 | src/core/dilation.js | Galaxy Collapse の制限と報酬 |
-| src/core/glyphs/glyph-effects.js、src/core/nexus.js | Bare Nexus の制限と報酬 |
+| src/core/dimboost.js | Fading Boosts の制限と報酬 |
+| src/core/time-theorems.js | Narrow Path の報酬 |
 | src/core/time-studies/normal-time-study.js、time-study-tree.js | 分岐の全購入 |
 | src/core/dimensions/infinity-dimension.js | ID の購入上限の緩和（`liftIDCap`） |
 | src/core/secret-formula/achievements/normal-achievements.js、NormalAchievement.vue | 実績 191〜198、19 行目 |
