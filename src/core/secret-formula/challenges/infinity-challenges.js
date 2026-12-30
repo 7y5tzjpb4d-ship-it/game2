@@ -9,7 +9,7 @@ export const infinityChallenges = [
     isQuickResettable: true,
     reward: {
       description: () => `${formatX(1.3, 1, 1)} on all Infinity Dimensions for each Infinity Challenge completed`,
-      effect: () => Math.pow(1.3, InfinityChallenges.completed.length),
+      effect: () => Math.pow(Math.pow(1.3, InfinityChallenges.completed.length), NexusTrials.icRewardPower()),
       formatEffect: value => formatX(value, 1, 1)
     },
     unlockAM: DC.E2000,
@@ -40,7 +40,7 @@ export const infinityChallenges = [
       description: `Antimatter Dimension multiplier based on Antimatter Galaxies and Tickspeed purchases`,
       effect: () => (Laitela.continuumActive
         ? Decimal.pow(1.05 + (player.galaxies * 0.005), Tickspeed.continuumValue)
-        : Decimal.pow(1.05 + (player.galaxies * 0.005), player.totalTickBought)),
+        : Decimal.pow(1.05 + (player.galaxies * 0.005), player.totalTickBought)).pow(NexusTrials.icRewardPower()),
       formatEffect: value => formatX(value, 2, 2),
     },
     unlockAM: DC.E12000,
@@ -85,7 +85,7 @@ export const infinityChallenges = [
     formatEffect: value => `/${format(value, 1, 2)}`,
     reward: {
       description: "Infinity Dimension multiplier based on tickspeed",
-      effect: () => Tickspeed.perSecond.pow(0.0005),
+      effect: () => Tickspeed.perSecond.pow(0.0005).pow(NexusTrials.icRewardPower()),
       formatEffect: value => formatX(value, 2, 2)
     },
     unlockAM: DC.E22500,
@@ -126,7 +126,8 @@ export const infinityChallenges = [
     reward: {
       description:
         "You get a multiplier to AD 2-7 based on 1st and 8th AD multipliers.",
-      effect: () => AntimatterDimension(1).multiplier.times(AntimatterDimension(8).multiplier).pow(0.02),
+      effect: () => AntimatterDimension(1).multiplier.times(AntimatterDimension(8).multiplier)
+        .pow(0.02 * NexusTrials.icRewardPower()),
       formatEffect: value => formatX(value, 2, 2)
     },
     unlockAM: DC.E28000,

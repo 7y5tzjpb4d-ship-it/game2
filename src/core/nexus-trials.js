@@ -19,10 +19,9 @@ export const TRIAL_CONFIG = {
   loneMaxTier: 1,
   loneProductionPow: 0.97,
   adPowerReward: 0.01,
-  ecExtraCompletions: 2,
-  // ECs whose reward stays at 5 completions: EC2's formula divides by (700 - 100 × completions), and EC6 would bring
-  // the Antimatter Dimension cost scaling below ×1
-  ecRewardExcluded: [2, 6],
+  // Forgotten Challenges: the multipliers of Infinity Challenges 1, 3, 6 and 8 are raised to 1 + this × completions.
+  // (Its first reward, Eternity Challenge rewards past 5 completions, jumped NP from 1e61 to 1e92 at once in the sim.)
+  icRewardPowerReward: 0.1,
   npReward: 10,
   galaxyReward: 0.05,
   // Fading Eternity: EP gain power in the Trial by completion, and the reward per completion
@@ -57,8 +56,8 @@ const TRIAL_CONFIGS = [
     restriction: () => "Eternity Challenge and Infinity Challenge rewards have no effect.",
     reward: c => (c === 0
       ? "No reward yet"
-      : `Fully completed Eternity Challenge rewards count as ${formatInt(5 + C.ecExtraCompletions * c)} completions
-        (except EC2 and EC6)`),
+      : `The multipliers from Infinity Challenge 1, 3, 6 and 8 rewards are raised
+        ${formatPow(1 + C.icRewardPowerReward * c, 1, 1)}`),
   },
   {
     id: 4, key: "narrow", name: "Narrow Path", unlockAt: 4,
@@ -308,12 +307,9 @@ export const NexusTrials = {
     return 1 + (c >= 2 ? 1 : 0) + (c >= 3 ? 1 : 0);
   },
 
-  // Completions an EC's reward is computed with
-  ecRewardCompletions(ec, completions) {
-    if (NexusTrial.forgotten.isRunning) return 0;
-    const c = NexusTrial.forgotten.completions;
-    if (c === 0 || completions < 5 || C.ecRewardExcluded.includes(ec)) return completions;
-    return 5 + C.ecExtraCompletions * c;
+  // Forgotten Challenges reward: power on the multipliers of Infinity Challenge 1, 3, 6 and 8 rewards
+  icRewardPower(c = NexusTrial.forgotten.completions) {
+    return 1 + C.icRewardPowerReward * c;
   },
 
   // Narrow Path reward and achievement 192
