@@ -99,7 +99,7 @@ export function getReplicantiInterval(overCapOverride, intervalIn) {
   const amount = Replicanti.amount;
   const overCap = overCapOverride === undefined ? amount.gt(replicantiCap()) : overCapOverride;
   interval = new Decimal(interval);
-  if ((TimeStudy(133).isBought && !Achievement(138).isUnlocked) || overCap) {
+  if ((TimeStudy(133).isEffectActive && !Achievement(138).isUnlocked) || overCap) {
     interval = interval.times(10);
   }
 
@@ -144,7 +144,7 @@ export function totalReplicantiSpeedMult(overCap) {
     RealityUpgrade(23),
   );
   totalMult = totalMult.times(preCelestialEffects);
-  if (TimeStudy(132).isBought) {
+  if (TimeStudy(132).isEffectActive) {
     totalMult = totalMult.times(Perk.studyPassive.isBought ? 3 : 1.5);
   }
 

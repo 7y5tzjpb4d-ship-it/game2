@@ -23,6 +23,7 @@ import MultiplierBreakdownTab from "./statistics/MultiplierBreakdownTab";
 import NexusMilestonesTab from "./nexus/NexusMilestonesTab";
 import AspectsTab from "./nexus/AspectsTab";
 import DeepStudiesTab from "./time-studies/DeepStudiesTab";
+import NexusTrialsTab from "./nexus-trials/NexusTrialsTab";
 import NexusUpgradesTab from "./nexus/NexusUpgradesTab";
 import NormalAchievementsTab from "./normal-achievements/NormalAchievementsTab";
 import NormalChallengesTab from "./normal-challenges/NormalChallengesTab";
@@ -84,6 +85,7 @@ const TabComponents = {
   NexusUpgradesTab,
   AspectsTab,
   DeepStudiesTab,
+  NexusTrialsTab,
   NexusMilestonesTab,
   TimeDilationTab,
   GlyphsTab,

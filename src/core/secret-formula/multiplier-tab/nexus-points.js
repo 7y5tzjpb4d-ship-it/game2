@@ -38,4 +38,10 @@ export const NP = {
     isActive: () => Nexus.isAvailable && DeepStudies.npMultiplier.gt(1),
     icon: MultiplierTabIcons.DEEP_STUDY,
   },
+  trials: {
+    name: "Nexus Trials",
+    multValue: () => NexusTrials.npMultiplier,
+    isActive: () => Nexus.isAvailable && NexusTrials.npMultiplier > 1,
+    icon: MultiplierTabIcons.NEXUS_TRIAL,
+  },
 };

@@ -48,7 +48,7 @@ export const FD = {
   deep: {
     name: "Deep Study - Dilated Flux",
     multValue: dim => Decimal.pow(DeepStudies.fluxDimensionMultiplier, dim ? 1 : producingFD().length),
-    isActive: dim => DeepStudy.T2.isBought && (!dim || dim <= FluxDimensions.unlockedTiers),
+    isActive: dim => DeepStudy.T2.isEffectActive && (!dim || dim <= FluxDimensions.unlockedTiers),
     icon: MultiplierTabIcons.DEEP_STUDY,
   },
 };

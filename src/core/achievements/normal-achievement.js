@@ -2,7 +2,7 @@ import { GameMechanicState } from "../game-mechanics";
 
 import { SteamRuntime } from "@/steam";
 
-const FIRST_FUTURE_ACHIEVEMENT_ROW = 19;
+const FIRST_FUTURE_ACHIEVEMENT_ROW = 20;
 
 class AchievementState extends GameMechanicState {
   constructor(config) {

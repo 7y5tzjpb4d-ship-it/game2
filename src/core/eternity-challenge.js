@@ -29,13 +29,14 @@ class EternityChallengeRewardState extends GameMechanicState {
   constructor(config, challenge) {
     const effect = config.effect;
     const configCopy = deepmergeAll([{}, config]);
-    configCopy.effect = () => effect(challenge.completions);
+    // Forgotten Challenges (Nexus Trials) changes the completions the reward is computed with
+    configCopy.effect = () => effect(NexusTrials.ecRewardCompletions(challenge.id, challenge.completions));
     super(configCopy);
     this._challenge = challenge;
   }
 
   get isEffectActive() {
-    return this._challenge.completions > 0;
+    return this._challenge.completions > 0 && !NexusTrial.forgotten.isRunning;
   }
 }
 

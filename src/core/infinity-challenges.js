@@ -14,7 +14,7 @@ class InfinityChallengeRewardState extends GameMechanicState {
   }
 
   get isEffectActive() {
-    return this._challenge.isCompleted;
+    return this._challenge.isCompleted && !NexusTrial.forgotten.isRunning;
   }
 }
 

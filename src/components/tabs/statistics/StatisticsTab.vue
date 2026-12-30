@@ -77,6 +77,11 @@ export default {
         spentTT: new Decimal(0),
         pathsTried: 0,
       },
+      trials: {
+        isUnlocked: false,
+        completions: 0,
+        max: 18,
+      },
       matterScale: [],
       lastMatterTime: 0,
       paperclips: 0,
@@ -203,6 +208,9 @@ export default {
           deep.spentTT.copyFrom(player.nexus.deep.spentTT);
           deep.pathsTried = player.nexus.deep.pathsTried.length;
         }
+        this.trials.isUnlocked = NexusTrials.isUnlocked;
+        this.trials.completions = NexusTrials.totalCompletions;
+        this.trials.max = NexusTrials.maxTotalCompletions;
         // Like Reality, real time is also shown once the Nexus is unlocked
         infinity.thisReal.setFrom(records.thisInfinity.realTime);
         eternity.thisReal.setFrom(records.thisEternity.realTime);
@@ -454,6 +462,16 @@ export default {
       <div>You have tried {{ formatInt(deep.pathsTried) }} of {{ formatInt(3) }} third-row paths.</div>
       <br>
     </div>
+    <div
+      v-if="nexus.isUnlocked && trials.isUnlocked"
+      class="c-stats-tab-subheader c-stats-tab-general"
+    >
+      <div class="c-stats-tab-title c-stats-tab-trial">
+        Nexus Trials
+      </div>
+      <div>Trial completions: {{ formatInt(trials.completions) }} / {{ formatInt(trials.max) }}</div>
+      <br>
+    </div>
   </div>
 </template>
 
@@ -489,6 +507,10 @@ export default {
 
 .c-stats-tab-deep {
   color: var(--color-deep);
+}
+
+.c-stats-tab-trial {
+  color: var(--color-trial);
 }
 
 .c-stats-tab-reality {

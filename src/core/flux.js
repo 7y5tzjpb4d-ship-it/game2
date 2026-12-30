@@ -182,7 +182,7 @@ export const FluxDimensions = {
   },
 
   get dtMultiplier() {
-    if (!this.isUnlocked) return DC.D1;
+    if (!this.isUnlocked || NexusTrial.shallow.isRunning) return DC.D1;
     return Decimal.pow(1 + this.flux.plus(1).log10(), this.dtExponent);
   },
 
@@ -192,7 +192,7 @@ export const FluxDimensions = {
 
 
   get npMultiplier() {
-    if (!this.isUnlocked) return 1;
+    if (!this.isUnlocked || NexusTrial.shallow.isRunning) return 1;
     return Math.pow(1 + this.flux.plus(1).log10(), FLUX_CONFIG.npPow);
   },
 

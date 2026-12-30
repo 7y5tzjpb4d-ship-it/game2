@@ -17,6 +17,9 @@ export default {
       bondLevels: 0,
       deepUnlocked: false,
       canBuyDepthCore: false,
+      trialsUnlocked: false,
+      canBuyTrialCore: false,
+      hasAbyss: false,
       costDivisor: 1,
     };
   },
@@ -43,6 +46,11 @@ export default {
     depthPointProgress() {
       return Math.clamp(this.points.toNumber() / this.depthCoreCost.toNumber(), 0, 1);
     },
+    trialCoreCost: () => NexusTrials.coreCost,
+    // Shown on a log scale, since the cost is far above the Nexus Points of a single Nexus at first
+    trialPointProgress() {
+      return Math.clamp(this.points.plus(1).log10() / this.trialCoreCost.log10(), 0, 1);
+    },
   },
   methods: {
     update() {
@@ -55,6 +63,9 @@ export default {
       this.bondLevels = Aspects.totalUpgradeLevels;
       this.deepUnlocked = DeepStudies.isUnlocked;
       this.canBuyDepthCore = DeepStudies.canBuyCore;
+      this.trialsUnlocked = NexusTrials.isUnlocked;
+      this.canBuyTrialCore = NexusTrials.canBuyCore;
+      this.hasAbyss = NexusTrials.meetsAbyssRequirement;
       this.costDivisor = DeepStudies.nexusUpgradeCostDivisor;
     },
     buyFluxCore() {
@@ -65,6 +76,9 @@ export default {
     },
     buyDepthCore() {
       DeepStudies.buyCore();
+    },
+    buyTrialCore() {
+      NexusTrials.buyCore();
     }
   }
 };
@@ -212,12 +226,57 @@ export default {
             </div>
           </button>
         </template>
-        <div
-          v-else
-          class="c-nexus-tab__info"
-        >
-          Deep Studies unlocked: they have their own tab in the Eternity tab.
-        </div>
+        <template v-else>
+          <div class="c-nexus-tab__info">
+            Deep Studies unlocked: they have their own tab in the Eternity tab.
+          </div>
+          <template v-if="!trialsUnlocked">
+            <div class="c-nexus-tab__section c-core__title c-core--trial">
+              Nexus Trials
+            </div>
+            <button
+              class="c-core c-core--trial"
+              :class="{ 'c-core--available': canBuyTrialCore }"
+              @click="buyTrialCore"
+            >
+              <div class="c-core__name">
+                Trial Core
+              </div>
+              <div>Unlock <b>Nexus Trials</b></div>
+              <div class="c-core__desc">
+                Six Nexus runs with heavy restrictions, each completable three times for strong permanent rewards.
+                They are in the Challenges tab.
+              </div>
+              <div class="c-core__req">
+                Requires the Abyss (Deep Studies): {{ hasAbyss ? "held" : "not held" }}
+              </div>
+              <div class="c-core__bar">
+                <div
+                  class="c-core__bar-fill"
+                  :style="{ width: `${hasAbyss ? 100 : 0}%` }"
+                />
+              </div>
+              <div class="c-core__req">
+                Cost: {{ format(trialCoreCost, 2) }} Nexus Points
+              </div>
+              <div class="c-core__bar">
+                <div
+                  class="c-core__bar-fill"
+                  :style="{ width: `${trialPointProgress * 100}%` }"
+                />
+              </div>
+              <div>
+                {{ format(points, 2) }} / {{ format(trialCoreCost, 2) }}
+              </div>
+            </button>
+          </template>
+          <div
+            v-else
+            class="c-nexus-tab__info"
+          >
+            Nexus Trials unlocked: they are in the Nexus Trials tab of the Challenges tab.
+          </div>
+        </template>
       </template>
     </template>
   </div>
@@ -255,6 +314,10 @@ export default {
 
 .c-core--aspect {
   --core-color: var(--color-aspect);
+}
+
+.c-core--trial {
+  --core-color: var(--color-trial);
 }
 
 .c-core--deep {

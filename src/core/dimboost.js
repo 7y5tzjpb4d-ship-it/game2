@@ -114,7 +114,7 @@ export class DimBoost {
     }
 
     amount -= Effects.sum(InfinityUpgrade.resetBoost);
-    if (InfinityChallenge(5).isCompleted) amount -= 1;
+    if (InfinityChallenge(5).reward.canBeApplied) amount -= 1;
 
     amount *= InfinityUpgrade.resetBoost.chargedEffect.effectOrDefault(1);
 

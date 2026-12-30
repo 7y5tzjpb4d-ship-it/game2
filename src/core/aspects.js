@@ -166,7 +166,7 @@ class BondState {
     if (!Aspects.isUnlocked) return DC.D0;
     const [a, b] = this.config.aspects.map(i => Aspects.energy(i));
     if (a.eq(0) || b.eq(0)) return DC.D0;
-    return a.times(b).pow(ASPECT_CONFIG.bondPow).div(ASPECT_CONFIG.bondDivisor).times(DeepStudies.bondMultiplier);
+    return a.times(b).pow(ASPECT_CONFIG.bondPow).div(ASPECT_CONFIG.bondDivisor).times(DeepStudies.bondMultiplier).times(NexusTrials.bondMultiplier);
   }
 
   get upgrades() {

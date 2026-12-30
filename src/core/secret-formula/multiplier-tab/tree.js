@@ -89,7 +89,7 @@ export const multiplierTabTree = {
     append8("FD_total")
   ],
   NP_total: [
-    ["NP_base", "NP_flux", "NP_deep"]
+    ["NP_base", "NP_flux", "NP_deep", "NP_trials"]
   ],
   tickspeed_total: [
     ["tickspeed_base", "tickspeed_upgrades", "tickspeed_galaxies", "tickspeed_pelleTickspeedPow"]

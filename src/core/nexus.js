@@ -22,7 +22,7 @@ export const Nexus = {
 
   // Multiplier on Nexus Points from Flux and Deep Studies
   get pointMultiplier() {
-    return DeepStudies.npMultiplier.times(FluxDimensions.npMultiplier);
+    return DeepStudies.npMultiplier.times(FluxDimensions.npMultiplier).times(NexusTrials.npMultiplier);
   },
 
   get gainedPoints() {
@@ -38,22 +38,30 @@ export const Nexus = {
   },
 
   request() {
-    if (!this.isAvailable) return;
     if (GameEnd.creditsEverClosed) return;
+    // In a Trial, the Nexus button only completes it
+    if (NexusTrials.isRunning) {
+      NexusTrials.complete();
+      return;
+    }
+    if (!this.isAvailable) return;
     this.reset();
   },
 
-  reset() {
-    if (!this.isAvailable) return;
+  // Force: reset even without the EP for a Nexus (starting a Trial); no Nexus Points or Nexus count then
+  reset(force = false) {
+    if (!this.isAvailable && !force) return;
     EventHub.dispatch(GAME_EVENT.NEXUS_RESET_BEFORE);
-    const gained = this.gainedPoints;
-    const realTime = player.records.thisReality.realTime;
-    Currency.nexusPoints.add(gained);
-    Aspects.addEnergy(gained);
-    player.nexus.count++;
-    player.nexus.bestRealTime = Math.min(player.nexus.bestRealTime, realTime);
-    player.records.recentNexuses.pop();
-    player.records.recentNexuses.unshift([player.records.thisReality.time, realTime, gained, 1, ""]);
+    if (this.isAvailable) {
+      const gained = this.gainedPoints;
+      const realTime = player.records.thisReality.realTime;
+      Currency.nexusPoints.add(gained);
+      Aspects.addEnergy(gained);
+      player.nexus.count++;
+      player.nexus.bestRealTime = Math.min(player.nexus.bestRealTime, realTime);
+      player.records.recentNexuses.pop();
+      player.records.recentNexuses.unshift([player.records.thisReality.time, realTime, gained, 1, ""]);
+    }
     // Reuse Reality's reset of everything up to and including Eternity, without giving any Reality
     // rewards. Achievements are kept; Nexus Milestones keep more (see finishProcessReality).
     finishProcessReality({
@@ -92,6 +100,8 @@ export const Nexus = {
   startOfflineGain() {
     this.offline = null;
     const auto = Autobuyer.nexus;
+    // In a Trial the run itself is simulated: there is no Nexus to average over
+    if (NexusTrials.isRunning) return;
     if (!auto.isUnlocked || !auto.isActive || !player.auto.autobuyersOn) return;
     const rate = this.recentRate;
     if (rate === null) return;

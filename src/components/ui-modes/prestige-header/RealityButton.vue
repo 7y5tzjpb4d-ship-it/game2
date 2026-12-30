@@ -9,6 +9,13 @@ export default {
       pointsGained: new Decimal(),
       nextPointEP: new Decimal(),
       nexusTime: 0,
+      // Nexus Trials: the button completes the running Trial instead
+      inTrial: false,
+      trialName: "",
+      trialGoal: new Decimal(),
+      trialProgress: 0,
+      trialTimeLeft: 0,
+      canCompleteTrial: false,
     };
   },
   computed: {
@@ -21,10 +28,18 @@ export default {
       }
       return "";
     },
+    canComplete() {
+      return this.inTrial && this.canCompleteTrial;
+    },
+    trialTimeText() {
+      if (!Number.isFinite(this.trialTimeLeft)) return "";
+      return `(${TimeSpan.fromMilliseconds(this.trialTimeLeft).toStringShort()} left)`;
+    },
     classObject() {
+      const unlocked = this.inTrial ? this.canComplete : this.canNexus;
       return {
-        "c-reality-button--unlocked": this.canNexus,
-        "c-reality-button--locked": !this.canNexus,
+        "c-reality-button--unlocked": unlocked,
+        "c-reality-button--locked": !unlocked,
       };
     }
   },
@@ -32,13 +47,24 @@ export default {
     update() {
       this.hasRealityStudy = TimeStudy.reality.isBought;
       this.canNexus = Nexus.isAvailable;
+      this.inTrial = NexusTrials.isRunning;
+      if (this.inTrial) {
+        const trial = NexusTrials.current;
+        this.trialName = trial.name;
+        this.trialGoal.copyFrom(trial.goal);
+        this.trialProgress = NexusTrials.displayProgress;
+        this.canCompleteTrial = NexusTrials.canComplete;
+        this.trialTimeLeft = NexusTrials.timeToComplete;
+        this.pointsGained = Nexus.gainedPoints;
+        return;
+      }
       if (!this.canNexus) return;
       this.pointsGained = Nexus.gainedPoints;
       this.nextPointEP = Nexus.epRequiredFor(this.pointsGained.plus(1));
       this.nexusTime = Time.thisRealityRealTime.totalMinutes;
     },
     handleClick() {
-      if (this.canNexus) Nexus.request();
+      if (this.inTrial ? this.canComplete : this.canNexus) Nexus.request();
     }
   }
 };
@@ -52,7 +78,29 @@ export default {
       @click="handleClick"
     >
       <div class="l-reality-button__contents">
-        <template v-if="canNexus">
+        <template v-if="inTrial">
+          <template v-if="canComplete">
+            <div class="c-reality-button__header">
+              Other trials await...
+            </div>
+            <div>Complete the Trial "{{ trialName }}"</div>
+            <div>Nexus Points gained: {{ format(pointsGained, 2) }}</div>
+          </template>
+          <template v-else-if="trialProgress > 0 || pointsGained.gte(trialGoal)">
+            <div class="c-reality-button__header">
+              {{ trialName }}
+            </div>
+            <div>Trial progress: {{ formatPercents(trialProgress, 1) }} {{ trialTimeText }}</div>
+            <div v-if="pointsGained.lt(trialGoal)">
+              Below the goal ({{ format(pointsGained, 2) }} / {{ format(trialGoal, 2) }}): paused
+            </div>
+          </template>
+          <template v-else>
+            <div>Reach {{ format(trialGoal, 2) }} Nexus Points to start the Trial's progress</div>
+            <div>Nexus Points gained: {{ format(pointsGained, 2) }}</div>
+          </template>
+        </template>
+        <template v-else-if="canNexus">
           <div class="c-reality-button__header">
             Enter the Nexus
           </div>

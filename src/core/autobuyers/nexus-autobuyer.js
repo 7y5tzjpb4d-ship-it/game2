@@ -26,6 +26,8 @@ export class NexusAutobuyerState extends AutobuyerState {
   tick() {
     // Offline progress gives Nexus Points at the recent rate instead (see Nexus.startOfflineGain)
     if (Nexus.offline !== null) return;
+    // No automatic Nexus in a Trial: it is completed with the Nexus button
+    if (NexusTrials.isRunning) return;
     if (!TimeStudy.reality.isBought) TimeStudy.reality.purchase(true);
     if (Nexus.isAvailable && Nexus.gainedPoints.gte(this.amount)) Nexus.reset();
   }

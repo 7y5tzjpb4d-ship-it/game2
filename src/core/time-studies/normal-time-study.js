@@ -72,7 +72,7 @@ export class NormalTimeStudyState extends TimeStudyState {
   }
 
   get isEffectActive() {
-    return this.isBought;
+    return this.isBought && !NexusTrials.isTimeStudyDisabled(this.id);
   }
 
   purchase(auto = false) {

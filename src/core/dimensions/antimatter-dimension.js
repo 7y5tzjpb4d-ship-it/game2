@@ -149,7 +149,7 @@ function applyNDPowers(mult, tier) {
   if (InfinityChallenge(4).isRunning && player.postC4Tier !== tier) {
     multiplier = multiplier.pow(InfinityChallenge(4).effectValue);
   }
-  if (InfinityChallenge(4).isCompleted) {
+  if (InfinityChallenge(4).reward.canBeApplied) {
     multiplier = multiplier.pow(InfinityChallenge(4).reward.effectValue);
   }
 
@@ -172,6 +172,9 @@ function applyNDPowers(mult, tier) {
   if (PelleStrikes.infinity.hasStrike) {
     multiplier = multiplier.pow(0.5);
   }
+
+  // Lone Dimension (Nexus Trials) reward
+  multiplier = multiplier.pow(NexusTrials.adPower);
 
 
   return multiplier;
@@ -579,6 +582,8 @@ class AntimatterDimensionState extends DimensionState {
   get productionPerSecond() {
     const tier = this.tier;
     if (Laitela.isRunning && tier > Laitela.maxAllowedDimension) return DC.D0;
+    const loneRestricted = NexusTrial.lone.isRunning && tier > TRIAL_CONFIG.loneMaxTier;
+    if (loneRestricted && TRIAL_CONFIG.loneProductionPow === 0) return DC.D0;
     let amount = this.totalAmount;
     if (NormalChallenge(12).isRunning) {
       if (tier === 2) amount = amount.pow(1.6);
@@ -599,6 +604,7 @@ class AntimatterDimensionState extends DimensionState {
       }
     }
     production = production.min(this.cappedProductionInNormalChallenges);
+    if (loneRestricted) production = production.pow(TRIAL_CONFIG.loneProductionPow);
     return production;
   }
 }

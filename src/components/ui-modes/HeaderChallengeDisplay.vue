@@ -38,6 +38,13 @@ export default {
         celestialReality(Ra, "Ra's", "ra"),
         celestialReality(Laitela, "Lai'tela's", "laitela"),
         {
+          name: token => `the Trial "${NexusTrial(token).name}" (${formatInt(NexusTrial(token).completions + 1)}/${
+            formatInt(TRIAL_CONFIG.maxCompletions)})`,
+          isActive: token => token > 0,
+          activityToken: () => player.nexus.trials.current,
+          isTrial: true,
+        },
+        {
           name: () => "Time Dilation",
           isActive: token => token,
           activityToken: () => player.dilation.active
@@ -118,6 +125,21 @@ export default {
       let names, clickFn;
       const isEC = Player.anyChallenge instanceof EternityChallengeState;
 
+      // A Trial alone (no challenge or Dilation inside it) is left without a reset
+      if (NexusTrials.isRunning && !Player.isInAnyChallenge && !player.dilation.active) {
+        if (player.options.confirmations.exitChallenge) {
+          Modal.exitChallenge.show({
+            challengeName: `the Trial "${NexusTrials.current.name}"`,
+            normalName: "Nexus",
+            hasHigherLayers: false,
+            exitFn: () => NexusTrials.exit(),
+          });
+        } else {
+          NexusTrials.exit();
+        }
+        return;
+      }
+
       // Dilation and ECs can't be exited independently and we have a special dilation-exit modal, so we have
       // to treat that particular case differently. The dilation modal itself will account for EC state
       if (player.dilation.active && (!Player.isInAnyChallenge || isEC)) {
@@ -174,11 +196,13 @@ export default {
       else if (fullName.match("Infinity Challenge")) Tab.challenges.infinity.show(true);
       else if (fullName.match("Eternity Challenge")) Tab.challenges.eternity.show(true);
       else if (player.dilation.active) Tab.eternity.dilation.show(true);
+      else if (fullName.match("the Trial")) Tab.challenges.trials.show(true);
       else Tab.celestials[celestial].show(true);
     },
     exitDisplay() {
       if (Player.isInAnyChallenge) return player.options.retryChallenge ? "Retry Challenge" : "Exit Challenge";
       if (player.dilation.active) return "Exit Dilation";
+      if (NexusTrials.isRunning) return "Exit Trial";
       if (this.resetCelestial) return "Restart Reality";
       return "Exit Reality";
     },

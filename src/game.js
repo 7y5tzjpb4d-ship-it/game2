@@ -152,6 +152,7 @@ export function gainedEternityPoints() {
     ep = ep.pow(getSecondaryGlyphEffect("timeEP"));
   }
   ep = ep.pow(BondUpgrade.eternalEcho.effectValue);
+  ep = ep.pow(NexusTrials.epPower);
 
   return ep.floor();
 }
@@ -400,6 +401,7 @@ export function realTimeMechanics(realDiff) {
   }
 
   DarkMatterDimensions.tick(realDiff);
+  NexusTrials.tick(realDiff);
 
   // When storing real time, skip everything else having to do with production once stats are updated
   if (Enslaved.isStoringRealTime) {

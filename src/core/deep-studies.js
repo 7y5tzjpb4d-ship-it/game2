@@ -129,8 +129,10 @@ class DeepStudyState {
     if (this.tier === 4) return DeepStudy.all.some(s => s.tier === 3 && s.isBought);
     const above = DeepStudy.all.find(s => s.tier === this.tier - 1 && s.config.column === this.config.column);
     if (!above.isBought) return false;
-    // Only one study of the third row at a time
-    if (this.tier === 3) return !DeepStudy.all.some(s => s.tier === 3 && s.isBought);
+    // Only one study of the third row at a time, more with the Shallow Waters reward (Nexus Trials)
+    if (this.tier === 3) {
+      return DeepStudy.all.filter(s => s.tier === 3 && s.isBought).length < NexusTrials.thirdRowLimit();
+    }
     return true;
   }
 
@@ -147,9 +149,14 @@ class DeepStudyState {
     return this.config.effect();
   }
 
-  // The study's effect when bought, otherwise the given neutral value
+  // Shallow Waters (Nexus Trials) turns off the effects of held studies
+  get isEffectActive() {
+    return this.isBought && !NexusTrial.shallow.isRunning;
+  }
+
+  // The study's effect when active, otherwise the given neutral value
   effectOrDefault(value) {
-    return this.isBought ? this.effectValue : value;
+    return this.isEffectActive ? this.effectValue : value;
   }
 
   purchase() {
@@ -198,7 +205,8 @@ export const DeepStudies = {
   },
 
   get maxDepth() {
-    return C.baseDepth + player.nexus.deep.depthBought + (Achievement(182).isUnlocked ? 1 : 0);
+    return C.baseDepth + player.nexus.deep.depthBought + (Achievement(182).isUnlocked ? 1 : 0) +
+      NexusTrials.shallowDepth();
   },
 
   get usedDepth() {
@@ -287,7 +295,7 @@ export const DeepStudies = {
   },
 
   get dtMultiplier() {
-    return DeepStudy.T3.isBought ? C.tachyonPathDT : 1;
+    return DeepStudy.T3.isEffectActive ? C.tachyonPathDT : 1;
   },
 
   get nexusUpgradeCostDivisor() {

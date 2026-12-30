@@ -14,7 +14,9 @@ export function effectiveBaseGalaxies() {
   // Effects.sum is intentional here - if EC8 is not completed,
   // this value should not be contributed to total replicanti galaxies
   replicantiGalaxies += nonActivePathReplicantiGalaxies * Effects.sum(EternityChallenge(8).reward);
-  let freeGalaxies = player.dilation.totalTachyonGalaxies;
+  // Galaxy Collapse (Nexus Trials): 0 in the Trial, more with its reward
+  replicantiGalaxies *= NexusTrials.galaxyFactor;
+  let freeGalaxies = player.dilation.totalTachyonGalaxies * NexusTrials.galaxyFactor;
   freeGalaxies *= 1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue;
   return Math.max(player.galaxies + GalaxyGenerator.galaxies + replicantiGalaxies + freeGalaxies, 0);
 }

@@ -246,6 +246,15 @@ export const tabs = [
           EternityChallenges.all.some(ec => ec.completions > 0),
         id: 2,
         hidable: true
+      },
+      {
+        key: "trials",
+        name: "Nexus Trials",
+        symbol: "<i class='fas fa-flag-checkered'></i>",
+        component: "NexusTrialsTab",
+        condition: () => NexusTrials.isUnlocked,
+        id: 3,
+        hidable: true
       }
     ],
   },
