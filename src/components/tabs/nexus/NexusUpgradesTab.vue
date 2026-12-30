@@ -97,6 +97,8 @@ export default {
     <div class="c-nexus-tab__info">
       Each purchase multiplies the cost by {{ formatInt(3) }},
       and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
+      From level {{ formatInt(50) }} on, each level raises the cost a little more than the last
+      ({{ formatInt(100) }} times at level {{ formatInt(70) }}).
       <template v-if="costDivisor > 1">
         All costs are divided by {{ formatInt(costDivisor) }} (Deep Study "Nexus Discount").
       </template>

@@ -263,6 +263,22 @@ function scaledCostSum(base, growth, levels) {
   return total;
 }
 
+// From this level on, each level multiplies the cost by a bit more than the last one did
+// (x10^1.05 at level 51, x10^1.5 at level 60, x100 at level 70, ...). Without it the upgrades
+// pay for themselves: past about level 55 one more level of each raises the NP gain by more than x10.
+const NEXUS_UPGRADE_STEEP_LEVEL = 50;
+const NEXUS_UPGRADE_STEEP_DIVISOR = 20;
+
+function nexusUpgradeCost(base, growth) {
+  const cost = scaledCost(base, growth);
+  return level => {
+    const over = level - NEXUS_UPGRADE_STEEP_LEVEL;
+    if (over <= 0) return cost(level);
+    const exponent = Math.log10(cost(level)) + over * (over + 1) / (2 * NEXUS_UPGRADE_STEEP_DIVISOR);
+    return exponent >= 308 ? Number.MAX_VALUE : 10 ** exponent;
+  };
+}
+
 class NexusUpgradeState {
   constructor(config) {
     this.config = config;
@@ -355,31 +371,31 @@ const nexusUpgradeConfigs = [
     id: "power",
     name: "Power",
     glyphEffects: ["powerpow", "powermult", "powerdimboost", "powerbuy10"],
-    cost: scaledCost(1, 3),
+    cost: nexusUpgradeCost(1, 3),
   },
   {
     id: "infinity",
     name: "Infinity",
     glyphEffects: ["infinitypow", "infinityrate", "infinityIP", "infinityinfmult"],
-    cost: scaledCost(1, 3),
+    cost: nexusUpgradeCost(1, 3),
   },
   {
     id: "replication",
     name: "Replicanti",
     glyphEffects: ["replicationspeed", "replicationpow", "replicationdtgain"],
-    cost: scaledCost(1, 3),
+    cost: nexusUpgradeCost(1, 3),
   },
   {
     id: "time",
     name: "Eternity",
     glyphEffects: ["timepow", "timespeed", "timeetermult", "timeEP"],
-    cost: scaledCost(1, 3),
+    cost: nexusUpgradeCost(1, 3),
   },
   {
     id: "dilation",
     name: "Dilation",
     glyphEffects: ["dilationDT", "dilationgalaxyThreshold", "dilationTTgen", "dilationpow"],
-    cost: scaledCost(1, 3),
+    cost: nexusUpgradeCost(1, 3),
   },
 ].map(config => ({ ...config, group: "repeat", effect: level => level }));
 
