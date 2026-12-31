@@ -239,7 +239,9 @@ export const glyphEffects = {
     // We also introduce a 3x mult per glyph after the first, so that stacking level 1, 0% glyphs still has an effect.
     // This is still just a flat DT mult when stacking multiple glyphs, but at least it's bigger than 2 or 3.
     combine: effects => ({
-      value: effects.length === 0 ? 0 : effects.reduce(Number.prodReducer, Math.pow(0.0001, 1 - effects.length)),
+      // (Nexus mod) Multiply the ratios to 0.0001 one by one: 0.0001^(1 - n) alone overflows to Infinity past 77
+      // effects, which Nexus Upgrade levels reach, and Infinity then zeroed Dilated Time gain.
+      value: effects.length === 0 ? 0 : 0.0001 * effects.reduce((prod, e) => prod * (e / 0.0001), 1),
       capped: false
     }),
     conversion: x => x,

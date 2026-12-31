@@ -263,15 +263,17 @@ function scaledCostSum(base, growth, levels) {
   return total;
 }
 
-// After this level, each purchase multiplies the cost by 10^1.2, and that step's exponent grows by 5% per level
-// (x10^1.2 at level 51, x10^1.9 at level 60, x10^3.0 at level 70, x10^4.9 at level 80). Each level of every
+// After this level, each purchase multiplies the cost by 10^1.2, and that step's exponent grows by 7% per level
+// (x10^1.2 at level 51, x10^2.2 at level 60, x10^4.3 at level 70, x10^8.5 at level 80). Each level of every
 // upgrade raises the EP exponent by about 2.5%, so the NP gain from one more level grows with the level too:
 // a step that only grows by a fixed amount is caught up with sooner or later, and then NP runs away (seen in
 // the sims past NP 1e61). A geometric step outgrows it. Making the exponent itself geometric (x1.04 per
-// level) was tried too, but that jumps by x10^1.8 right at level 51 and stalled progress for days.
+// level) was tried too, but that jumps by x10^1.8 right at level 51 and stalled progress for days; with a 5%
+// growth, the NP gain from one more level kept up with the step around levels 64-78 and NP ran from 1e66 to 1e111
+// in a day and a half.
 const NEXUS_UPGRADE_STEEP_LEVEL = 50;
 const NEXUS_UPGRADE_FIRST_STEP = 1.2;
-const NEXUS_UPGRADE_STEP_RATIO = 1.05;
+const NEXUS_UPGRADE_STEP_RATIO = 1.07;
 
 function nexusUpgradeCost(base, growth) {
   const cost = scaledCost(base, growth);
