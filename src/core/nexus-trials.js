@@ -67,7 +67,7 @@ const TRIAL_CONFIGS = [
   },
   {
     id: 5, key: "galaxy", name: "Galaxy Collapse", unlockAt: 6,
-    goals: [1e40, 1e49, 1e58],
+    goals: [1e40, 1e47, 1e54],
     restriction: () => "Tachyon Galaxies and Replicanti Galaxies count as 0.",
     reward: c => `Tachyon Galaxies and Replicanti Galaxies ${formatX(1 + C.galaxyReward * c, 2, 2)}`,
   },
