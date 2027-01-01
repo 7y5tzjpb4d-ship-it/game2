@@ -98,7 +98,8 @@ export default {
       Each purchase multiplies the cost by {{ formatInt(3) }},
       and by {{ formatInt(10) }} after level {{ formatInt(10) }}.
       After level {{ formatInt(50) }}, each purchase multiplies the cost by {{ format(10 ** 1.2, 2, 2) }}
-      instead, and this multiplier's exponent grows by {{ formatPercents(0.07) }} with each purchase.
+      instead, and this multiplier's exponent grows by {{ formatPercents(0.05) }} with each purchase
+      ({{ formatPercents(0.1) }} from level {{ formatInt(64) }} on).
       <template v-if="costDivisor > 1">
         All costs are divided by {{ formatInt(costDivisor) }} (Deep Study "Nexus Discount").
       </template>

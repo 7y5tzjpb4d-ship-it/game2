@@ -263,17 +263,34 @@ function scaledCostSum(base, growth, levels) {
   return total;
 }
 
-// After this level, each purchase multiplies the cost by 10^1.2, and that step's exponent grows by 7% per level
-// (x10^1.2 at level 51, x10^2.2 at level 60, x10^4.3 at level 70, x10^8.5 at level 80). Each level of every
-// upgrade raises the EP exponent by about 2.5%, so the NP gain from one more level grows with the level too:
-// a step that only grows by a fixed amount is caught up with sooner or later, and then NP runs away (seen in
-// the sims past NP 1e61). A geometric step outgrows it. Making the exponent itself geometric (x1.04 per
-// level) was tried too, but that jumps by x10^1.8 right at level 51 and stalled progress for days; with a 5%
-// growth, the NP gain from one more level kept up with the step around levels 64-78 and NP ran from 1e66 to 1e111
-// in a day and a half.
+// After level 50, each purchase multiplies the cost by 10^1.2, and that step's exponent grows by 5% per level up to
+// level 64, then by 10% per level (x10^1.2 at level 51, x10^1.9 at level 60, x10^3.6 at level 70, x10^9.4 at
+// level 80). Each level of every upgrade raises the EP exponent by about 2.5%, so the NP gain from one more level
+// grows with the level too: a step that only grows by a fixed amount is caught up with sooner or later, and then
+// NP runs away (seen in the sims past NP 1e61). A geometric step outgrows it. Tried in the sims:
+// - a geometric exponent (x1.04 per level): jumps by x10^1.8 right at level 51 and stalled progress for days;
+// - 5% growth throughout: the gain from one more level kept up with the step around levels 64-78, and NP ran from
+//   1e66 to 1e111 in a day and a half;
+// - 7% growth throughout: progress crawled at under one order of magnitude a day around levels 57-58.
 const NEXUS_UPGRADE_STEEP_LEVEL = 50;
 const NEXUS_UPGRADE_FIRST_STEP = 1.2;
-const NEXUS_UPGRADE_STEP_RATIO = 1.07;
+const NEXUS_UPGRADE_STEP_RATIO = 1.05;
+const NEXUS_UPGRADE_LATE_LEVEL = 64;
+const NEXUS_UPGRADE_LATE_STEP_RATIO = 1.1;
+
+// The cost exponent past level 50, as a sum of the steps
+function nexusUpgradeSteepExponent(over) {
+  let exponent = 0;
+  let step = NEXUS_UPGRADE_FIRST_STEP;
+  for (let k = 1; k <= over; k++) {
+    exponent += step;
+    if (exponent >= 308) break;
+    step *= NEXUS_UPGRADE_STEEP_LEVEL + k < NEXUS_UPGRADE_LATE_LEVEL
+      ? NEXUS_UPGRADE_STEP_RATIO
+      : NEXUS_UPGRADE_LATE_STEP_RATIO;
+  }
+  return exponent;
+}
 
 function nexusUpgradeCost(base, growth) {
   const cost = scaledCost(base, growth);
@@ -281,8 +298,7 @@ function nexusUpgradeCost(base, growth) {
   return level => {
     const over = level - NEXUS_UPGRADE_STEEP_LEVEL;
     if (over <= 0) return cost(level);
-    const exponent = steepStart +
-      NEXUS_UPGRADE_FIRST_STEP * (NEXUS_UPGRADE_STEP_RATIO ** over - 1) / (NEXUS_UPGRADE_STEP_RATIO - 1);
+    const exponent = steepStart + nexusUpgradeSteepExponent(over);
     return exponent >= 308 ? Number.MAX_VALUE : 10 ** exponent;
   };
 }
