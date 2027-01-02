@@ -1,7 +1,7 @@
 # Nexus MOD 全体構成メモ
 
 Antimatter Dimensions の Reality 以降を、新レイヤー **Nexus** に置き換えた MOD です。
-現在は **第0章**（Nexus の基本ループ）、**第1章**（Flux Dimensions）、**第2章**（Aspects と Bonds）を実装しています。
+現在は **第0章**（Nexus の基本ループ）、**第1章**（Flux Dimensions）、**第2章**（Aspects と Bonds）、**第3章**（Deep Studies）、**第4章**（Nexus Trials）を実装しています。
 
 「章」は開発上の便宜的な呼び名で、ゲーム内には表示しません。
 
@@ -76,7 +76,12 @@ Eternity 以下はすべてリセットされます（Reality の処理 `finishP
   - Power の「Dimension Boost 倍率」だけはレベル 1 グリフだとちょうど ×1（効果なし）になるため、例外で 1 Lv あたり固定 ×1.2（累計 ×1.2^Lv）。
 - 効果の重なり方は本家のグリフと同じ（累乗は指数を足し算、倍率は掛け算）。
 - 実装は `getGlyphEffectValues`（`src/core/glyphs/glyph-effects.js`）に NU のレベル分の値を足しているだけ。ゲーム中の適用箇所や倍率の内訳（Glyph Effects）は本家のものをそのまま使う。
-- 価格はすべて 1×3^Lv（Lv10 を超えると伸びが ×10）。上限なし。
+- 価格はすべて 1×3^Lv（Lv10 を超えると伸びが ×10）。Lv50 から先はもっと急になる（第4章で変更、下の表と第4章の節）。価格が約 1e308 を超える Lv（Lv88 ごろ）が実質の上限。
+
+| Lv | 51 | 55 | 60 | 64 | 65 | 70 | 75 | 80 | 85 |
+|---|---|---|---|---|---|---|---|---|---|
+| 価格（NP） | 1e46 | 1e51 | 1e60 | 1e68 | 1e71 | 1e88 | 1e114 | 1e158 | 1e228 |
+| 1 Lv で増える桁 | 1.2 | 1.5 | 1.9 | 2.3 | 2.5 | 4.0 | 6.4 | 10.4 | 16.8 |
 
 | 名前 | グリフ | 1 Lv あたりの効果 |
 |---|---|---|
@@ -181,6 +186,8 @@ Replication グリフの 4 つ目の効果（グリフレベルへの Replicanti
 | `src/components/tabs/nexus/AspectsTab.vue` | Aspects 画面 |
 | `src/core/deep-studies.js` | 第3章 Deep Studies（調整値 `DEEP_CONFIG`、EP の自動獲得、購入上限の緩和の切り替え） |
 | `src/components/tabs/time-studies/DeepStudiesTab.vue`・`DeepStudiesSection.vue`・`DeepStudyButton.vue` | Eternity タブの「Deep Studies」サブタブ |
+| `src/core/nexus-trials.js` | 第4章 Nexus Trials（調整値 `TRIAL_CONFIG`・`TRIAL_CONFIGS`、制限と報酬） |
+| `src/components/tabs/nexus-trials/NexusTrialsTab.vue` | Challenges タブの「Nexus Trials」サブタブ |
 | `src/core/secret-formula/multiplier-tab/` | 倍率内訳の Nexus 項目 |
 | `src/core/glyphs/glyph-effects.js` | Nexus Upgrade をグリフ効果として足し込む箇所 |
 
@@ -404,7 +411,7 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 | 187 | Theorem hoarder | TT 1e50 | |
 | 188 | Overflowing Nexus | NP 1e25 | |
 
-- 元の 18 行目（Pelle 用）の報酬を参照していたコードは外した。19 行目以降は引き続き非表示。
+- 元の 18 行目（Pelle 用）の報酬を参照していたコードは外した。19 行目は第4章で追加。
 
 ### 調整（仕様案からの変更）
 - 仕様案の値では約 20 分で全部のスタディが揃い、1 時間ほどで NP が e999 になった（暴走）。Depth の費用を表にして急にし、3・4 段目の TT を 1e45・1e50 にした。
@@ -434,9 +441,80 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 - 常に Dilation に入ったままだと、Eternity も Nexus も起きずに進まない（暴走はしない）。
 - 動作確認: 各効果の倍率、ツリーの決まり、Depth の最大、振り直し、プリセット、文字列の読み込み、セーブの読み直し、オフライン 1 時間、EP の自動獲得（ゲームスピード込みで毎秒 1%、自動 Eternity が止まらない）、IP ×2 と DU の上限の先、Bond アップグレードのコスト（Lv25 から ×10）、iPhone の画面。
 
-## 11. 今後の予定・メモ
+## 11. 第4章: Nexus Trials
 
-- 第4章「Nexus Trials」は仕様案のみ（`docs/design/nexus-trials/`、2026-12-29）。未実装。制限付きの Nexus の周回 6 種を 3 回ずつ達成する案（重い代わりに報酬が強い）。TS の分岐の全購入・ID の購入上限の緩和は第5章以降に回した（ユーザーの判断）。
+詳細設計書: `docs/design/nexus-trials/design.pdf`（実装版、2027-01-02）
+
+### 解禁
+- **Abyss を持っている**とき、NU 画面の下の「Trial Core」を **1e40 NP** で購入（NP は消費）。Challenges タブに「Nexus Trials」サブタブが出る。
+
+### 仕組み
+- **Trial**: 制限付きの Nexus の周回。「Start」で Nexus が 1 回起き、次の周回が制限付きになる。同時に 1 つ。
+- **進み具合**: その周回で得られる NP が目標以上の間だけ、実時間で溜まる（オフライン中も）。目標ちょうどで 2 / 4 / 8 時間（1 / 2 / 3 回目）、速さは ×(得られる NP ÷ 目標)^0.1。下回ると止まる（減らない）。
+- **達成**: 100% になると Nexus ボタンが「Other trials await... Complete the Trial」に変わり、押すと Nexus して達成（EC のときの Eternity ボタンと同じ）。自動では達成しない。
+- Trial 中は自動 Nexus が動かない。オフラインの「直近 10 回の Nexus の平均で NP を足す」処理も使わない。
+- やめる: Trials タブの「Exit」か画面上部の「Exit Trial」（リセットなし、進み具合は 0 に）。
+- 1 つの Trial は 3 回まで。達成回数・報酬・Trial Core は Nexus で消えない。
+
+| # | 名前 | 制限 | 解禁（合計回数） | 目標（1 / 2 / 3 回目） | 報酬（c = 達成回数） |
+|---|---|---|---|---|---|
+| 1 | Lone Dimension | 2〜8 番目の AD の生産 ^0.97 | 0 | 1e37 / 1e46 / 1e55 | AD の倍率 ^(1+0.01c) |
+| 2 | Shallow Waters | Deep Studies と Flux の効果がない | 0 | 1e39 / 1e48 / 1e57 | Depth +2 / 3 段目を 2 つ / Depth +4 と 3 段目を 3 つ |
+| 3 | Forgotten Challenges | EC と IC の報酬がない | 2 | 1e38 / 1e47 / 1e56 | IC 1・3・6・8 の報酬の倍率 ^(1+0.1c) |
+| 4 | Narrow Path | TS 121〜143 と 201〜234 の効果がない | 4 | 1e43 / 1e52 / 1e61 | 得られる NP ×10^c |
+| 5 | Galaxy Collapse | Tachyon Galaxy と Replicanti Galaxy を 0 個 | 6 | 1e40 / 1e47 / 1e54 | 両方の Galaxy ×(1+0.05c) |
+| 6 | Fading Eternity | 得られる EP ^0.7 / ^0.5 / ^0.3（回数ごとに強く） | 8 | 1e41 / 1e34 / 1e24 | 得られる EP ^(1+0.01c) |
+
+- 画面: Nexus Trials タブ（6 つの欄、最高値・今の報酬と次の報酬・進み具合のバー）、Nexus ボタンの 3 つの表示、画面上部の「the Trial "名前" (回数/3)」、統計（Trial completions）、倍率内訳（NP に「Nexus Trials」）。色は赤系 `--color-trial`。
+
+### 実績（19 行目を追加）
+
+| ID | 名前 | 条件 | 報酬 |
+|---|---|---|---|
+| 191 | Put to the test | Trial を 1 回達成 | |
+| 192 | Six of a kind | 6 種類をそれぞれ 1 回以上 | 得られる NP ×10 |
+| 193 | Third time lucky | どれか 1 つを 3 回 | |
+| 194 | Double depth | 3 段目の Deep Study を 2 つ同時に持つ | |
+| 195 | Halfway down | 合計 9 回 | |
+| 196 | Trial and triumph | 合計 18 回 | Bond の生産 ×10 |
+| 197 | Deeper still | NP 1e50 | |
+| 198 | Overpowered | 2 回目以降の進み具合を 1 時間以内に 100% | |
+
+### NU の価格の変更（Lv50 から先）
+- Lv51 から、1 Lv ごとの価格の伸びを ×10^1.2 から始めて、その桁数を 1 Lv ごとに +5%（Lv64 から先は +10%）大きくする（`src/core/nexus.js`、表は 4 章）。
+- 理由: NU は 1 Lv ごとに EP の指数を約 2.5% 上げるので、Lv が上がるほど 1 Lv で増える NP も大きい（Lv50 で約 1.5 桁、Lv80 で約 4.5 桁）。Trial の報酬が重なると NU の Lv が一気に増える暴走になった。
+- 試したもの: 指数 ×1.04（Lv53 で何日も止まる）、+5% のまま（Lv64〜78 で 1.5 日に NP 1e66 → 1e111）、+7% のまま（Lv57〜58 で 1 日 1 桁未満）。
+
+### Dilated Time が 0 になる不具合の修正
+- Replicanti の NU が Lv78 を超えると DT の獲得と Tachyon Galaxy が 0 になった。グリフ効果「Replicanti 量に応じた DT 倍率」のまとめ方 0.0001^(1−n) が効果 77 個を超えると無限大になり、Decimal × 無限大 = 0 になっていた。比を 1 つずつ掛ける式に直した（`src/core/secret-formula/reality/glyph-effects.js`）。公開中の版にもあるが、Lv78 未満では起きない。
+
+### 調整（仕様案からの変更）
+- Lone Dimension: 仕様案の「生産 0」は普段より 31 桁低く重すぎたので ^0.97（約 5 桁）。
+- Forgotten Challenges の報酬: 仕様案の「EC の報酬を 5+2c 回分」は NP が 1e61 → 1e92 に跳ねたので、IC の報酬の強化に変えた（ユーザーの判断）。
+- Galaxy Collapse の目標: 1e41 / 1e50 / 1e59 → 1e40 / 1e47 / 1e54（NU が Lv75 で止まって 3 回目が届かなかったため、ユーザーの判断）。
+- 6 つ目は Fading Boosts から Fading Eternity に（ユーザーの判断）。場所は Challenges タブ（ユーザーの判断）。
+
+### 進行の目安（ユーザーの遊び方の再現、第3章の終わりのセーブから）
+Trial は日中（16 時間）に 30 分ごとに見て、届きそうなものに入り、見るたびに買えるものを買う想定。
+
+| 日 | 出来事 |
+|---|---|
+| 0.56 | Trial Core |
+| 2.62 / 3.10 | Lone 1/3（実績 191）/ Shallow 1/3 |
+| 9.45 / 9.64 | Lone 2/3 / Shallow 2/3（実績 194） |
+| 10.14 / 11.14 | Forgotten 1/3 / Narrow 1/3 |
+| 12.01〜12.60 | Lone 3/3（193）、Shallow 3/3、Fading 1/3（195）・2/3、Forgotten 2/3 |
+| 13.01〜13.64 | Galaxy 1/3（192）、Narrow 2/3（198）、Forgotten 3/3、Fading 3/3、Galaxy 2/3 |
+| 14.01 / 15.01 | Narrow 3/3 / Galaxy 3/3（196、18/18） |
+
+- 1 回の Trial は 30 分〜13.5 時間（ほとんど数時間以内）。Trial Core から全部で約 14.5 日。
+- NU（全部）: 0 日 Lv45 → 7.8 日 Lv58 → 11.8 日 Lv64 → 13.8 日 Lv73 → 15 日 Lv75（ここでほぼ止まる。Lv76 は約 1e121 NP、1 回の Nexus は約 1e108）。
+- 7.8 日目までは 1 つ前の価格（+7%）で流した分を使ったので、実際はそこまでが少し早い。
+- 動作確認: 上のシミュレーションで開始・進み具合・達成・やめる・夜の間のオフライン・実績・自動 Nexus の停止が動いた。DT の不具合の修正（全 NU Lv79・Lv99）。iPhone 13 の画面（Trials タブ・Nexus ボタン・画面上部）。
+
+## 12. 今後の予定・メモ
+
+- 第4章「Nexus Trials」は実装済み（2027-01-02）。NU は実質 Lv75 で止まる。第5章以降の候補（ユーザーに概要を説明済み、仕様はまだ）: TS の分岐の全購入、ID の購入上限の緩和（費用を重く）、NU の上限の先の新しい要素。
 - 第4章以降でやりたいこと（ユーザーの要望、2026-12-28）: Time Studies の「どれか 1 つしか選べない」分岐を、段階的に全部買えるようにする。
   - 最初は Active / Passive / Idle の分岐（121〜123 とその下の 131〜143）を全部買えるようにする。
   - 次に 200 番台（221〜234 の左右の組）も全部買えるようにする。
