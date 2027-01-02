@@ -476,14 +476,10 @@ window.player = {
       unlocked: false,
       // Id of the running Trial, 0 for none
       current: 0,
-      // Progress of the running Trial, 0 to 1
-      progress: 0,
       completions: [0, 0, 0, 0, 0, 0],
       // Highest Nexus Point gain reached in each Trial
       best: [DC.D0, DC.D0, DC.D0, DC.D0, DC.D0, DC.D0],
       confirm: true,
-      // Real ms the running Trial's progress has been filling (achievement 198)
-      fillTime: 0,
     },
   },
   reality: {

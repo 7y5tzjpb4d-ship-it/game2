@@ -13,7 +13,6 @@ export default {
       inTrial: false,
       trialName: "",
       trialGoal: new Decimal(),
-      trialProgress: 0,
       canCompleteTrial: false,
     };
   },
@@ -47,7 +46,6 @@ export default {
         const trial = NexusTrials.current;
         this.trialName = trial.name;
         this.trialGoal.copyFrom(trial.goal);
-        this.trialProgress = NexusTrials.displayProgress;
         this.canCompleteTrial = NexusTrials.canComplete;
         this.pointsGained = Nexus.gainedPoints;
         return;
@@ -80,17 +78,8 @@ export default {
             <div>Complete the Trial "{{ trialName }}"</div>
             <div>Nexus Points gained: {{ format(pointsGained, 2) }}</div>
           </template>
-          <template v-else-if="trialProgress > 0 || pointsGained.gte(trialGoal)">
-            <div class="c-reality-button__header">
-              {{ trialName }}
-            </div>
-            <div>Trial progress: {{ formatPercents(trialProgress, 1) }}</div>
-            <div v-if="pointsGained.lt(trialGoal)">
-              Below the goal ({{ format(pointsGained, 2) }} / {{ format(trialGoal, 2) }}): paused
-            </div>
-          </template>
           <template v-else>
-            <div>Reach {{ format(trialGoal, 2) }} Nexus Points to start the Trial's progress</div>
+            <div>Reach {{ format(trialGoal, 2) }} Nexus Points to complete the Trial "{{ trialName }}"</div>
             <div>Nexus Points gained: {{ format(pointsGained, 2) }}</div>
           </template>
         </template>

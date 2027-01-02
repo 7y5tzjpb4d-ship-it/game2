@@ -16,8 +16,8 @@
 1. Abyss を持っている状態で、NP 1e40 を払って **Trial Core** を買う（1 回きり、NU タブの Depth Core の下）。
 2. Challenges タブに **Nexus Trials** のサブタブが出る。
 3. Trial を選んで始めると Nexus が 1 回起き、その周回はその Trial の**制限付き**になる。
-4. 周回中に「この周回で得られる NP」が**目標**以上になると、**進み具合**が溜まり始める。
-5. 進み具合が 100% になると、Nexus ボタンが達成のボタンに変わる。押すと Nexus して達成（EC のときの Eternity ボタンと同じ）。
+4. 周回中に「この周回で得られる NP」が**目標**以上になると、Nexus ボタンが達成のボタンに変わる。
+5. 押すと Nexus して達成（EC のときの Eternity ボタンと同じ）。
 6. 1 つの Trial は 3 回まで達成できる。回数ごとに目標と必要な時間が上がり、報酬が強くなる。
 
 # 2. 解禁
@@ -41,34 +41,25 @@
 - **自動 Nexus は動かない**。自動 Eternity などはそのまま動く。Dilation には普段どおり入れる。
 - オフライン中の「直近 10 回の Nexus の平均で NP を足す」処理は、Trial 中は使わない（周回をそのまま計算する）。
 
-## 3.3 進み具合
-- 得られる NP が目標以上の間だけ溜まる。下回っている間は止まる（減らない）。
-- 溜まる速さ = 100% ÷ 基準の時間 × (得られる NP ÷ 目標)^0.1（実時間。オフライン中も溜まる）
-
-| 回数 | 基準の時間（目標ちょうど） | 目標の 1e10 倍 | 1e20 倍 |
-|---|---|---|---|
-| 1 回目 | 2 時間 | 12 分 | 1.2 分 |
-| 2 回目 | 4 時間 | 24 分 | 2.4 分 |
-| 3 回目 | 8 時間 | 48 分 | 4.8 分 |
-
-- 想定する遊び方: 日中にときどき画面を見て、アップグレードを買いながら挑戦し、1 回が数十分〜数時間で終わる（ユーザーの想定）。
-- やめる・入り直すと 0 から。
+## 3.3 達成（目標に届いたらすぐ）
+- 得られる NP が目標以上になった時点で、Nexus ボタンで達成できる。
+- 以前は、目標に届いてから「進み具合」が実時間で溜まる（目標ちょうどで 2 / 4 / 8 時間）仕組みだった。目標に届いてもクリアにならないのが分かりにくいというユーザーの指摘で、なくした（2027-01-02、ユーザーの判断）。
+- 残り時間や、かかる時間は画面に出さない（ユーザーの要望）。
 
 ## 3.4 Nexus ボタン
 
 | 状態 | Nexus ボタンの文 |
 |---|---|
-| 目標に届いていない | Reach 1e55 Nexus Points to start the Trial's progress（と得られる NP） |
-| 進み具合が溜まっている | Trial progress: 37.0%。目標を下回ると「paused」 |
-| 100% | Other trials await... / Complete the Trial "名前" / Nexus Points gained |
+| 目標に届いていない | Reach 1e55 Nexus Points to complete the Trial "名前"（と得られる NP） |
+| 目標に届いた | Other trials await... / Complete the Trial "名前" / Nexus Points gained |
 
-- 100% で押すと Nexus して達成回数 +1、通知が出て Trial は終わる。自動では達成しない。
-- 残り時間や、達成までにかかる時間は画面に出さない（ユーザーの要望、2027-01-02）。Trials タブ・Nexus ボタン・開始の確認画面には、目標と進み具合（%）だけを出す。
+- 押すと Nexus して達成回数 +1、通知が出て Trial は終わる。自動では達成しない。
+- Trials タブの欄には「Not at the goal yet」か「Goal reached: complete it with the Nexus button」と出る。
 
 ## 3.5 やめる
-- Trials タブの「Exit」か、画面上部の「Exit Trial」。リセットはせず、制限が外れて進み具合は 0 に戻る。
+- Trials タブの「Exit (no reset)」か、画面上部の「Exit Trial」。リセットはせず、制限が外れる。
 
-![Trial 中の Nexus Trials タブ（iPhone 13、シミュレーションのセーブ。Lone Dimension の 3 回目が 100%）](trial_running.png)
+![Trial 中の Nexus Trials タブ（iPhone 13、シミュレーションのセーブ。進み具合のあった版の画面）](trial_running.png)
 
 # 4. Trial
 
@@ -113,7 +104,7 @@
 | 195 | Halfway down | 達成回数の合計 9 | |
 | 196 | Trial and triumph | 達成回数の合計 18 | Bond の生産 ×10 |
 | 197 | Deeper still | NP 1e50 | |
-| 198 | Overpowered | 2 回目以降の進み具合を 1 時間以内に 100% にする | |
+| 198 | Overpowered | 2 回目以降の達成を、Trial を始めてから 5 分以内にする | |
 
 # 6. ほかの画面
 - **NU タブ**: Depth Core の下に Trial Core の欄。NU の価格の説明文に、Lv50 から先の伸び方（8 章）を書いた。
@@ -127,11 +118,9 @@
 |---|---|---|
 | unlocked | false | Trial Core を買ったか |
 | current | 0 | 入っている Trial（0 は入っていない） |
-| progress | 0 | 進み具合（0〜1） |
 | completions | [0,0,0,0,0,0] | Trial ごとの達成回数 |
 | best | [0,…]（Decimal） | Trial ごとの、得られる NP の最高値 |
 | confirm | true | 始めるときの確認 |
-| fillTime | 0 | 進み具合が溜まっている実時間（実績 198） |
 
 - 調整用の値は `src/core/nexus-trials.js` の `TRIAL_CONFIG` と `TRIAL_CONFIGS` にまとめた。
 
@@ -173,6 +162,7 @@ Trial の報酬で NP の伸びが速くなり、NU の Lv が一気に増える
 # 11. シミュレーションの結果
 
 ## 11.1 やり方
+- **注意**: このシミュレーションは、目標に届いてから進み具合を溜める仕組み（2 / 4 / 8 時間）があった版で流したもの。目標に届いたらすぐ達成できる今の版では、まだ流し直していない。各 Trial は、下の表の日付から「Trial 中の時間」の分ほど早く達成できる見込み（目標に届いた日付はほぼ変わらない）。
 - 第3章の終わりのセーブ（Depth Core の購入から約 7.8 日、NP 3.3e38、NU 全部 Lv45）から流した。
 - 普段の遊び方（放置、DU「TP ×3」を買ったら Dilation に入って TP が増えたら抜ける、NP が頭打ちで Nexus して買える NU を買う、自動 Eternity は前回の 1e1000 倍）。
 - Trial: 日中（16 時間）は 30 分ごとに画面を見る。届きそうな Trial に入り、見るたびに買えるものを買い、100% なら達成ボタンを押す。届かなければやめる。夜は入らない（夜の間に 100% になったら朝に押す）。
@@ -205,7 +195,7 @@ Trial の報酬で NP の伸びが速くなり、NU の Lv が一気に増える
 | 15.01 | Galaxy Collapse 3/3、実績 196（18/18） | 570 分 |
 
 - 全 18 回を、Trial Core の購入から約 14.5 日で達成。実績 191〜198 もすべて解禁。
-- 1 回の Trial の長さは 30 分〜13.5 時間（ほとんどは数時間以内）。
+- 1 回の Trial の長さは 30 分〜13.5 時間（ほとんどは数時間以内、進み具合の溜まる時間を含む）。
 
 ## 11.3 NP と NU
 
@@ -226,11 +216,11 @@ Trial の報酬で NP の伸びが速くなり、NU の Lv が一気に増える
 
 | ファイル | 内容 |
 |---|---|
-| src/core/nexus-trials.js（新規） | 調整値、開始・進み具合・達成・やめる、制限と報酬 |
+| src/core/nexus-trials.js（新規） | 調整値、開始・達成・やめる、制限と報酬 |
 | src/core/player.js | セーブデータ |
 | src/core/nexus.js | Trial 中の Nexus ボタン、NU の価格（8 章） |
 | src/core/autobuyers/nexus-autobuyer.js | Trial 中は自動 Nexus を止める |
-| src/game.js | tick で進み具合を溜める |
+| src/game.js | tick で Trial ごとの最高値を記録する |
 | src/core/dimensions/antimatter-dimension.js | Lone Dimension |
 | src/core/deep-studies.js、src/core/flux.js | Shallow Waters |
 | src/core/eternity-challenge.js、src/core/infinity-challenges.js、secret-formula/challenges/infinity-challenges.js、src/core/tickspeed.js、src/core/dimboost.js | Forgotten Challenges |

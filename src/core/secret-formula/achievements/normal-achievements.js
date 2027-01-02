@@ -1379,6 +1379,8 @@ export const normalAchievements = [
   {
     id: 198,
     name: "Overpowered",
-    description: "Fill a Nexus Trial's progress within an hour (second or later completion).",
+    get description() {
+      return `Complete a Nexus Trial within ${formatInt(5)} minutes of starting it (second or later completion).`;
+    },
   },
 ];

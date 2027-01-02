@@ -12,9 +12,7 @@ export default {
       maxTotal: 18,
       confirm: true,
       gain: new Decimal(0),
-      progress: 0,
       canComplete: false,
-      isPaused: false,
       trials: NexusTrial.all.map(() => ({
         isUnlocked: false,
         completions: 0,
@@ -37,9 +35,7 @@ export default {
       this.maxTotal = NexusTrials.maxTotalCompletions;
       this.confirm = player.nexus.trials.confirm;
       this.gain.copyFrom(Nexus.gainedPoints);
-      this.progress = NexusTrials.displayProgress;
       this.canComplete = NexusTrials.canComplete;
-      this.isPaused = NexusTrials.progressRate === 0;
       for (const trial of NexusTrial.all) {
         const data = this.trials[trial.id - 1];
         data.isUnlocked = trial.isUnlocked;
@@ -64,11 +60,6 @@ export default {
     pips(completions) {
       return Array.range(0, this.maxCompletions).map(i => (i < completions ? "●" : "○")).join("");
     },
-    progressNote() {
-      if (this.canComplete) return " (Complete it with the Nexus button)";
-      if (this.isPaused) return " (Below the goal: progress is paused)";
-      return "";
-    },
     boxClass(data) {
       return {
         "c-trial": true,
@@ -87,9 +78,8 @@ export default {
       Trial completions: <b>{{ formatInt(total) }} / {{ formatInt(maxTotal) }}</b>
     </div>
     <div class="c-trials__info">
-      A Trial is a Nexus run with a restriction. While the Nexus Points the run would give are at least the goal,
-      its progress fills up over real time (faster the further above the goal). At 100%, the Nexus button completes
-      it. There is no automatic Nexus in a Trial. Each Trial can be completed {{ formatInt(maxCompletions) }} times.
+      A Trial is a Nexus run with a restriction. Once the Nexus Points the run would give reach the goal, the Nexus
+      button completes it. There is no automatic Nexus in a Trial. Each Trial can be completed {{ formatInt(maxCompletions) }} times.
     </div>
     <PrimaryButton
       class="o-primary-btn--subtab-option"
@@ -125,18 +115,20 @@ export default {
           </div>
           <template v-if="trials[trial.id - 1].isRunning">
             <div>Current gain: {{ format(gain, 2) }} Nexus Points</div>
-            <div class="c-trial__bar">
-              <div
-                class="c-trial__bar-fill"
-                :style="{ width: `${progress * 100}%` }"
-              />
+            <div
+              v-if="canComplete"
+              class="c-trial__done"
+            >
+              Goal reached: complete it with the Nexus button
             </div>
-            <div>{{ formatPercents(progress, 1) }}{{ progressNote() }}</div>
+            <div v-else>
+              Not at the goal yet
+            </div>
             <PrimaryButton
               class="c-trial__btn"
               @click="exit"
             >
-              Exit (no reset, progress is lost)
+              Exit (no reset)
             </PrimaryButton>
           </template>
           <div
@@ -235,19 +227,6 @@ export default {
 
 .c-trial__reward {
   font-size: 1.05rem;
-}
-
-.c-trial__bar {
-  width: 90%;
-  height: 1rem;
-  border: 0.1rem solid var(--color-trial);
-  border-radius: 0.3rem;
-  overflow: hidden;
-}
-
-.c-trial__bar-fill {
-  height: 100%;
-  background-color: var(--color-trial);
 }
 
 .c-trial__done {

@@ -2,18 +2,17 @@ import { DC } from "./constants";
 
 // Nexus Trials (the part of the Nexus mod after Deep Studies).
 // Unlocked by buying the Trial Core with Nexus Points once the Abyss is held. A Trial is a Nexus run with a
-// restriction. While the Nexus Points the run would give are at least the goal, the Trial's progress fills up over
-// real time; at 100% the Nexus button completes the Trial (and does a Nexus). Each Trial can be completed three
-// times, with a higher goal and a longer fill time each time, and its reward grows with every completion.
+// restriction. Once the Nexus Points the run would give reach the goal, the Nexus button completes the Trial (and
+// does a Nexus). Each Trial can be completed three times, with a higher goal each time, and its reward grows with
+// every completion. (There was a progress bar that filled for 2 / 4 / 8 real hours after the goal; the user found
+// it confusing that reaching the goal did not complete the Trial, so it was removed.)
 // Completions, rewards and the Trial Core are kept on Nexus.
 
 export const TRIAL_CONFIG = {
   coreCost: DC.E40,
   maxCompletions: 3,
-  // Real hours to fill the progress from 0 to 100% while the gain is exactly the goal, by completion
-  progressHours: [2, 4, 8],
-  // The fill speed is multiplied by (gain / goal)^progressPow
-  progressPow: 0.1,
+  // Achievement 198: a second or later completion within this many real ms of starting the Trial
+  fastCompletionTime: 5 * 60 * 1000,
   // Lone Dimension: production of the Antimatter Dimensions above this tier is raised to this power (0 stops them;
   // that was far too heavy: 31 orders of magnitude below a normal run instead of about 5)
   loneMaxTier: 1,
@@ -119,10 +118,6 @@ class NexusTrialState {
     return new Decimal(this.config.goals[Math.min(this.completions, C.maxCompletions - 1)]);
   }
 
-  get progressHours() {
-    return C.progressHours[Math.min(this.completions, C.maxCompletions - 1)];
-  }
-
   get best() {
     return player.nexus.trials.best[this.id - 1];
   }
@@ -151,8 +146,7 @@ class NexusTrialState {
     }
     Modal.message.show(`Start the Trial "${this.name}"? This does a Nexus (you gain its Nexus Points as usual).
       <br>Restriction: ${this.restrictionText}
-      <br>Goal: ${format(this.goal, 2)} Nexus Points in one run, then fill the progress. Complete it with the
-      Nexus button.
+      <br>Goal: ${format(this.goal, 2)} Nexus Points in one run. Once reached, complete it with the Nexus button.
       <br>Close this to cancel.`, { callback: () => this.start(), closeButton: true });
   }
 
@@ -214,53 +208,31 @@ export const NexusTrials = {
     return C.maxCompletions * nexusTrials.length;
   },
 
-  get progress() {
-    return player.nexus.trials.progress;
-  },
-
-  // Progress rounded down for display, so that 100% only shows once the Trial can be completed
-  get displayProgress() {
-    return Math.floor(player.nexus.trials.progress * 1000) / 1000;
-  },
-
   get canComplete() {
-    return this.isRunning && player.nexus.trials.progress >= 1;
-  },
-
-  // Progress per real ms at the current gain (0 below the goal)
-  get progressRate() {
     const trial = this.current;
-    if (trial === null) return 0;
-    const gain = Nexus.gainedPoints;
-    if (gain.lt(trial.goal)) return 0;
-    const ratio = gain.div(trial.goal).toNumber();
-    const speed = Math.pow(Number.isFinite(ratio) ? ratio : Number.MAX_VALUE, C.progressPow);
-    return speed / (trial.progressHours * 3600 * 1000);
+    return trial !== null && Nexus.gainedPoints.gte(trial.goal);
   },
 
 
-  tick(realDiff) {
+  tick() {
     const trial = this.current;
     if (trial === null) return;
     const gain = Nexus.gainedPoints;
     if (gain.gt(trial.best)) trial.best = gain;
-    const trials = player.nexus.trials;
-    if (trials.progress >= 1) return;
-    if (trials.progress > 0) trials.fillTime += realDiff;
-    trials.progress = Math.min(trials.progress + this.progressRate * realDiff, 1);
   },
 
-  // Achievement 198: a second or later completion filled within an hour
-  get isFastFill() {
+  // Achievement 198: a second or later completion soon after starting the Trial (the Trial's run starts with it)
+  get isFastCompletion() {
     const trial = this.current;
-    return trial !== null && trial.completions >= 1 && player.nexus.trials.fillTime <= 3600 * 1000;
+    return trial !== null && trial.completions >= 1 &&
+      player.records.thisReality.realTime <= C.fastCompletionTime;
   },
 
-  // Called by the Nexus button when the progress is full: Nexus, then count the completion
+  // Called by the Nexus button once the goal is reached: Nexus, then count the completion
   complete() {
     if (!this.canComplete) return;
     const trial = this.current;
-    if (this.isFastFill) Achievement(198).unlock();
+    if (this.isFastCompletion) Achievement(198).unlock();
     Nexus.reset(true);
     trial.completions = Math.min(trial.completions + 1, C.maxCompletions);
     this.clearRun();
@@ -279,8 +251,6 @@ export const NexusTrials = {
 
   clearRun() {
     player.nexus.trials.current = 0;
-    player.nexus.trials.progress = 0;
-    player.nexus.trials.fillTime = 0;
   },
 
   invalidateCaches() {
