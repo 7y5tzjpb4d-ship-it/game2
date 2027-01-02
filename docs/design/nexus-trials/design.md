@@ -59,10 +59,11 @@
 | 状態 | Nexus ボタンの文 |
 |---|---|
 | 目標に届いていない | Reach 1e55 Nexus Points to start the Trial's progress（と得られる NP） |
-| 進み具合が溜まっている | Trial progress: 37.0%（残り時間）。目標を下回ると「paused」 |
+| 進み具合が溜まっている | Trial progress: 37.0%。目標を下回ると「paused」 |
 | 100% | Other trials await... / Complete the Trial "名前" / Nexus Points gained |
 
 - 100% で押すと Nexus して達成回数 +1、通知が出て Trial は終わる。自動では達成しない。
+- 残り時間や、達成までにかかる時間は画面に出さない（ユーザーの要望、2027-01-02）。Trials タブ・Nexus ボタン・開始の確認画面には、目標と進み具合（%）だけを出す。
 
 ## 3.5 やめる
 - Trials タブの「Exit」か、画面上部の「Exit Trial」。リセットはせず、制限が外れて進み具合は 0 に戻る。

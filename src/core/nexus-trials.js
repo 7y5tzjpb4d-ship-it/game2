@@ -151,8 +151,8 @@ class NexusTrialState {
     }
     Modal.message.show(`Start the Trial "${this.name}"? This does a Nexus (you gain its Nexus Points as usual).
       <br>Restriction: ${this.restrictionText}
-      <br>Goal: ${format(this.goal, 2)} Nexus Points in one run, then fill the progress (about
-      ${formatInt(this.progressHours)} real hours at the goal, faster above it). Complete it with the Nexus button.
+      <br>Goal: ${format(this.goal, 2)} Nexus Points in one run, then fill the progress. Complete it with the
+      Nexus button.
       <br>Close this to cancel.`, { callback: () => this.start(), closeButton: true });
   }
 
@@ -238,12 +238,6 @@ export const NexusTrials = {
     return speed / (trial.progressHours * 3600 * 1000);
   },
 
-  // Real ms until the progress is full at the current rate, or Infinity below the goal
-  get timeToComplete() {
-    const rate = this.progressRate;
-    if (rate === 0) return Infinity;
-    return Math.max(1 - player.nexus.trials.progress, 0) / rate;
-  },
 
   tick(realDiff) {
     const trial = this.current;

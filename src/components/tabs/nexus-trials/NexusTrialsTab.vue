@@ -14,14 +14,13 @@ export default {
       gain: new Decimal(0),
       progress: 0,
       canComplete: false,
-      timeLeft: Infinity,
+      isPaused: false,
       trials: NexusTrial.all.map(() => ({
         isUnlocked: false,
         completions: 0,
         isRunning: false,
         goal: new Decimal(0),
         best: new Decimal(0),
-        hours: 0,
         restriction: "",
         rewardNow: "",
         rewardNext: "",
@@ -40,7 +39,7 @@ export default {
       this.gain.copyFrom(Nexus.gainedPoints);
       this.progress = NexusTrials.displayProgress;
       this.canComplete = NexusTrials.canComplete;
-      this.timeLeft = NexusTrials.timeToComplete;
+      this.isPaused = NexusTrials.progressRate === 0;
       for (const trial of NexusTrial.all) {
         const data = this.trials[trial.id - 1];
         data.isUnlocked = trial.isUnlocked;
@@ -48,7 +47,6 @@ export default {
         data.isRunning = trial.isRunning;
         data.goal.copyFrom(trial.goal);
         data.best.copyFrom(trial.best);
-        data.hours = trial.progressHours;
         data.restriction = trial.restrictionText;
         data.rewardNow = trial.rewardText();
         data.rewardNext = trial.isFullyCompleted ? "" : trial.rewardText(trial.completions + 1);
@@ -66,10 +64,10 @@ export default {
     pips(completions) {
       return Array.range(0, this.maxCompletions).map(i => (i < completions ? "●" : "○")).join("");
     },
-    timeLeftText() {
-      if (this.canComplete) return "Complete it with the Nexus button";
-      if (!Number.isFinite(this.timeLeft)) return "Below the goal: progress is paused";
-      return `${TimeSpan.fromMilliseconds(this.timeLeft).toStringShort()} left at the current gain`;
+    progressNote() {
+      if (this.canComplete) return " (Complete it with the Nexus button)";
+      if (this.isPaused) return " (Below the goal: progress is paused)";
+      return "";
     },
     boxClass(data) {
       return {
@@ -115,8 +113,7 @@ export default {
           </div>
           <template v-if="trials[trial.id - 1].completions < maxCompletions">
             <div>
-              Goal: {{ format(trials[trial.id - 1].goal, 2) }} Nexus Points in one run,
-              then {{ formatInt(trials[trial.id - 1].hours) }} real hours of progress at the goal
+              Goal: {{ format(trials[trial.id - 1].goal, 2) }} Nexus Points in one run
             </div>
             <div>Best in this Trial: {{ format(trials[trial.id - 1].best, 2) }} Nexus Points</div>
           </template>
@@ -134,7 +131,7 @@ export default {
                 :style="{ width: `${progress * 100}%` }"
               />
             </div>
-            <div>{{ formatPercents(progress, 1) }} ({{ timeLeftText() }})</div>
+            <div>{{ formatPercents(progress, 1) }}{{ progressNote() }}</div>
             <PrimaryButton
               class="c-trial__btn"
               @click="exit"

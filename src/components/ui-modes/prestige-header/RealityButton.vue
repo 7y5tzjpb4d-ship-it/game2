@@ -14,7 +14,6 @@ export default {
       trialName: "",
       trialGoal: new Decimal(),
       trialProgress: 0,
-      trialTimeLeft: 0,
       canCompleteTrial: false,
     };
   },
@@ -30,10 +29,6 @@ export default {
     },
     canComplete() {
       return this.inTrial && this.canCompleteTrial;
-    },
-    trialTimeText() {
-      if (!Number.isFinite(this.trialTimeLeft)) return "";
-      return `(${TimeSpan.fromMilliseconds(this.trialTimeLeft).toStringShort()} left)`;
     },
     classObject() {
       const unlocked = this.inTrial ? this.canComplete : this.canNexus;
@@ -54,7 +49,6 @@ export default {
         this.trialGoal.copyFrom(trial.goal);
         this.trialProgress = NexusTrials.displayProgress;
         this.canCompleteTrial = NexusTrials.canComplete;
-        this.trialTimeLeft = NexusTrials.timeToComplete;
         this.pointsGained = Nexus.gainedPoints;
         return;
       }
@@ -90,7 +84,7 @@ export default {
             <div class="c-reality-button__header">
               {{ trialName }}
             </div>
-            <div>Trial progress: {{ formatPercents(trialProgress, 1) }} {{ trialTimeText }}</div>
+            <div>Trial progress: {{ formatPercents(trialProgress, 1) }}</div>
             <div v-if="pointsGained.lt(trialGoal)">
               Below the goal ({{ format(pointsGained, 2) }} / {{ format(trialGoal, 2) }}): paused
             </div>
