@@ -26,7 +26,11 @@ export const TRIAL_CONFIG = {
   // Fading Eternity: EP gain power in the Trial by completion, and the reward per completion
   epPowers: [0.7, 0.5, 0.3],
   epPowerReward: 0.01,
+  // Shallow Waters: Depth and third-row Deep Studies at the first two completions (each usable at once; the first
+  // completion used to give Depth alone, which did nothing before the second), and a power on Deep Study effects
+  // at the third
   shallowDepth: 2,
+  deepEffectPower: 1.1,
 };
 const C = TRIAL_CONFIG;
 
@@ -44,9 +48,9 @@ const TRIAL_CONFIGS = [
     restriction: () => "Deep Studies and Flux have no effect.",
     reward: c => {
       if (c === 0) return "No reward yet";
-      const depth = `Depth +${formatInt(NexusTrials.shallowDepth(c))}`;
-      const paths = NexusTrials.thirdRowLimit(c);
-      return paths > 1 ? `${depth}, hold ${formatInt(paths)} Deep Studies of the third row at once` : depth;
+      const text = `Depth +${formatInt(NexusTrials.shallowDepth(c))}, hold ${
+        formatInt(NexusTrials.thirdRowLimit(c))} Deep Studies of the third row at once`;
+      return c >= 3 ? `${text}, Deep Study effects ${formatPow(C.deepEffectPower, 1, 1)}` : text;
     },
   },
   {
@@ -264,11 +268,16 @@ export const NexusTrials = {
   },
 
   shallowDepth(c = NexusTrial.shallow.completions) {
-    return (c >= 1 ? C.shallowDepth : 0) + (c >= 3 ? C.shallowDepth : 0);
+    return (c >= 1 ? C.shallowDepth : 0) + (c >= 2 ? C.shallowDepth : 0);
   },
 
   thirdRowLimit(c = NexusTrial.shallow.completions) {
-    return 1 + (c >= 2 ? 1 : 0) + (c >= 3 ? 1 : 0);
+    return 1 + (c >= 1 ? 1 : 0) + (c >= 2 ? 1 : 0);
+  },
+
+  // Power on the effects of Deep Studies (third Shallow Waters completion)
+  get deepEffectPower() {
+    return NexusTrial.shallow.completions >= 3 ? C.deepEffectPower : 1;
   },
 
   // Forgotten Challenges reward: power on the multipliers of Infinity Challenge 1, 3, 6 and 8 rewards

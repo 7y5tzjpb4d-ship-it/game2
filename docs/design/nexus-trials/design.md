@@ -82,13 +82,14 @@
 | # | Trial | 報酬 | c=1 / 2 / 3 |
 |---|---|---|---|
 | 1 | Lone Dimension | AD の倍率 ^(1+0.01c) | ^1.01 / ^1.02 / ^1.03 |
-| 2 | Shallow Waters | Depth と 3 段目 | Depth +2 / 3 段目を 2 つ持てる / Depth +4 と 3 段目を 3 つ |
+| 2 | Shallow Waters | Depth と 3 段目、Deep Studies の効果 | Depth +2 と 3 段目を 2 つ / Depth +4 と 3 段目を 3 つ / 前の報酬と Deep Studies の効果 ^1.1 |
 | 3 | Forgotten Challenges | IC 1・3・6・8 の報酬の倍率 ^(1+0.1c) | ^1.1 / ^1.2 / ^1.3 |
 | 4 | Narrow Path | 得られる NP ×10^c | ×10 / ×100 / ×1000 |
 | 5 | Galaxy Collapse | Tachyon Galaxy と Replicanti Galaxy ×(1+0.05c) | ×1.05 / ×1.10 / ×1.15 |
 | 6 | Fading Eternity | 得られる EP ^(1+0.01c) | ^1.01 / ^1.02 / ^1.03 |
 
 - 報酬は達成した時点から効き、Nexus で消えない。
+- Shallow Waters の報酬は、以前は 1 回目が Depth +2 だけで、3 段目を 2 つ持てるのは 2 回目からだった。Depth 11 で全部持っている状態では、1 回目の +2 の使い道がなかった（ユーザーの指摘、2027-01-02）。そのため報酬を 1 段ずつ前に出し、3 回目は Deep Studies の効果 ^1.1（倍率・割る数のどちらも）にした。この変更はまだシミュレーションしていない。
 - 倍率の内訳（NP）に「Nexus Trials」として出る。
 
 ![全部達成した後の Nexus Trials タブ（iPhone 13、シミュレーションの最後のセーブ）](trial_done.png)

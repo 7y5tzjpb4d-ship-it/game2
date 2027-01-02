@@ -146,7 +146,11 @@ class DeepStudyState {
   }
 
   get effectValue() {
-    return this.config.effect();
+    const value = this.config.effect();
+    // Shallow Waters reward (Nexus Trials)
+    const power = NexusTrials.deepEffectPower;
+    if (power === 1) return value;
+    return value instanceof Decimal ? value.pow(power) : Math.pow(value, power);
   }
 
   // Shallow Waters (Nexus Trials) turns off the effects of held studies

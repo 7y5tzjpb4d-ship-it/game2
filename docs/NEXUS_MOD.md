@@ -459,7 +459,7 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 | # | 名前 | 制限 | 解禁（合計回数） | 目標（1 / 2 / 3 回目） | 報酬（c = 達成回数） |
 |---|---|---|---|---|---|
 | 1 | Lone Dimension | 2〜8 番目の AD の生産 ^0.97 | 0 | 1e37 / 1e46 / 1e55 | AD の倍率 ^(1+0.01c) |
-| 2 | Shallow Waters | Deep Studies と Flux の効果がない | 0 | 1e39 / 1e48 / 1e57 | Depth +2 / 3 段目を 2 つ / Depth +4 と 3 段目を 3 つ |
+| 2 | Shallow Waters | Deep Studies と Flux の効果がない | 0 | 1e39 / 1e48 / 1e57 | Depth +2 と 3 段目を 2 つ / Depth +4 と 3 段目を 3 つ / Deep Studies の効果 ^1.1 |
 | 3 | Forgotten Challenges | EC と IC の報酬がない | 2 | 1e38 / 1e47 / 1e56 | IC 1・3・6・8 の報酬の倍率 ^(1+0.1c) |
 | 4 | Narrow Path | TS 121〜143 と 201〜234 の効果がない | 4 | 1e43 / 1e52 / 1e61 | 得られる NP ×10^c |
 | 5 | Galaxy Collapse | Tachyon Galaxy と Replicanti Galaxy を 0 個 | 6 | 1e40 / 1e47 / 1e54 | 両方の Galaxy ×(1+0.05c) |
@@ -491,6 +491,7 @@ FD 解禁直後のセーブ（全 NU Lv13）から、33ms 刻みで次の手順�
 ### 調整（仕様案からの変更）
 - Lone Dimension: 仕様案の「生産 0」は普段より 31 桁低く重すぎたので ^0.97（約 5 桁）。
 - Forgotten Challenges の報酬: 仕様案の「EC の報酬を 5+2c 回分」は NP が 1e61 → 1e92 に跳ねたので、IC の報酬の強化に変えた（ユーザーの判断）。
+- Shallow Waters の報酬: 1 回目の Depth +2 だけでは使い道がなかった（ユーザーの指摘）ので、1 段ずつ前に出し、3 回目を Deep Studies の効果 ^1.1 にした（未シミュレーション）。
 - Galaxy Collapse の目標: 1e41 / 1e50 / 1e59 → 1e40 / 1e47 / 1e54（NU が Lv75 で止まって 3 回目が届かなかったため、ユーザーの判断）。
 - 6 つ目は Fading Boosts から Fading Eternity に（ユーザーの判断）。場所は Challenges タブ（ユーザーの判断）。
 
